@@ -209,6 +209,31 @@ section{padding:44px 0}
 .name h3:has(img){display:flex;align-items:center;gap:10px}.name h3 img{width:30px;height:30px;flex:none}
 .a-clano .tags span{border-color:rgba(60,179,113,.3);color:#9fd8b6}
 .a-clano .btn.p{background:#2e8b57;color:#fff}
+/* per-app cover animations */
+.tablet{position:relative}
+.tap{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;animation:tapmove 6s steps(1) infinite}
+.tap::before,.tap::after{content:"";position:absolute;inset:0;border-radius:50%}
+.tap::before{background:rgba(255,255,255,.6);animation:tapdot 2s ease-out infinite}
+.tap::after{border:2px solid var(--deck);animation:tapring 2s ease-out infinite}
+@keyframes tapmove{0%{left:24%;top:36%}33.33%{left:52%;top:64%}66.66%{left:78%;top:36%}}
+@keyframes tapdot{0%{transform:scale(.3);opacity:0}10%{transform:scale(.6);opacity:1}35%,100%{transform:scale(.5);opacity:0}}
+@keyframes tapring{0%,8%{transform:scale(.5);opacity:0}12%{opacity:1}50%,100%{transform:scale(2.3);opacity:0}}
+.ph{position:relative}
+.af{position:absolute;z-index:2;left:50%;top:40%;width:52%;aspect-ratio:1;translate:-50% -50%;--k:#ffd23f;background:linear-gradient(var(--k),var(--k)) 0 0/12px 2px,linear-gradient(var(--k),var(--k)) 0 0/2px 12px,linear-gradient(var(--k),var(--k)) 100% 0/12px 2px,linear-gradient(var(--k),var(--k)) 100% 0/2px 12px,linear-gradient(var(--k),var(--k)) 0 100%/12px 2px,linear-gradient(var(--k),var(--k)) 0 100%/2px 12px,linear-gradient(var(--k),var(--k)) 100% 100%/12px 2px,linear-gradient(var(--k),var(--k)) 100% 100%/2px 12px;background-repeat:no-repeat;animation:af 4s ease-in-out infinite}
+@keyframes af{0%{opacity:0;transform:scale(1.5)}12%{opacity:1;transform:scale(1.5)}32%{transform:scale(1);--k:#ffd23f}36%,62%{opacity:1;transform:scale(1);--k:#3ddc84}72%,100%{opacity:0;transform:scale(1)}}
+.flash{position:absolute;z-index:3;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flash 4s infinite}
+@keyframes flash{0%,44%{opacity:0}46%{opacity:.85}58%,100%{opacity:0}}
+.xh{position:absolute;z-index:2;left:50%;top:50%;width:0;height:0}
+.xh b,.xh u{position:absolute;left:0;top:0;transform:rotate(var(--r))}
+.xh b::before{content:"";position:absolute;left:-1px;top:-20px;width:2px;height:11px;background:#e8f6ff;box-shadow:0 0 6px #36e0ff;animation:recoil 1.8s ease-out infinite}
+.xh u::before{content:"";position:absolute;left:-1px;top:-17px;width:2px;height:8px;background:#fff;box-shadow:0 0 6px #ff4d6d;opacity:0;animation:hit 1.8s ease-out infinite}
+@keyframes recoil{0%,100%{translate:0 0}6%{translate:0 -7px}30%{translate:0 0}}
+@keyframes hit{0%,8%{opacity:0}10%{opacity:1}28%,100%{opacity:0}}
+.ring{position:absolute;z-index:3;top:16px;right:16px;width:46px;height:46px;transform-origin:50% 10%;animation:ringshake 3s ease-in-out infinite}
+.ring img{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.ring::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid var(--clano);animation:halo 3s ease-out infinite}
+@keyframes ringshake{0%,60%,100%{rotate:0deg}64%{rotate:14deg}68%{rotate:-12deg}72%{rotate:9deg}76%{rotate:-6deg}80%{rotate:0deg}}
+.a-clano .cover img:not(.ring img){animation:breathe 4s ease-in-out infinite alternate}
 @media(min-width:861px){.a-clano{flex-direction:row}.a-clano .cover{flex:0 0 52%;height:auto;min-height:260px}.a-clano .body{flex:1}}
 
 .together{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -397,7 +422,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-deck reveal" id="app-decknow" style="--d:.1s">
-      <div class="cover"><div class="tablet"><img src="img/decknow.png" alt="DeckNow 태블릿 덱 화면" data-en-alt="DeckNow tablet deck" width="1600" height="1000" loading="lazy"></div></div>
+      <div class="cover"><div class="tablet"><i class="tap" aria-hidden="true"></i><img src="img/decknow.png" alt="DeckNow 태블릿 덱 화면" data-en-alt="DeckNow tablet deck" width="1600" height="1000" loading="lazy"></div></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/decknow.svg" alt="">DeckNow</h3><span class="ver" data-repo="DeckNow"></span></div>
         <p class="one"><span lang="ko">태블릿을 PC의 컨트롤 데크로</span><span lang="en">Your tablet as a control deck for your PC</span></p>
@@ -408,7 +433,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-cam reveal" id="app-realcam">
-      <div class="cover"><div class="ph"><img src="img/realcam_2.png" alt="RealCam 인스턴트 테마" data-en-alt="RealCam Instant theme" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_1.png" alt="RealCam SLR 모드" data-en-alt="RealCam SLR mode" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_3.png" alt="RealCam 글래스 테마" data-en-alt="RealCam Glass theme" width="600" height="1300" loading="lazy"></div><div class="exif"><span>ƒ/1.7</span><span>1/125s</span><span>ISO 100</span></div></div>
+      <div class="cover"><div class="ph"><img src="img/realcam_2.png" alt="RealCam 인스턴트 테마" data-en-alt="RealCam Instant theme" width="600" height="1300" loading="lazy"></div><div class="ph"><i class="af" aria-hidden="true"></i><i class="flash" aria-hidden="true"></i><img src="img/realcam_1.png" alt="RealCam SLR 모드" data-en-alt="RealCam SLR mode" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_3.png" alt="RealCam 글래스 테마" data-en-alt="RealCam Glass theme" width="600" height="1300" loading="lazy"></div><div class="exif"><span>ƒ/1.7</span><span id="shut">1/125s</span><span id="iso">ISO 100</span></div></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/realcam.svg" alt="">RealCam</h3><span class="ver" data-repo="RealCam"></span></div>
         <p class="one"><span lang="ko">찍힌 그대로 남기는 안드로이드 카메라</span><span lang="en">An Android camera that keeps it as shot</span></p>
@@ -419,7 +444,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-iron reveal" id="app-ironsight" style="--d:.1s">
-      <div class="cover"><img src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" data-en-alt="IRONSIGHT title screen" width="640" height="400" loading="lazy"></div>
+      <div class="cover"><img src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" data-en-alt="IRONSIGHT title screen" width="640" height="400" loading="lazy"><div class="xh" aria-hidden="true"><b style="--r:0deg"></b><b style="--r:90deg"></b><b style="--r:180deg"></b><b style="--r:270deg"></b><u style="--r:45deg"></u><u style="--r:135deg"></u><u style="--r:225deg"></u><u style="--r:315deg"></u></div></div>
       <div class="body">
         <div class="name"><h3>IRONSIGHT</h3><span class="ver" data-repo="IRONSIGHT"></span></div>
         <p class="one"><span lang="ko">바닐라 마인크래프트가 전술 FPS로</span><span lang="en">Vanilla Minecraft, turned into a tactical FPS</span></p>
@@ -431,7 +456,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-clano reveal" id="app-clanotinow">
-      <div class="cover"><img src="img/clanotinow_notif.png" alt="ClaNotiNow 알림: 작업 완료, 답 필요, 사용량" data-en-alt="ClaNotiNow alerts: done, needs an answer, usage" width="720" height="267" loading="lazy"></div>
+      <div class="cover"><img src="img/clanotinow_notif.png" alt="ClaNotiNow 알림: 작업 완료, 답 필요, 사용량" data-en-alt="ClaNotiNow alerts: done, needs an answer, usage" width="720" height="267" loading="lazy"><span class="ring" aria-hidden="true"><img src="img/icons/clanotinow.svg" alt=""></span></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/clanotinow.svg" alt="">ClaNotiNow</h3><span class="ver" data-repo="ClaNotiNow"></span></div>
         <p class="one"><span lang="ko">Claude Code 가 끝내면, 폰이 먼저 압니다</span><span lang="en">When Claude Code is done, your phone knows first</span></p>
@@ -589,6 +614,9 @@ window.KIT = {
     });
   }
   // ReNow buffer bar
+  { const sp = document.getElementById('shut'), is = document.getElementById('iso');
+    const S = ['1/125s','1/250s','1/60s','1/500s'], I = ['ISO 100','ISO 200','ISO 400','ISO 100']; let k = 0;
+    if (sp && !reduce) setTimeout(() => setInterval(() => { k = (k + 1) % 4; sp.textContent = S[k]; is.textContent = I[k]; }, 4000), 1840); }
   const buf = document.getElementById('buf');
   for (let i = 0; i < 24; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); buf.appendChild(b); }
   // latest versions
