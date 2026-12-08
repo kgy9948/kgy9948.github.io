@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT</title>
-<meta name="description" content="필요해서 직접 키운 앱과 맵: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
+<title>NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT · ClaNotiNow</title>
+<meta name="description" content="필요해서 직접 키운 앱과 맵: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS 맵 IRONSIGHT, Claude Code 완료 알림 ClaNotiNow. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
 <meta property="og:title" content="NAMU.LABS">
-<meta property="og:description" content="ReNow · DeckNow · RealCam · IRONSIGHT — free, open source, made with Claude Code">
+<meta property="og:description" content="ReNow · DeckNow · RealCam · IRONSIGHT · ClaNotiNow — free, open source, made with Claude Code">
 <meta property="og:image" content="https://kgy9948.github.io/img/decknow.png">
 <meta name="theme-color" content="#06100b">
 <!--KIT:BOOT--><script>/* theme + language before first paint */(()=>{const d=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -25,7 +25,7 @@ d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.l
   --leaf:#3ddc84; --moss:#a3e635; --mint:#5eead4; --sap:#d9f99d; --bark:#a0805a; --onleaf:#04210f;
   --navbg:rgba(6,16,11,.78); --ga:rgba(61,220,132,.18); --gb:rgba(163,230,53,.11); --gc:rgba(94,234,212,.12);
   --ibg1:#0d2218; --ibg2:#06100b; --shadow:rgba(0,0,0,.7);
-  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff;
+  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff; --clano:#3cb371;
   --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
   --disp:"Space Grotesk",var(--font); --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
@@ -203,8 +203,15 @@ section{padding:44px 0}
 .a-iron .cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 60%,#0d0f24);pointer-events:none}
 .a-iron .tags span{border-color:rgba(54,224,255,.3);color:#9fdcf0}
 .a-iron .ai{font-size:13px;color:#9fdcf0;margin:0}
+.a-clano{--c:var(--clano);--glow:rgba(60,179,113,.4);--tx:#e8efe9;--tx2:#a2b2a8;--tx3:#6f8076;--line2:rgba(255,255,255,.14);color:var(--tx);background:linear-gradient(180deg,#14201a,#0e1411);border-color:rgba(60,179,113,.28);grid-column:1/-1}
+.a-clano .cover{background:radial-gradient(420px 220px at 20% 0,rgba(60,179,113,.28),transparent 70%),radial-gradient(320px 200px at 100% 100%,rgba(255,138,91,.18),transparent 70%),#0b110e;display:grid;place-items:center;padding:24px}
+.a-clano .cover img{max-height:100%;width:auto;max-width:100%;border-radius:14px;box-shadow:0 30px 60px -24px #000}
+.a-clano .name h3{display:flex;align-items:center;gap:10px}.a-clano .name h3 img{width:30px;height:30px;border-radius:8px}
+.a-clano .tags span{border-color:rgba(60,179,113,.3);color:#9fd8b6}
+.a-clano .btn.p{background:#2e8b57;color:#fff}
+@media(min-width:861px){.a-clano{flex-direction:row}.a-clano .cover{flex:0 0 52%;height:auto;min-height:260px}.a-clano .body{flex:1}}
 
-.together{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.together{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.together{grid-template-columns:1fr}}
 .tg{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px;transition:transform .2s,border-color .2s}
 .tg:hover{transform:translateY(-3px);border-color:var(--leaf)}
@@ -345,6 +352,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
     <a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a>
+    <a href="https://kgy9948.github.io/ClaNotiNow/"><i style="background:var(--clano)"></i>ClaNotiNow</a>
     <a class="who" href="whoami/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
     <a class="t" href="https://github.com/kgy9948">GitHub</a>
   </nav>
@@ -357,12 +365,13 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
   <div class="wrap">
   <div class="kick reveal">NAMU.LABS · Windows · Android · Minecraft</div>
   <h1 class="reveal" style="--d:.08s"><span lang="ko">필요해서 직접 키운<br><em>앱과 맵</em></span><span lang="en">Apps and maps,<br><em>grown from need</em></span></h1>
-  <p class="lead reveal" style="--d:.16s"><span lang="ko">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, 그리고 마인크래프트를 전술 FPS로 바꾸는 맵. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</span><span lang="en">A recorder that saves the moment you just missed, an app that turns a tablet into a PC control deck, a camera that keeps photos as shot, and a map that turns Minecraft into a tactical FPS. All free, open source (MIT) and made together with AI (Claude).</span></p>
+  <p class="lead reveal" style="--d:.16s"><span lang="ko">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, 마인크래프트를 전술 FPS로 바꾸는 맵, 그리고 Claude Code 가 일을 마치면 폰으로 알려 주는 앱. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</span><span lang="en">A recorder that saves the moment you just missed, an app that turns a tablet into a PC control deck, a camera that keeps photos as shot, a map that turns Minecraft into a tactical FPS, and an app that pings your phone when Claude Code is done. All free, open source (MIT) and made together with AI (Claude).</span></p>
   <div class="chips reveal" style="--d:.24s">
     <a class="chip" style="--c:var(--renow)" href="#app-renow"><i></i>ReNow <small>Windows</small></a>
     <a class="chip" style="--c:var(--deck)" href="#app-decknow"><i></i>DeckNow <small>Windows + Android</small></a>
     <a class="chip" style="--c:var(--cam)" href="#app-realcam"><i></i>RealCam <small>Android</small></a>
     <a class="chip" style="--c:var(--iron)" href="#app-ironsight"><i></i>IRONSIGHT <small>Minecraft Java</small></a>
+    <a class="chip" style="--c:var(--clano)" href="#app-clanotinow"><i></i>ClaNotiNow <small>Windows + Android</small></a>
   </div>
   <div class="stats reveal" style="--d:.32s">
     <div><b><span lang="ko">0원</span><span lang="en">$0</span></b><span lang="ko">가격 · 전부 무료</span><span lang="en">price, everything is free</span></div>
@@ -421,6 +430,17 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
 
+    <article class="app a-clano reveal" id="app-clanotinow">
+      <div class="cover"><img src="img/clanotinow_notif.png" alt="ClaNotiNow 알림: 작업 완료, 답 필요, 사용량" data-en-alt="ClaNotiNow alerts: done, needs an answer, usage" width="720" height="267" loading="lazy"></div>
+      <div class="body">
+        <div class="name"><h3><img src="img/clanotinow_icon.png" alt="">ClaNotiNow</h3><span class="ver" data-repo="ClaNotiNow"></span></div>
+        <p class="one"><span lang="ko">Claude Code 가 끝내면, 폰이 먼저 압니다</span><span lang="en">When Claude Code is done, your phone knows first</span></p>
+        <p class="desc"><span lang="ko">무엇을 어떻게 끝냈는지, 남은 질문 · 후속 작업, 사용량 80 · 90 · 99 · 100% 경고와 5시간 · 주간 초기화까지 폰으로. 종단간 암호화, DeckNow 실험실 플러그인으로도.</span><span lang="en">What Claude did and how, open questions and follow-ups, usage warnings at 80, 90, 99 and 100%, and 5-hour and weekly resets, on your phone. End-to-end encrypted, also as a DeckNow Labs plugin.</span></p>
+        <div class="tags"><span>Windows 10 · 11</span><span>Android 8.0+</span><span>Claude Code hooks</span><span>AES-256-GCM</span></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ClaNotiNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ClaNotiNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ClaNotiNow">GitHub</a></div>
+      </div>
+    </article>
+
   </div>
 </div></section>
 
@@ -430,6 +450,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <div class="tg reveal"><div class="pair"><i style="background:var(--renow)"></i><i style="background:var(--deck)"></i></div><h4>ReNow × DeckNow</h4><p><span lang="ko">태블릿 '클립' 탭이나 서브 모니터에서 리플레이 저장 · 클립 재생 · 녹음 믹서를 바로 누릅니다. DeckNow 설치 프로그램에 ReNow가 함께 들어 있습니다.</span><span lang="en">Save replays, play clips and mix audio straight from the tablet's Clips tab or the sub-monitor. The DeckNow installer includes ReNow.</span></p></div>
     <div class="tg reveal" style="--d:.1s"><div class="pair"><i style="background:var(--deck)"></i><i style="background:var(--iron)"></i></div><h4><span lang="ko">DeckNow × 게임</span><span lang="en">DeckNow × games</span></h4><p><span lang="ko">게임 중에도 서브 모니터 덱은 포커스를 뺏지 않아 단축키가 게임으로 그대로 갑니다. PC 상태를 옆 화면에 띄워 두세요.</span><span lang="en">The sub-monitor deck never steals focus, so hotkeys keep reaching your game. Keep PC stats on the side screen while you play.</span></p></div>
     <div class="tg reveal" style="--d:.2s"><div class="pair"><i style="background:var(--cam)"></i><i style="background:var(--deck2)"></i></div><h4>RealCam × RealConnect</h4><p><span lang="ko">같은 Wi-Fi의 다른 폰 · 태블릿에서 RealCam 화면을 보고 셔터 · 녹화 · 설정을 조작합니다.</span><span lang="en">See RealCam's screen on another phone or tablet on the same Wi-Fi and control the shutter, recording and settings.</span></p></div>
+    <div class="tg reveal" style="--d:.3s"><div class="pair"><i style="background:var(--clano)"></i><i style="background:var(--deck)"></i></div><h4>ClaNotiNow × DeckNow</h4><p><span lang="ko">DeckNow 앱의 설정 → 실험실에서 'Claude Code 알림'을 켜면 따로 설치하지 않아도 DeckNow 가 Claude Code 완료 · 질문 · 사용량 알림을 태블릿 · 폰으로 보냅니다.</span><span lang="en">Turn on "Claude Code alerts" in DeckNow's Settings → Labs and DeckNow sends Claude Code done, question and usage alerts to your tablet or phone, nothing extra to install.</span></p></div>
   </div>
 </div></section>
 
@@ -442,7 +463,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 </main>
 
 <footer><div class="wrap">
-  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
+  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/ClaNotiNow/"><i style="background:var(--clano)"></i>ClaNotiNow</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
   <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 프로젝트 MIT License</span><span lang="en">every project MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
   <div><button type="button" id="replay"><span lang="ko">인트로 다시 보기</span><span lang="en">Replay intro</span></button></div>
   <div class="tm"><span lang="ko">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Minecraft, Stream Deck and others are trademarks of their owners.</span> IRONSIGHT: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
@@ -450,8 +471,8 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 
 <script>
 window.KIT = {
-  title: ['NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT', 'NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT'],
-  desc: ['필요해서 직접 키운 앱과 맵: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Apps and maps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera and the IRONSIGHT Minecraft FPS map. All free, open source and made with AI (Claude).'],
+  title: ['NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT · ClaNotiNow', 'NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT · ClaNotiNow'],
+  desc: ['필요해서 직접 키운 앱과 맵: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS 맵 IRONSIGHT, Claude Code 완료 알림 ClaNotiNow. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Apps and maps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera, the IRONSIGHT Minecraft FPS map and the ClaNotiNow Claude Code notifier. All free, open source and made with AI (Claude).'],
   tc: { dark: '#06100b', light: '#f2f7f1' }
 };
 (() => {
@@ -466,6 +487,7 @@ window.KIT = {
     { name: 'ReNow', color: '#ff3b3b', kind: 'app', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>` },
     { name: 'DeckNow', color: '#8b7bff', kind: 'app', icon: (x, y) => [[-6, -6], [1, -6], [-6, 1], [1, 1]].map(([a, b]) => `<rect x="${x + a}" y="${y + b}" width="5" height="5" rx="1" fill="#fff"/>`).join('') },
     { name: 'RealCam', color: '#ff5f1f', kind: 'app', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#fff" stroke-width="2.5"/>` },
+    { name: 'ClaNotiNow', color: '#3cb371', kind: 'app', icon: (x, y) => `<path d="M${x - 5} ${y + 3}c1.2-1.2 1.4-2.6 1.4-4.6 0-2.4 1.6-4.4 3.6-4.4s3.6 2 3.6 4.4c0 2 .2 3.4 1.4 4.6z" fill="#fff"/><circle cx="${x}" cy="${y + 5}" r="1.6" fill="#fff"/>` },
     { name: 'IRONSIGHT', color: '#36e0ff', kind: 'map', icon: (x, y) => `<path d="M${x} ${y - 8}v5M${x} ${y + 3}v5M${x - 8} ${y}h5M${x + 3} ${y}h5" stroke="#07081a" stroke-width="2.2"/>` },
   ];
   const NS = 'http://www.w3.org/2000/svg', TX = 210, TY = 166, N = PROJECTS.length;
@@ -613,15 +635,14 @@ window.KIT = {
   const close=()=>{box.classList.remove('open'); d.style.overflow='';};
   box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();</script><script>/* shared kit: mobile menu (site sections + apps), section highlight */(()=>{
-  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]]], cur=(document.body.dataset.app||'');
+  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]], ["ClaNotiNow", "https://kgy9948.github.io/ClaNotiNow/", "#3cb371", ["Windows + Android", "Windows + Android"]]], cur=(document.body.dataset.app||'');
   const links=[...document.querySelectorAll('nav.top .links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
   if(links.length||document.querySelector('[data-kmenu]')) d.classList.add('kgy-menu');
   const m=document.createElement('div'); m.className='kmenu'; m.id='kmenu';
   const bi=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`;
   m.innerHTML='<div class="kmenu-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="kmenu-h"><span>'+(cur||'NAMU.LABS')+'</span><button type="button" aria-label="Close">×</button></div>'
     +(links.length?'<div class="kmenu-t">'+bi('이 페이지','On this page')+'</div><nav class="kmenu-s">'+links.map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')+'</nav>':'')
-    +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('전체 보기','See everything')+'</a>'
-    +'<a href="https://kgy9948.github.io/whoami/"'+(/\/whoami\//.test(location.pathname)?' class="cur" aria-current="page"':'')+'><i style="background:currentColor;opacity:.5"></i>'+bi('이 사람은 누구인가요?','WhoAmI')+'</a>'
+    +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('모든 앱','All apps')+'</a>'
     +APPS.map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')
     +'<a href="https://github.com/kgy9948'+(cur?'/'+cur:'')+'"><i style="background:currentColor;opacity:.5"></i>GitHub</a></nav></div>';
   document.body.appendChild(m);
