@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NAMU.LABS — ReNow · DeckNow · RealCam · ClaNotiNow · IRONSIGHT</title>
-<meta name="description" content="필요해서 직접 키운 앱과 맵: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, Claude Code 완료 알림 ClaNotiNow, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
+<title>NAMU.LABS — ReNow · DeckNow · RealCam · ClaNotiNow · Now · IRONSIGHT</title>
+<meta name="description" content="필요해서 직접 키운 앱과 맵: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, Claude Code 완료 알림 ClaNotiNow, Windows 도구 모음 Now 시리즈, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
 <meta property="og:title" content="NAMU.LABS">
-<meta property="og:description" content="ReNow · DeckNow · RealCam · ClaNotiNow · IRONSIGHT — free, open source, made with Claude Code">
+<meta property="og:description" content="ReNow · DeckNow · RealCam · ClaNotiNow · Now · IRONSIGHT — free, open source, made with Claude Code">
 <meta property="og:image" content="https://kgy9948.github.io/img/decknow.png">
 <meta name="theme-color" content="#06100b">
 <!--KIT:BOOT--><script>/* theme + language before first paint */(()=>{const d=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -25,7 +25,7 @@ d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.l
   --leaf:#3ddc84; --moss:#a3e635; --mint:#5eead4; --sap:#d9f99d; --bark:#a0805a; --onleaf:#04210f;
   --navbg:rgba(15,16,18,.82); --ga:rgba(61,220,132,.08); --gb:rgba(163,230,53,.05); --gc:rgba(94,234,212,.05);
   --ibg1:#17191c; --ibg2:#0f1012; --shadow:rgba(0,0,0,.6);
-  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff; --clano:#3cb371;
+  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff; --clano:#3cb371; --now:#4F6BFF;
   --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
   --disp:"Space Grotesk",var(--font); --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
@@ -234,6 +234,29 @@ section{padding:44px 0}
 .ring::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid var(--clano);animation:halo 3s ease-out infinite}
 @keyframes ringshake{0%,60%,100%{rotate:0deg}64%{rotate:14deg}68%{rotate:-12deg}72%{rotate:9deg}76%{rotate:-6deg}80%{rotate:0deg}}
 .a-clano .cover img:not(.ring img){animation:breathe 4s ease-in-out infinite alternate}
+.a-now{--c:#4F6BFF;--glow:rgba(79,107,255,.4);--tx:#e9ebf5;--tx2:#a6abc2;--tx3:#737891;--line2:rgba(255,255,255,.14);color:var(--tx);background:linear-gradient(180deg,#141726,#0d0f18);border-color:rgba(79,107,255,.28);grid-column:1/-1}
+.a-now .cover{height:auto;background:radial-gradient(520px 260px at 15% 0,rgba(79,107,255,.26),transparent 70%),radial-gradient(420px 240px at 100% 100%,rgba(232,62,116,.16),transparent 70%),#0b0d15;padding:22px}
+.nw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.nw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nw{position:relative;display:flex;flex-direction:column;gap:3px;padding:14px 12px 22px;border-radius:14px;text-decoration:none;color:var(--tx);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);overflow:hidden;transition:transform .2s,border-color .2s,background .2s}
+.nw:hover{transform:translateY(-2px);border-color:var(--nc);background:color-mix(in srgb,var(--nc) 12%,transparent)}
+.nw-ic{width:40px;height:40px;margin-bottom:6px;display:block}.nw-ic img{width:100%;height:100%;display:block}
+.nw b{font:700 15px/1.2 var(--disp);letter-spacing:-.01em}.nw small{font-size:12px;color:var(--tx2);line-height:1.35}
+.nw .fx{position:absolute;left:12px;right:12px;bottom:9px;height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.nw .fx::before,.nw .fx::after{content:"";position:absolute;top:0;bottom:0;border-radius:99px;background:var(--nc)}
+.t-launch .nw-ic{animation:nwLaunch 2.6s ease-in-out infinite}@keyframes nwLaunch{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+.t-launch .fx::before{left:0;width:0;animation:nwFill 2.6s ease-in-out infinite}@keyframes nwFill{0%{width:0}55%,100%{width:100%}}
+.t-stora .fx::before{left:0;width:88%;animation:nwFree 3.2s ease-in-out infinite}@keyframes nwFree{0%,15%{width:88%}55%,100%{width:42%}}
+.t-mem .fx::before{left:0;width:60%;animation:nwMem 1.8s ease-in-out infinite alternate}@keyframes nwMem{from{width:34%}to{width:72%}}
+.t-qset .fx{width:22px;right:auto;height:12px;bottom:6px}.t-qset .fx::before{left:2px;top:2px;bottom:2px;width:8px;background:#fff;animation:nwTog 2.4s ease-in-out infinite}.t-qset .fx::after{inset:0;opacity:0;animation:nwTogBg 2.4s ease-in-out infinite}
+@keyframes nwTog{0%,40%{transform:none}50%,90%{transform:translateX(10px)}}@keyframes nwTogBg{0%,40%{opacity:0}50%,90%{opacity:.85}}
+.t-zip .nw-ic{animation:nwZip 2.2s ease-in-out infinite;transform-origin:50% 100%}@keyframes nwZip{0%,50%,100%{transform:none}25%{transform:scale(1.08,.8)}}
+.t-zip .fx::before{left:0;right:0;background:repeating-linear-gradient(90deg,var(--nc) 0 6px,transparent 6px 9px);animation:nwCores 1.1s steps(4) infinite}@keyframes nwCores{to{transform:translateX(9px)}}
+.t-server .fx{background:none;display:flex}.t-server .fx::before,.t-server .fx::after{width:5px;left:0;animation:nwLed 1.2s infinite}.t-server .fx::after{left:10px;animation-delay:.4s}@keyframes nwLed{0%,100%{opacity:1}50%{opacity:.2}}
+.t-client .fx::before{width:26%;left:0;animation:nwMove 1.6s linear infinite}.t-client .fx::after{width:26%;left:0;animation:nwMove 1.6s .8s linear infinite;opacity:.6}@keyframes nwMove{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+.a-now .name h3{font-size:26px}.nw-count{font:600 12px var(--mono);color:#aab5ff;border:1px solid rgba(79,107,255,.35);padding:3px 9px;border-radius:99px}
+.a-now .tags span{border-color:rgba(79,107,255,.3);color:#aab5ff}.a-now .btn.p{background:#4F6BFF;color:#fff}
+@media(min-width:861px){.a-now{flex-direction:row}.a-now .cover{flex:0 0 60%;display:flex;align-items:center}.a-now .body{flex:1}}
 .a-iron{grid-column:1/-1}
 @media(min-width:861px){.a-iron{flex-direction:row}.a-iron .cover{flex:0 0 52%;height:auto;min-height:260px}.a-iron .body{flex:1}}
 
@@ -378,6 +401,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
     <a href="https://kgy9948.github.io/ClaNotiNow/"><i style="background:var(--clano)"></i>ClaNotiNow</a>
+    <a href="#app-now"><i style="background:var(--now)"></i><span lang="ko">Now 시리즈</span><span lang="en">Now series</span></a>
     <a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a>
     <a class="who" href="whoami/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
     <a class="t" href="https://github.com/kgy9948">GitHub</a>
@@ -391,12 +415,13 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
   <div class="wrap">
   <div class="kick reveal">NAMU.LABS · Windows · Android · Minecraft</div>
   <h1 class="reveal" style="--d:.08s"><span lang="ko">필요해서 직접 키운<br><em>앱과 맵</em></span><span lang="en">Apps and maps,<br><em>grown from need</em></span></h1>
-  <p class="lead reveal" style="--d:.16s"><span lang="ko">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, 마인크래프트를 전술 FPS로 바꾸는 맵, 그리고 Claude Code 가 일을 마치면 폰으로 알려 주는 앱. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</span><span lang="en">A recorder that saves the moment you just missed, an app that turns a tablet into a PC control deck, a camera that keeps photos as shot, a map that turns Minecraft into a tactical FPS, and an app that pings your phone when Claude Code is done. All free, open source (MIT) and made together with AI (Claude).</span></p>
+  <p class="lead reveal" style="--d:.16s"><span lang="ko">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, Claude Code 가 일을 마치면 폰으로 알려 주는 앱, PC 를 다루는 작은 Windows 도구 모음, 그리고 마인크래프트를 전술 FPS로 바꾸는 맵. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</span><span lang="en">A recorder that saves the moment you just missed, an app that turns a tablet into a PC control deck, a camera that keeps photos as shot, an app that pings your phone when Claude Code is done, a set of small Windows tools, and a map that turns Minecraft into a tactical FPS. All free, open source (MIT) and made together with AI (Claude).</span></p>
   <div class="chips reveal" style="--d:.24s">
     <a class="chip" style="--c:var(--renow)" href="#app-renow"><i></i>ReNow <small>Windows</small></a>
     <a class="chip" style="--c:var(--deck)" href="#app-decknow"><i></i>DeckNow <small>Windows + Android</small></a>
     <a class="chip" style="--c:var(--cam)" href="#app-realcam"><i></i>RealCam <small>Android</small></a>
     <a class="chip" style="--c:var(--clano)" href="#app-clanotinow"><i></i>ClaNotiNow <small>Windows + Android</small></a>
+    <a class="chip" style="--c:var(--now)" href="#app-now"><i></i><span lang="ko">Now 시리즈</span><span lang="en">Now series</span> <small>Windows · 7</small></a>
     <a class="chip" style="--c:var(--iron)" href="#app-ironsight"><i></i>IRONSIGHT <small>Minecraft Java</small></a>
   </div>
   <div class="stats reveal" style="--d:.32s">
@@ -455,6 +480,17 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
 
+    <article class="app a-now reveal" id="app-now">
+      <div class="cover"><div class="nw-grid"><a class="nw t-launch" style="--nc:#4F6BFF" href="https://kgy9948.github.io/LauncherNow/"><span class="nw-ic"><img src="img/icons/launchernow.svg" alt="" loading="lazy"></span><b>LauncherNow</b><small><span lang="ko">Now 앱 설치 · 업데이트를 한곳에</span><span lang="en">Install and update every Now app</span></small><i class="fx" aria-hidden="true"></i></a><a class="nw t-stora" style="--nc:#F59A12" href="https://kgy9948.github.io/StoraNow/"><span class="nw-ic"><img src="img/icons/storanow.svg" alt="" loading="lazy"></span><b>StoraNow</b><small><span lang="ko">저장 공간 되찾기</span><span lang="en">Win back disk space</span></small><i class="fx" aria-hidden="true"></i></a><a class="nw t-mem" style="--nc:#C548D0" href="https://kgy9948.github.io/MemNow/"><span class="nw-ic"><img src="img/icons/memnow.svg" alt="" loading="lazy"></span><b>MemNow</b><small><span lang="ko">메모리 보기 · 누수 잡기</span><span lang="en">See memory, catch leaks</span></small><i class="fx" aria-hidden="true"></i></a><a class="nw t-qset" style="--nc:#1DB3A0" href="https://kgy9948.github.io/QSetNow/"><span class="nw-ic"><img src="img/icons/qsetnow.svg" alt="" loading="lazy"></span><b>QSetNow</b><small><span lang="ko">새 PC 를 한 번에 준비</span><span lang="en">Set up a new PC in one go</span></small><i class="fx" aria-hidden="true"></i></a><a class="nw t-zip" style="--nc:#E83E74" href="https://kgy9948.github.io/ZipNow/"><span class="nw-ic"><img src="img/icons/zipnow.svg" alt="" loading="lazy"></span><b>ZipNow</b><small><span lang="ko">모든 코어로 압축 · 풀기</span><span lang="en">Compress on every core</span></small><i class="fx" aria-hidden="true"></i></a><a class="nw t-server" style="--nc:#6F83B8" href="https://kgy9948.github.io/ServerNow/"><span class="nw-ic"><img src="img/icons/servernow.svg" alt="" loading="lazy"></span><b>ServerNow</b><small><span lang="ko">이 PC 를 파일 서버로</span><span lang="en">This PC as a file server</span></small><i class="fx" aria-hidden="true"></i></a><a class="nw t-client" style="--nc:#38BBFF" href="https://kgy9948.github.io/ServerNow/client/"><span class="nw-ic"><img src="img/icons/clientnow.svg" alt="" loading="lazy"></span><b>ClientNow</b><small><span lang="ko">두 창 파일 전송</span><span lang="en">Dual-pane file transfer</span></small><i class="fx" aria-hidden="true"></i></a></div></div>
+      <div class="body">
+        <div class="name"><h3><span lang="ko">Now 시리즈</span><span lang="en">Now series</span></h3><span class="nw-count"><span lang="ko">Windows 도구 7종</span><span lang="en">7 Windows tools</span></span></div>
+        <p class="one"><span lang="ko">PC 를 다루는 작고 빠른 도구 모음</span><span lang="en">Small, fast tools for looking after your PC</span></p>
+        <p class="desc"><span lang="ko">설치 관리자 LauncherNow, 저장 공간 StoraNow, 메모리 MemNow, 새 PC 준비 QSetNow, 압축 ZipNow, 파일 서버 ServerNow 와 전송 앱 ClientNow. 모두 같은 화면 틀 · 심플 다크 / 라이트 · 한국어 / English · CLI, 설치 파일은 1 MB 도 안 됩니다.</span><span lang="en">LauncherNow installs the rest; StoraNow for disk space, MemNow for memory, QSetNow for new PCs, ZipNow for archives, ServerNow as a file server and ClientNow for transfers. One shared look, simple dark and light, Korean and English, a CLI, and installers under 1 MB.</span></p>
+        <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>&lt; 1 MB</span><span>CLI</span></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/LauncherNow/"><span lang="ko">LauncherNow 로 모두 설치 →</span><span lang="en">Get them all with LauncherNow →</span></a><a class="btn" href="https://github.com/kgy9948?tab=repositories&amp;q=Now">GitHub</a></div>
+      </div>
+    </article>
+
     <article class="app a-iron reveal" id="app-ironsight" style="--d:.1s">
       <div class="cover"><img src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" data-en-alt="IRONSIGHT title screen" width="640" height="400" loading="lazy"><div class="xh" aria-hidden="true"><b style="--r:0deg"></b><b style="--r:90deg"></b><b style="--r:180deg"></b><b style="--r:270deg"></b><u style="--r:45deg"></u><u style="--r:135deg"></u><u style="--r:225deg"></u><u style="--r:315deg"></u></div></div>
       <div class="body">
@@ -489,7 +525,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 </main>
 
 <footer><div class="wrap">
-  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/ClaNotiNow/"><i style="background:var(--clano)"></i>ClaNotiNow</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
+  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/ClaNotiNow/"><i style="background:var(--clano)"></i>ClaNotiNow</a><a href="https://kgy9948.github.io/LauncherNow/"><i style="background:#4F6BFF"></i>LauncherNow</a><a href="https://kgy9948.github.io/StoraNow/"><i style="background:#F59A12"></i>StoraNow</a><a href="https://kgy9948.github.io/MemNow/"><i style="background:#C548D0"></i>MemNow</a><a href="https://kgy9948.github.io/QSetNow/"><i style="background:#1DB3A0"></i>QSetNow</a><a href="https://kgy9948.github.io/ZipNow/"><i style="background:#E83E74"></i>ZipNow</a><a href="https://kgy9948.github.io/ServerNow/"><i style="background:#6F83B8"></i>ServerNow</a><a href="https://kgy9948.github.io/ServerNow/client/"><i style="background:#38BBFF"></i>ClientNow</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
   <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 프로젝트 MIT License</span><span lang="en">every project MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
   <div><button type="button" id="replay"><span lang="ko">인트로 다시 보기</span><span lang="en">Replay intro</span></button></div>
   <div class="tm"><span lang="ko">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Minecraft, Stream Deck and others are trademarks of their owners.</span> IRONSIGHT: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
@@ -497,8 +533,8 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 
 <script>
 window.KIT = {
-  title: ['NAMU.LABS — ReNow · DeckNow · RealCam · ClaNotiNow · IRONSIGHT', 'NAMU.LABS — ReNow · DeckNow · RealCam · ClaNotiNow · IRONSIGHT'],
-  desc: ['필요해서 직접 키운 앱과 맵: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, Claude Code 완료 알림 ClaNotiNow, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Apps and maps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera, the ClaNotiNow Claude Code notifier and the IRONSIGHT Minecraft FPS map. All free, open source and made with AI (Claude).'],
+  title: ['NAMU.LABS — ReNow · DeckNow · RealCam · ClaNotiNow · Now · IRONSIGHT', 'NAMU.LABS — ReNow · DeckNow · RealCam · ClaNotiNow · Now · IRONSIGHT'],
+  desc: ['필요해서 직접 키운 앱과 맵: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, Claude Code 완료 알림 ClaNotiNow, Windows 도구 모음 Now 시리즈, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Apps and maps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera, the ClaNotiNow Claude Code notifier, the Now series of Windows tools and the IRONSIGHT Minecraft FPS map. All free, open source and made with AI (Claude).'],
   tc: { dark: '#06100b', light: '#f2f7f1' }
 };
 (() => {
@@ -514,6 +550,7 @@ window.KIT = {
     { name: 'DeckNow', color: '#8b7bff', kind: 'app', icon: (x, y) => [[-6, -6], [1, -6], [-6, 1], [1, 1]].map(([a, b]) => `<rect x="${x + a}" y="${y + b}" width="5" height="5" rx="1" fill="#fff"/>`).join('') },
     { name: 'RealCam', color: '#ff5f1f', kind: 'app', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#fff" stroke-width="2.5"/>` },
     { name: 'ClaNotiNow', color: '#3cb371', kind: 'app', icon: (x, y) => `<path d="M${x - 5} ${y + 3}c1.2-1.2 1.4-2.6 1.4-4.6 0-2.4 1.6-4.4 3.6-4.4s3.6 2 3.6 4.4c0 2 .2 3.4 1.4 4.6z" fill="#fff"/><circle cx="${x}" cy="${y + 5}" r="1.6" fill="#fff"/>` },
+    { name: 'Now', color: '#4F6BFF', kind: 'app', icon: (x, y) => `<path d="M${x + 1} ${y - 7}L${x - 4} ${y + 1}h4l-1 6 5-8h-4z" fill="#fff"/>` },
     { name: 'IRONSIGHT', color: '#36e0ff', kind: 'map', icon: (x, y) => `<path d="M${x} ${y - 8}v5M${x} ${y + 3}v5M${x - 8} ${y}h5M${x + 3} ${y}h5" stroke="#07081a" stroke-width="2.2"/>` },
   ];
   const NS = 'http://www.w3.org/2000/svg', TX = 210, TY = 166, N = PROJECTS.length;
@@ -664,7 +701,7 @@ window.KIT = {
   const close=()=>{box.classList.remove('open'); d.style.overflow='';};
   box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();</script><script>/* shared kit: mobile menu (site sections + apps), section highlight */(()=>{
-  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["ClaNotiNow", "https://kgy9948.github.io/ClaNotiNow/", "#3cb371", ["Windows + Android", "Windows + Android"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]]], cur=(document.body.dataset.app||'');
+  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["ClaNotiNow", "https://kgy9948.github.io/ClaNotiNow/", "#3cb371", ["Windows + Android", "Windows + Android"]], ["Now", "https://kgy9948.github.io/#app-now", "#4F6BFF", ["Windows 도구 7종", "7 Windows tools"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]]], cur=(document.body.dataset.app||'');
   const links=[...document.querySelectorAll('nav.top .links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
   if(links.length||document.querySelector('[data-kmenu]')) d.classList.add('kgy-menu');
   const m=document.createElement('div'); m.className='kmenu'; m.id='kmenu';

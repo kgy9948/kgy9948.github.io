@@ -52,6 +52,50 @@ APPS = {
         (S, "M50,75H58"),
         (F, circle(71.5, 36.5, 6.5)),
     ]),
+    "LauncherNow": ("#566079", "#1F2433", [  # rocket + window dot (hub of the Now series)
+        (S, "M54,31c8,6 12,16 10,30h-20c-2,-14 2,-24 10,-30z"),
+        (S, "M44,54l-7,10h8"),
+        (S, "M64,54l7,10h-8"),
+        (S, "M50,69l4,7l4,-7"),
+        (F, circle(54, 45, 5)),
+    ]),
+    "StoraNow": ("#FFB52E", "#E07400", [  # storage cylinder + free-space dot
+        (S, "M35,40a19,6.5 0 1,0 38,0a19,6.5 0 1,0 -38,0"),
+        (S, "M35,40v27a19,6.5 0 0,0 38,0v-27"),
+        (S, "M35,53.5a19,6.5 0 0,0 38,0"),
+        (F, circle(63, 66, 3)),
+    ]),
+    "MemNow": ("#E064E0", "#9A2BB5", [  # RAM stick + one chip
+        (S, rrect(31, 39, 46, 24, 4)),
+        (S, "M40,63v8"),
+        (S, "M51,63v8"),
+        (S, "M68,63v8"),
+        (F, rrect(39, 46, 13, 10, 2.5)),
+    ]),
+    "QSetNow": ("#2FD1B8", "#0B8A80", [  # window + quick bolt
+        (S, rrect(32, 34, 44, 40, 7)),
+        (S, "M32,45H76"),
+        (F, "M57,49L46,62h8l-3,10l12,-14h-8z"),
+    ]),
+    "ZipNow": ("#FF6390", "#D0265A", [  # box + zipper pull
+        (S, rrect(33, 33, 42, 42, 8)),
+        (S, "M54,33v7"),
+        (S, "M54,46v4"),
+        (F, rrect(48.5, 55, 11, 14, 3.5)),
+    ]),
+    "ServerNow": ("#6F83B8", "#2F3E6E", [  # two rack units + status LED
+        (S, rrect(33, 33, 42, 18, 5)),
+        (S, rrect(33, 57, 42, 18, 5)),
+        (S, "M41,42h10"),
+        (S, "M41,66h10"),
+        (F, circle(65, 42, 3.8)),
+    ]),
+    "ClientNow": ("#38BBFF", "#1173D0", [  # laptop + download arrow
+        (S, rrect(37, 35, 34, 26, 4)),
+        (S, "M30,70H78"),
+        (S, "M54,41v8"),
+        (F, "M54,56l-7,-7h14z"),
+    ]),
 }
 
 
