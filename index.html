@@ -18,23 +18,23 @@ d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.l
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* NAMU.LABS (나무 = tree): dark = a forest at night, light = a greenhouse in the morning */
+/* Default look: simple dark / simple light (neutral surfaces, brand colour only as accent). */
 :root{
-  --bg:#06100b; --bg2:#0a1711; --card:#0e1c15; --line:rgba(170,255,210,.08); --line2:rgba(170,255,210,.16); --hov:rgba(170,255,210,.07);
-  --tx:#e7f4ec; --tx2:#9fb9aa; --tx3:#66806f;
+  --bg:#0f1012; --bg2:#141518; --card:#1a1b1f; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15); --hov:rgba(255,255,255,.06);
+  --tx:#eceef1; --tx2:#a4a7ae; --tx3:#6e717a;
   --leaf:#3ddc84; --moss:#a3e635; --mint:#5eead4; --sap:#d9f99d; --bark:#a0805a; --onleaf:#04210f;
-  --navbg:rgba(6,16,11,.78); --ga:rgba(61,220,132,.18); --gb:rgba(163,230,53,.11); --gc:rgba(94,234,212,.12);
-  --ibg1:#0d2218; --ibg2:#06100b; --shadow:rgba(0,0,0,.7);
+  --navbg:rgba(15,16,18,.82); --ga:rgba(61,220,132,.08); --gb:rgba(163,230,53,.05); --gc:rgba(94,234,212,.05);
+  --ibg1:#17191c; --ibg2:#0f1012; --shadow:rgba(0,0,0,.6);
   --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff; --clano:#3cb371;
   --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
   --disp:"Space Grotesk",var(--font); --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 html[data-theme=light]{
-  --bg:#f2f7f1; --bg2:#e7efe5; --card:#ffffff; --line:rgba(20,70,40,.09); --line2:rgba(20,70,40,.17); --hov:rgba(20,110,60,.07);
-  --tx:#0e2116; --tx2:#47604f; --tx3:#7d9384;
+  --bg:#f6f6f7; --bg2:#eeeef0; --card:#ffffff; --line:rgba(0,0,0,.08); --line2:rgba(0,0,0,.15); --hov:rgba(0,0,0,.05);
+  --tx:#16171a; --tx2:#50535b; --tx3:#868991;
   --leaf:#16a34a; --moss:#65a30d; --mint:#0d9488; --sap:#3f6212; --bark:#7a5a3a; --onleaf:#fff;
-  --navbg:rgba(242,247,241,.84); --ga:rgba(22,163,74,.14); --gb:rgba(101,163,13,.12); --gc:rgba(13,148,136,.1);
-  --ibg1:#ffffff; --ibg2:#e4efe1; --shadow:rgba(20,60,30,.28);
+  --navbg:rgba(246,246,247,.86); --ga:rgba(22,163,74,.07); --gb:rgba(101,163,13,.05); --gc:rgba(13,148,136,.04);
+  --ibg1:#ffffff; --ibg2:#ececee; --shadow:rgba(0,0,0,.16);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
