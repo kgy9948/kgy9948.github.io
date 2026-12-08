@@ -206,7 +206,7 @@ section{padding:44px 0}
 .a-clano{--c:var(--clano);--glow:rgba(60,179,113,.4);--tx:#e8efe9;--tx2:#a2b2a8;--tx3:#6f8076;--line2:rgba(255,255,255,.14);color:var(--tx);background:linear-gradient(180deg,#14201a,#0e1411);border-color:rgba(60,179,113,.28);grid-column:1/-1}
 .a-clano .cover{background:radial-gradient(420px 220px at 20% 0,rgba(60,179,113,.28),transparent 70%),radial-gradient(320px 200px at 100% 100%,rgba(255,138,91,.18),transparent 70%),#0b110e;display:grid;place-items:center;padding:24px}
 .a-clano .cover img{max-height:100%;width:auto;max-width:100%;border-radius:14px;box-shadow:0 30px 60px -24px #000}
-.a-clano .name h3{display:flex;align-items:center;gap:10px}.a-clano .name h3 img{width:30px;height:30px;border-radius:8px}
+.name h3:has(img){display:flex;align-items:center;gap:10px}.name h3 img{width:30px;height:30px;flex:none}
 .a-clano .tags span{border-color:rgba(60,179,113,.3);color:#9fd8b6}
 .a-clano .btn.p{background:#2e8b57;color:#fff}
 @media(min-width:861px){.a-clano{flex-direction:row}.a-clano .cover{flex:0 0 52%;height:auto;min-height:260px}.a-clano .body{flex:1}}
@@ -388,7 +388,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <article class="app a-renow reveal" id="app-renow">
       <div class="cover"><span class="badge"><i></i>REC · BUFFER</span><img src="img/renow.png" alt="ReNow 홈 화면" data-en-alt="ReNow home screen" width="1280" height="860" loading="lazy"><div class="buf" id="buf"></div></div>
       <div class="body">
-        <div class="name"><h3>ReNow</h3><span class="ver" data-repo="ReNow"></span></div>
+        <div class="name"><h3><img src="img/icons/renow.svg" alt="">ReNow</h3><span class="ver" data-repo="ReNow"></span></div>
         <p class="one"><span lang="ko">방금 그 장면, 단축키 한 번으로 저장</span><span lang="en">Save the moment you just missed, with one hotkey</span></p>
         <p class="desc"><span lang="ko">화면을 메모리에 계속 담아 두었다가 <b>Ctrl + Alt + F10</b>을 누르면 지나간 N초를 파일로 저장하는 초경량 리플레이 녹화기. GPU 인코딩, 게임 이벤트 자동 클립, 클립 보관함.</span><span lang="en">A tiny replay recorder that keeps your screen in memory and saves the last N seconds when you press <b>Ctrl + Alt + F10</b>. GPU encoding, automatic game-event clips and a clip library.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~640 KB</span></div>
@@ -399,7 +399,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <article class="app a-deck reveal" id="app-decknow" style="--d:.1s">
       <div class="cover"><div class="tablet"><img src="img/decknow.png" alt="DeckNow 태블릿 덱 화면" data-en-alt="DeckNow tablet deck" width="1600" height="1000" loading="lazy"></div></div>
       <div class="body">
-        <div class="name"><h3>DeckNow</h3><span class="ver" data-repo="DeckNow"></span></div>
+        <div class="name"><h3><img src="img/icons/decknow.svg" alt="">DeckNow</h3><span class="ver" data-repo="DeckNow"></span></div>
         <p class="one"><span lang="ko">태블릿을 PC의 컨트롤 데크로</span><span lang="en">Your tablet as a control deck for your PC</span></p>
         <p class="desc"><span lang="ko">안드로이드 태블릿 · 폰을 스트림 덱 · PC 상태 · 볼륨 믹서 · 리모컨 · 미니 모니터로. 태블릿이 없으면 보조 모니터를 덱으로 쓰는 서브 모니터 모드. ReNow와 연동됩니다.</span><span lang="en">Turns an Android tablet or phone into a stream deck, PC stats, volume mixer, remote and mini monitor. No tablet? Sub-monitor mode uses a spare screen as the deck. Works with ReNow.</span></p>
         <div class="tags"><span>Windows + Android 8.0+</span><span>.NET 10 · Compose</span><span lang="ko">테마 12종</span><span lang="en">12 themes</span></div>
@@ -410,7 +410,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <article class="app a-cam reveal" id="app-realcam">
       <div class="cover"><div class="ph"><img src="img/realcam_2.png" alt="RealCam 인스턴트 테마" data-en-alt="RealCam Instant theme" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_1.png" alt="RealCam SLR 모드" data-en-alt="RealCam SLR mode" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_3.png" alt="RealCam 글래스 테마" data-en-alt="RealCam Glass theme" width="600" height="1300" loading="lazy"></div><div class="exif"><span>ƒ/1.7</span><span>1/125s</span><span>ISO 100</span></div></div>
       <div class="body">
-        <div class="name"><h3>RealCam</h3><span class="ver" data-repo="RealCam"></span></div>
+        <div class="name"><h3><img src="img/icons/realcam.svg" alt="">RealCam</h3><span class="ver" data-repo="RealCam"></span></div>
         <p class="one"><span lang="ko">찍힌 그대로 남기는 안드로이드 카메라</span><span lang="en">An Android camera that keeps it as shot</span></p>
         <p class="desc"><span lang="ko">셔터를 꾹 누르는 동안만 화면이 열리는 SLR · 스냅샷 모드, 테마 26종, 필름 프리셋, 다른 기기에서 조작하는 RealConnect, 프레임 · 스트랩 · 워터마크.</span><span lang="en">SLR and Snapshot modes that open the live view only while you hold the shutter, 26 themes, film presets, RealConnect remote control, plus frames, straps and watermarks.</span></p>
         <div class="tags"><span>Android 13+</span><span>Camera2 · Compose</span><span lang="ko">한국어 / English</span><span lang="en">Korean / English</span></div>
@@ -433,7 +433,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <article class="app a-clano reveal" id="app-clanotinow">
       <div class="cover"><img src="img/clanotinow_notif.png" alt="ClaNotiNow 알림: 작업 완료, 답 필요, 사용량" data-en-alt="ClaNotiNow alerts: done, needs an answer, usage" width="720" height="267" loading="lazy"></div>
       <div class="body">
-        <div class="name"><h3><img src="img/clanotinow_icon.png" alt="">ClaNotiNow</h3><span class="ver" data-repo="ClaNotiNow"></span></div>
+        <div class="name"><h3><img src="img/icons/clanotinow.svg" alt="">ClaNotiNow</h3><span class="ver" data-repo="ClaNotiNow"></span></div>
         <p class="one"><span lang="ko">Claude Code 가 끝내면, 폰이 먼저 압니다</span><span lang="en">When Claude Code is done, your phone knows first</span></p>
         <p class="desc"><span lang="ko">무엇을 어떻게 끝냈는지, 남은 질문 · 후속 작업, 사용량 80 · 90 · 99 · 100% 경고와 5시간 · 주간 초기화까지 폰으로. 종단간 암호화, DeckNow 실험실 플러그인으로도.</span><span lang="en">What Claude did and how, open questions and follow-ups, usage warnings at 80, 90, 99 and 100%, and 5-hour and weekly resets, on your phone. End-to-end encrypted, also as a DeckNow Labs plugin.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>Android 8.0+</span><span>Claude Code hooks</span><span>AES-256-GCM</span></div>
