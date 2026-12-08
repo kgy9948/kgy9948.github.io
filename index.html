@@ -99,6 +99,9 @@ body.intro-on main,body.intro-on header,body.intro-on footer{visibility:hidden}
 .top nav a{text-decoration:none;color:var(--tx2);font-size:14px;padding:7px 10px;border-radius:8px;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .top nav a:hover{color:var(--tx);background:var(--hov)}
 .top nav a i{width:7px;height:7px;border-radius:50%}
+.top nav a.who{color:var(--leaf);border:1px solid var(--line2);border-radius:99px;margin-left:6px;font-weight:600}
+.top nav a.who:hover,.top nav a.who[aria-current]{border-color:var(--leaf);background:var(--hov)}
+.top nav a.who svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 /* switches = two seed pods */
 .kctl button{height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);font:700 12px var(--disp);transition:border-color .2s,color .2s,transform .15s}
 .kctl button:hover{border-color:var(--leaf);color:var(--tx);transform:translateY(-1px)}
@@ -342,6 +345,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
     <a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a>
+    <a class="who" href="whoami/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
     <a class="t" href="https://github.com/kgy9948">GitHub</a>
   </nav>
   <!--KIT:CTL--><div class="kctl"><button type="button" class="th" data-kctl="theme" aria-label="Theme"><svg class="ti ti-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="ti ti-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="tl"></span></button><button type="button" class="lg" data-kctl="lang" aria-label="Language"><b class="lk">KO</b><b class="le">EN</b></button><button type="button" class="mn" data-kctl="menu" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><!--/KIT:CTL-->
@@ -438,7 +442,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 </main>
 
 <footer><div class="wrap">
-  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://github.com/kgy9948">GitHub</a></nav>
+  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
   <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 프로젝트 MIT License</span><span lang="en">every project MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
   <div><button type="button" id="replay"><span lang="ko">인트로 다시 보기</span><span lang="en">Replay intro</span></button></div>
   <div class="tm"><span lang="ko">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Minecraft, Stream Deck and others are trademarks of their owners.</span> IRONSIGHT: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
@@ -617,6 +621,7 @@ window.KIT = {
   m.innerHTML='<div class="kmenu-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="kmenu-h"><span>'+(cur||'NAMU.LABS')+'</span><button type="button" aria-label="Close">×</button></div>'
     +(links.length?'<div class="kmenu-t">'+bi('이 페이지','On this page')+'</div><nav class="kmenu-s">'+links.map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')+'</nav>':'')
     +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('전체 보기','See everything')+'</a>'
+    +'<a href="https://kgy9948.github.io/whoami/"'+(/\/whoami\//.test(location.pathname)?' class="cur" aria-current="page"':'')+'><i style="background:currentColor;opacity:.5"></i>'+bi('이 사람은 누구인가요?','WhoAmI')+'</a>'
     +APPS.map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')
     +'<a href="https://github.com/kgy9948'+(cur?'/'+cur:'')+'"><i style="background:currentColor;opacity:.5"></i>GitHub</a></nav></div>';
   document.body.appendChild(m);

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이 사람은 누구인가요? — NAMU.LABS</title>
+<meta name="description" content="NAMU.LABS를 만드는 kgy9948 소개와 버그 리포트 연락처 (이메일 · X · Discord).">
+<meta property="og:title" content="WhoAmI — NAMU.LABS">
+<meta property="og:description" content="Who makes NAMU.LABS, and where to send bug reports.">
+<meta name="theme-color" content="#06100b">
+<!--KIT:BOOT--><script>/* theme + language before first paint */(()=>{const d=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const th=g('kgy.theme')||'auto',lg=g('kgy.lang')||'auto',q=new URLSearchParams(location.search).get('lang');
+d.dataset.themePref=th;d.dataset.theme=(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';
+d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.language||'']).some(l=>/^ko/i.test(l))?'ko':'en');})();</script><!--/KIT:BOOT-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306100b'/%3E%3Cpath d='M16 27V15' stroke='%23a0805a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 17C9 17 7 11 8 6c6 0 9 4 8 11zM16 15c1-6 4-9 9-9 1 5-2 10-9 9z' fill='%233ddc84'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* WhoAmI: the NAMU.LABS forest, with a terminal that answers `whoami` */
+:root{
+  --bg:#06100b; --bg2:#0a1711; --card:#0e1c15; --line:rgba(170,255,210,.08); --line2:rgba(170,255,210,.16); --hov:rgba(170,255,210,.07);
+  --tx:#e7f4ec; --tx2:#9fb9aa; --tx3:#66806f;
+  --leaf:#3ddc84; --moss:#a3e635; --mint:#5eead4; --sap:#d9f99d; --bark:#a0805a; --onleaf:#04210f;
+  --navbg:rgba(6,16,11,.78); --ga:rgba(61,220,132,.18); --gb:rgba(163,230,53,.11); --gc:rgba(94,234,212,.12);
+  --ibg1:#0d2218; --ibg2:#06100b; --shadow:rgba(0,0,0,.7);
+  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff;
+  --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+  --disp:"Space Grotesk",var(--font); --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+html[data-theme=light]{
+  --bg:#f2f7f1; --bg2:#e7efe5; --card:#ffffff; --line:rgba(20,70,40,.09); --line2:rgba(20,70,40,.17); --hov:rgba(20,110,60,.07);
+  --tx:#0e2116; --tx2:#47604f; --tx3:#7d9384;
+  --leaf:#16a34a; --moss:#65a30d; --mint:#0d9488; --sap:#3f6212; --bark:#7a5a3a; --onleaf:#fff;
+  --navbg:rgba(242,247,241,.84); --ga:rgba(22,163,74,.14); --gb:rgba(101,163,13,.12); --gc:rgba(13,148,136,.1);
+  --ibg1:#ffffff; --ibg2:#e4efe1; --shadow:rgba(20,60,30,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--font);letter-spacing:-.005em;overflow-x:hidden;word-break:keep-all;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.top{position:sticky;top:0;z-index:30;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--sp,0) * 100%);background:linear-gradient(90deg,var(--leaf),var(--moss),var(--mint));border-radius:0 2px 2px 0}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 18px var(--disp);letter-spacing:-.02em;flex:none}
+.logo svg{width:24px;height:24px}
+.logo .sprout{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.logo .dot{color:var(--leaf)}
+.top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{text-decoration:none;color:var(--tx2);font-size:14px;padding:7px 10px;border-radius:8px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.top nav a:hover{color:var(--tx);background:var(--hov)}
+.top nav a i{width:7px;height:7px;border-radius:50%}
+.top nav a.who{color:var(--leaf);border:1px solid var(--line2);border-radius:99px;margin-left:6px;font-weight:600}
+.top nav a.who:hover,.top nav a.who[aria-current]{border-color:var(--leaf);background:var(--hov)}
+.top nav a.who svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* switches = two seed pods */
+.kctl button{height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);font:700 12px var(--disp);transition:border-color .2s,color .2s,transform .15s}
+.kctl button:hover{border-color:var(--leaf);color:var(--tx);transform:translateY(-1px)}
+.kctl .ti{color:var(--leaf)}
+html[lang=ko] .kctl .lg .lk,html[lang=en] .kctl .lg .le{color:var(--leaf)}
+@media(max-width:720px){.top nav a.t{display:none}}
+@media(max-width:460px){.kctl .tl{display:none}.logo .lb{display:none}}
+@media(max-width:600px){.top nav[data-kmenu]{display:none}.top .kctl{margin-left:auto}}
+@media(min-width:601px){html.kgy-menu .top .kctl .mn{display:none}}
+
+.kick{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:8px}
+.kick::before{content:"";width:12px;height:8px;border-radius:0 80% 0 80%;background:var(--leaf);flex:none;animation:sway 3s ease-in-out infinite}
+
+main{flex:1;position:relative;overflow:hidden}
+main::before{content:"";position:absolute;inset:-10% -10% auto;height:620px;pointer-events:none;background:radial-gradient(440px 260px at 15% 20%,var(--ga),transparent 70%),radial-gradient(420px 260px at 85% 10%,var(--gc),transparent 70%)}
+.who-in{position:relative;max-width:820px;padding-top:clamp(48px,8vw,90px);padding-bottom:70px}
+h1{font:700 clamp(34px,6.4vw,64px)/1.1 var(--disp);letter-spacing:-.04em;margin:14px 0 26px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--leaf),var(--moss),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* terminal: `$ whoami` types itself */
+.term{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#07120d;box-shadow:0 30px 60px -34px var(--shadow);color:#d8efe2;font:500 14px/1.7 var(--mono)}
+.term-h{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0c1a13;border-bottom:1px solid rgba(170,255,210,.1)}
+.term-h i{width:11px;height:11px;border-radius:50%;background:#2a3a31}
+.term-h i:nth-child(1){background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
+.term-h span{margin-left:8px;font-size:12px;color:#6f8a7b}
+.term-b{padding:16px 18px 18px}
+.pr{color:#3ddc84}
+.cmd{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:6ch;animation:type .7s .35s steps(6) both}
+@keyframes type{from{width:0}}
+.out{color:#fff;font-weight:700;animation:appear .01s 1.15s both}
+.caret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:#3ddc84;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes appear{from{opacity:0}}
+
+.note{margin:22px 0 0;padding:24px 26px;border-radius:18px;background:var(--card);border:1px solid var(--line2);font-size:clamp(16px,2.2vw,18px);line-height:1.9;white-space:pre-line;animation:up .6s 1.3s both}
+.note em{font-style:italic;color:var(--leaf);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.note b{color:var(--leaf);letter-spacing:.02em}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+
+.bug{margin-top:38px;animation:up .6s 1.45s both}
+.bug h2{font:700 clamp(20px,3vw,26px)/1.3 var(--disp);letter-spacing:-.02em;margin:8px 0 16px;display:flex;align-items:center;gap:10px}
+.bug h2 svg{width:22px;height:22px;fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ct{display:grid;gap:12px}
+.c{--c:var(--leaf);position:relative;display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line2);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
+.c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.c:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 18px 40px -26px var(--c)}
+.c .ic{width:48px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--c);color:var(--on,#fff)}
+.c .ic svg{width:24px;height:24px}
+.c .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c .tx{min-width:0;flex:1}
+.c .lb{display:block;font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.c .v{display:block;text-decoration:none;font:700 clamp(16px,2.4vw,19px)/1.35 var(--mono);color:var(--tx);overflow-wrap:anywhere}
+.c .v mark{background:none;color:var(--c)}
+.c small{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--tx2);background:var(--hov);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
+.c .go,.c button{flex:none;font:700 13px var(--font);color:var(--tx2);display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:color .15s,border-color .15s}
+.c button svg{width:15px;height:15px}
+.c:hover .go,.c button:hover{color:var(--tx);border-color:var(--c)}
+.c-mail{--c:var(--leaf);--on:var(--onleaf)}
+.c-x{--c:var(--tx);--on:var(--bg)}
+.c-dc{--c:#5865f2}
+.c-dc .v mark{color:#7f8cff}
+html[data-theme=light] .c-dc .v mark{color:#4752c4}
+.toast{position:fixed;left:50%;bottom:26px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.c{flex-wrap:wrap}.c .tx{flex-basis:calc(100% - 64px)}.c .go,.c button{margin-left:64px}}
+
+footer{padding:34px 0 44px;color:var(--tx3);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--tx2)}
+.sitemap{display:flex;flex-wrap:wrap;gap:6px 18px}.sitemap a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600}.sitemap i{width:7px;height:7px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+/*KIT:CSS*/
+/* ── shared kit: language, app bar, switches, viewer ── */
+html[lang=en] body [lang=ko],html[lang=ko] body [lang=en]{display:none!important}
+html.kgy-tt,html.kgy-tt *,html.kgy-tt *:before,html.kgy-tt *:after{transition:background-color .35s,color .35s,border-color .35s,fill .35s!important}
+.kfam{position:relative;z-index:40;background:var(--kf-bg);color:var(--kf-tx);border-bottom:1px solid var(--kf-line);font:var(--kf-font,500 12.5px/1 Pretendard,"Pretendard Variable",system-ui,sans-serif)}
+.kfam-in{max-width:1180px;margin:0 auto;padding:0 16px;height:36px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.kfam-in::-webkit-scrollbar{display:none}
+.kfam a{color:inherit;text-decoration:none;padding:7px 10px;border-radius:var(--kf-r,7px);display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+.kfam a:hover{color:var(--kf-hi);background:var(--kf-hov)}
+.kfam a.cur{color:var(--kf-hi);background:var(--kf-act)}
+.kfam a.home{color:var(--kf-hi);font-weight:700}
+.kfam a.home svg{width:14px;height:14px}
+.kfam i{width:7px;height:7px;border-radius:50%;flex:none}
+.kfam .sep{width:1px;height:14px;background:var(--kf-line);margin:0 6px;flex:none}
+.kfam .ghl{margin-left:auto;opacity:.7}
+.kctl{display:inline-flex;align-items:center;gap:6px;flex:none}
+.kctl button{cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.kctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kctl .ti{display:none}
+html[data-theme-pref=auto] .kctl .ti-auto,html[data-theme-pref=light] .kctl .ti-light,html[data-theme-pref=dark] .kctl .ti-dark{display:block}
+.kctl .lg b{opacity:.42;font-weight:inherit}
+html[lang=ko] .kctl .lg .lk,html[lang=en] .kctl .lg .le{opacity:1}
+img.zoomable{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:999;background:rgba(6,7,9,.92);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lbx.open{display:flex;animation:lbxIn .18s ease-out}
+.lbx img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 30px 80px -20px #000}
+.lbx .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 22px/1 system-ui;cursor:pointer}
+.lbx .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#c9ccd3;font:500 13px/1.4 Pretendard,system-ui,sans-serif;padding:0 20px}
+@keyframes lbxIn{from{opacity:0}to{opacity:1}}
+.kfam small{opacity:.55;font-size:.88em;font-weight:500}
+@media(max-width:760px){.kfam small{display:none}}
+/* ── section highlight (the site's own nav) ── */
+nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
+/* ── mobile menu: the site's sections + every app (button shows where the section links are hidden) ── */
+.kctl .mn{display:none}
+@media(max-width:900px){html.kgy-menu .kctl .mn{display:inline-flex}}
+.kmenu{position:fixed;inset:0;z-index:998;display:none;background:rgba(5,6,9,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.kmenu.open{display:block;animation:lbxIn .16s ease-out}
+.kmenu-p{position:absolute;top:0;right:0;bottom:0;width:min(330px,88vw);overflow-y:auto;background:var(--kf-bg,#14161b);color:var(--kf-tx,#b9bec8);
+  border-left:1px solid var(--kf-line,#2a2e36);padding:14px 14px 28px;font:var(--kf-font,500 14px/1.35 Pretendard,"Pretendard Variable",system-ui,sans-serif);
+  box-shadow:-30px 0 60px -30px #000;animation:kmIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes kmIn{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.kmenu-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;color:var(--kf-hi,#fff);font-weight:700;font-size:15px}
+.kmenu-h button{width:36px;height:36px;border-radius:50%;border:0;background:var(--kf-hov,rgba(255,255,255,.08));color:inherit;font:400 22px/1 system-ui;cursor:pointer}
+.kmenu-t{margin:16px 4px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.kmenu a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--kf-r,8px);color:inherit;text-decoration:none;font-size:15px}
+.kmenu a:hover,.kmenu a.kon{background:var(--kf-hov,rgba(255,255,255,.07));color:var(--kf-hi,#fff)}
+.kmenu a.cur{background:var(--kf-act,rgba(255,255,255,.1));color:var(--kf-hi,#fff)}
+.kmenu a i{width:8px;height:8px;border-radius:50%;flex:none}
+.kmenu a small{margin-left:auto;opacity:.55;font-size:12px}
+/* ── "more from NAMU.LABS" band above the footer of every app site ── */
+.kmore{background:var(--kf-bg);color:var(--kf-tx);border-top:1px solid var(--kf-line);font:var(--kf-font,500 14px/1.45 Pretendard,"Pretendard Variable",system-ui,sans-serif)}
+.kmore-in{max-width:1180px;margin:0 auto;padding:34px 20px 38px}
+.kmore-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kmore-h b{color:var(--kf-hi);font-size:16px;letter-spacing:.02em}
+.kmore-h a{margin-left:auto;color:inherit;text-decoration:none;font-size:13px;opacity:.8}
+.kmore-h a:hover{color:var(--kf-hi);opacity:1}
+.kmore-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.kmore-g{grid-template-columns:1fr}}
+.kmc{position:relative;display:block;padding:16px 16px 15px 18px;border:1px solid var(--kf-line);border-radius:var(--kf-r,10px);color:inherit;text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s,background .2s}
+.kmc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.kmc:hover{border-color:var(--c);background:var(--kf-hov);transform:translateY(-2px)}
+.kmc .n{display:flex;align-items:center;gap:8px;color:var(--kf-hi);font-weight:700;font-size:15px}
+.kmc .n small{font-weight:500;font-size:11.5px;opacity:.6;color:var(--kf-tx)}
+.kmc .n em{margin-left:auto;font-style:normal;opacity:.5;transition:transform .2s,opacity .2s}
+.kmc:hover .n em{transform:translateX(3px);opacity:1}
+.kmc p{margin:6px 0 0;font-size:13px;line-height:1.45}
+/*/KIT:CSS*/
+</style>
+</head>
+<body data-app="">
+
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><g class="sprout"><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9z" fill="var(--leaf)"/><path d="M12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--moss)"/></g></svg><span>NAMU<span class="dot">.</span><span class="lb">LABS</span></span></a>
+  <nav aria-label="Projects" data-kmenu>
+    <a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a>
+    <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
+    <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
+    <a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a>
+    <a class="who" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
+    <a class="t" href="https://github.com/kgy9948">GitHub</a>
+  </nav>
+  <!--KIT:CTL--><div class="kctl"><button type="button" class="th" data-kctl="theme" aria-label="Theme"><svg class="ti ti-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="ti ti-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="tl"></span></button><button type="button" class="lg" data-kctl="lang" aria-label="Language"><b class="lk">KO</b><b class="le">EN</b></button><button type="button" class="mn" data-kctl="menu" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><!--/KIT:CTL-->
+</div></header>
+
+<main><div class="wrap who-in">
+  <div class="kick">WhoAmI</div>
+  <h1><span lang="ko">이 사람은<br><em>누구인가요?</em></span><span lang="en">Who<em>AmI</em></span></h1>
+
+  <div class="term" aria-label="whoami: kgy9948">
+    <div class="term-h"><i></i><i></i><i></i><span>~/namu.labs</span></div>
+    <div class="term-b"><span class="pr">$</span> <span class="cmd">whoami</span><br><span class="out">kgy9948</span> <span class="pr">$</span> <span class="caret"></span></div>
+  </div>
+
+  <p class="note" lang="ko">내가 만들고 싶은게 있다면 아이디어를 짜서 AI한테 던집니다.
+그게 끝이에요. 제 아이디어는 언제든지 생각나면 바로 노-뜨에 적습미다.
+감자합니다..</p>
+  <p class="note" lang="en">i make apps when i got <em>some</em> ideas with AI.
+that's all. when i got some ideas, i wrote <b>EVERYTHING</b>.
+TH4NKS.</p>
+
+  <section class="bug" aria-labelledby="bug-h">
+    <div class="kick">Bug report</div>
+    <h2 id="bug-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z"/><path d="M12 9v9M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2M9.5 5.5 8 4M14.5 5.5 16 4"/></svg><span lang="ko">버그 리포트는 다음을 이용해주세요.</span><span lang="en">Bug reports to here.</span></h2>
+    <div class="ct">
+      <div class="c c-mail">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="tx"><span class="lb">Email</span><a class="v" href="mailto:kgy9948@naver.com"><mark>kgy9948</mark>@naver.com</a><small><span lang="ko">잘 안봄 ㅅㄱ</span><span lang="en">not use... maybe?</span></small></span>
+        <button type="button" data-copy="kgy9948@naver.com"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span lang="ko">복사</span><span lang="en">Copy</span></button>
+      </div>
+      <a class="c c-x" href="https://x.com/Str_berry_misu" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+        <span class="tx"><span class="lb">X</span><span class="v"><mark>@</mark>Str_berry_misu</span></span>
+        <span class="go"><span lang="ko">열기</span><span lang="en">Open</span> ↗</span>
+      </a>
+      <div class="c c-dc">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></span>
+        <span class="tx"><span class="lb">Discord</span><span class="v"><mark>alter_gate</mark></span></span>
+        <button type="button" data-copy="alter_gate"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span lang="ko">아이디 복사</span><span lang="en">Copy ID</span></button>
+      </div>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
+  <div>© 2026 NAMU.LABS (kgy9948)</div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.KIT = {
+  title: ['이 사람은 누구인가요? — NAMU.LABS', 'WhoAmI — NAMU.LABS'],
+  desc: ['NAMU.LABS를 만드는 kgy9948 소개와 버그 리포트 연락처 (이메일 · X · Discord).', 'Who makes NAMU.LABS, and where to send bug reports (email, X, Discord).'],
+  tc: { dark: '#06100b', light: '#f2f7f1' }
+};
+(() => {
+  // copy buttons (email, Discord ID)
+  const toast = document.getElementById('toast'); let tt = 0;
+  const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); };
+  const fallback = v => { const t = document.createElement('textarea'); t.value = v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const v = b.dataset.copy, en = document.documentElement.lang === 'en';
+    const done = ok => say(ok ? (en ? 'Copied: ' : '복사됨: ') + v : (en ? 'Copy failed — ' : '복사 실패 — ') + v);
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(() => done(true), () => done(fallback(v)));
+    else done(fallback(v));
+  });
+  // scroll progress along the header, like the main page
+  const top = document.getElementById('top');
+  const sp = () => { const h = document.documentElement.scrollHeight - innerHeight; top.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); };
+  addEventListener('scroll', sp, { passive: true }); sp();
+})();
+</script>
+<!--KIT:JS--><div class="lbx" id="lbx" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><img alt=""><div class="cap"></div></div>
+<script>/* shared kit: theme + language switches, image viewer */(()=>{
+  const d=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)'), K=window.KIT||{};
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const en=()=>d.lang==='en';
+  const TL={auto:['자동','Auto'],light:['라이트','Light'],dark:['다크','Dark']};
+  const label=()=>{const p=d.dataset.themePref||'auto',t=TL[p][en()?1:0];
+    document.querySelectorAll('[data-kctl=theme]').forEach(b=>{b.querySelector('.tl').textContent=t;b.title=b.ariaLabel=(en()?'Theme: ':'테마: ')+t+(en()?' (click to change)':' (눌러서 바꾸기)');});
+    document.querySelectorAll('[data-kctl=lang]').forEach(b=>{b.title=b.ariaLabel=en()?'한국어로 보기':'View in English';});};
+  const theme=()=>{const p=d.dataset.themePref||'auto';d.dataset.theme=(p==='dark'||(p==='auto'&&mq.matches))?'dark':'light';
+    const m=document.querySelector('meta[name=theme-color]'); if(m&&K.tc) m.content=K.tc[d.dataset.theme]; label();
+    dispatchEvent(new CustomEvent('kgy:theme',{detail:d.dataset.theme}));};
+  const lang=()=>{const E=en();
+    document.querySelectorAll('[data-en-alt]').forEach(e=>{if(e.dataset.koAlt===undefined)e.dataset.koAlt=e.alt;e.alt=E?e.dataset.enAlt:e.dataset.koAlt;});
+    document.querySelectorAll('[data-en-aria]').forEach(e=>{if(e.dataset.koAria===undefined)e.dataset.koAria=e.getAttribute('aria-label')||'';e.setAttribute('aria-label',E?e.dataset.enAria:e.dataset.koAria);});
+    if(K.title) document.title=K.title[E?1:0];
+    const md=document.querySelector('meta[name=description]'); if(md&&K.desc) md.content=K.desc[E?1:0];
+    label(); dispatchEvent(new CustomEvent('kgy:lang',{detail:d.lang}));};
+  (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(()=>{if((d.dataset.themePref||'auto')==='auto')theme();});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-kctl]'); if(!b) return;
+    if(b.dataset.kctl==='theme'){const o=['auto','light','dark'],p=o[(o.indexOf(d.dataset.themePref||'auto')+1)%3];
+      d.dataset.themePref=p; save('kgy.theme',p); d.classList.add('kgy-tt'); theme(); setTimeout(()=>d.classList.remove('kgy-tt'),450);}
+    else if(b.dataset.kctl==='lang'){d.lang=en()?'ko':'en'; save('kgy.lang',d.lang); lang();}});
+  theme(); lang();
+  /* image viewer */
+  const box=document.getElementById('lbx'), big=box.querySelector('img'), cap=box.querySelector('.cap');
+  const skip='.phone img, nav img, .kfam img, .brand img, .lbx img, .nozoom img, img.nozoom';
+  const ok=im=>!im.matches(skip)&&!im.closest('a')&&(im.naturalWidth||0)>=320;
+  const mark=()=>document.querySelectorAll('img').forEach(im=>{if(ok(im))im.classList.add('zoomable');});
+  addEventListener('load',mark); document.querySelectorAll('img').forEach(im=>im.addEventListener('load',mark,{once:true}));
+  const vis=el=>{const c=el.cloneNode(true); c.querySelectorAll(en()?'[lang=ko]':'[lang=en]').forEach(x=>x.remove()); return c.textContent.trim();};
+  document.addEventListener('click',e=>{const t=e.target.closest('img, .scr'); if(!t) return;
+    const s=t.closest('.scr'), im=s?(s.querySelector('img.on')||t):t; if(!im||im.tagName!=='IMG'||!ok(im)) return;
+    e.preventDefault(); big.src=im.currentSrc||im.src; const f=im.closest('figure'), fc=f&&f.querySelector('figcaption');
+    cap.textContent=fc?vis(fc):(im.alt||''); box.classList.add('open'); d.style.overflow='hidden';});
+  const close=()=>{box.classList.remove('open'); d.style.overflow='';};
+  box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();</script><script>/* shared kit: mobile menu (site sections + apps), section highlight */(()=>{
+  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]]], cur=(document.body.dataset.app||'');
+  const links=[...document.querySelectorAll('nav.top .links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
+  if(links.length||document.querySelector('[data-kmenu]')) d.classList.add('kgy-menu');
+  const m=document.createElement('div'); m.className='kmenu'; m.id='kmenu';
+  const bi=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`;
+  m.innerHTML='<div class="kmenu-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="kmenu-h"><span>'+(cur||'NAMU.LABS')+'</span><button type="button" aria-label="Close">×</button></div>'
+    +(links.length?'<div class="kmenu-t">'+bi('이 페이지','On this page')+'</div><nav class="kmenu-s">'+links.map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')+'</nav>':'')
+    +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('전체 보기','See everything')+'</a>'
+    +'<a href="https://kgy9948.github.io/whoami/"'+(/\/whoami\//.test(location.pathname)?' class="cur" aria-current="page"':'')+'><i style="background:currentColor;opacity:.5"></i>'+bi('이 사람은 누구인가요?','WhoAmI')+'</a>'
+    +APPS.map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')
+    +'<a href="https://github.com/kgy9948'+(cur?'/'+cur:'')+'"><i style="background:currentColor;opacity:.5"></i>GitHub</a></nav></div>';
+  document.body.appendChild(m);
+  const open=()=>{m.classList.add('open'); d.style.overflow='hidden'; m.querySelector('.kmenu-h button').focus();};
+  const close=()=>{m.classList.remove('open'); d.style.overflow='';};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-kctl=menu]')) open();});
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kmenu-h button')||e.target.closest('a')) close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')) close();});
+  /* section highlight: the last section whose top is above 40% of the screen */
+  const ids=links.map(a=>a.getAttribute('href').slice(1)), secs=ids.map(i=>document.getElementById(i)).filter(Boolean);
+  if(!secs.length) return;
+  const all=[...links,...m.querySelectorAll('.kmenu-s a')]; let last='', tk=0;
+  const spy=()=>{tk=0; let on=''; for(const s of secs){ if(s.getBoundingClientRect().top<innerHeight*.4) on=s.id; }
+    if(innerHeight+scrollY>=d.scrollHeight-4) on=secs[secs.length-1].id;
+    if(on===last) return; last=on; all.forEach(a=>a.classList.toggle('kon',a.getAttribute('href')==='#'+on));};
+  addEventListener('scroll',()=>{if(!tk) tk=setTimeout(spy,80);},{passive:true}); spy();
+})();</script><!--/KIT:JS-->
+</body>
+</html>
