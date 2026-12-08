@@ -3,140 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>kgy9948 apps — ReNow · DeckNow · RealCam · IRONSIGHT</title>
-<meta name="description" content="직접 쓰려고 만든 앱 네 개: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
-<meta property="og:title" content="kgy9948 apps">
+<title>NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT</title>
+<meta name="description" content="필요해서 직접 키운 앱 네 그루: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
+<meta property="og:title" content="NAMU.LABS">
 <meta property="og:description" content="ReNow · DeckNow · RealCam · IRONSIGHT — free, open source, made with Claude Code">
 <meta property="og:image" content="https://kgy9948.github.io/img/decknow.png">
-<meta name="theme-color" content="#060709">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060709'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23ff3b3b'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%238b7bff'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%23ff5f1f'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%2336e0ff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#06100b">
+<!--KIT:BOOT--><script>/* theme + language before first paint */(()=>{const d=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const th=g('kgy.theme')||'auto',lg=g('kgy.lang')||'auto',q=new URLSearchParams(location.search).get('lang');
+d.dataset.themePref=th;d.dataset.theme=(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';
+d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.language||'']).some(l=>/^ko/i.test(l))?'ko':'en');})();</script><!--/KIT:BOOT-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306100b'/%3E%3Cpath d='M16 27V15' stroke='%23a0805a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 17C9 17 7 11 8 6c6 0 9 4 8 11zM16 15c1-6 4-9 9-9 1 5-2 10-9 9z' fill='%233ddc84'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
+/* NAMU.LABS (나무 = tree): dark = a forest at night, light = a greenhouse in the morning */
 :root{
-  --bg:#060709; --bg2:#0d0f13; --card:#111318; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-  --tx:#eceef2; --tx2:#a3a8b3; --tx3:#6c717c;
-  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff; --iron2:#b06bff;
+  --bg:#06100b; --bg2:#0a1711; --card:#0e1c15; --line:rgba(170,255,210,.08); --line2:rgba(170,255,210,.16); --hov:rgba(170,255,210,.07);
+  --tx:#e7f4ec; --tx2:#9fb9aa; --tx3:#66806f;
+  --leaf:#3ddc84; --moss:#a3e635; --mint:#5eead4; --sap:#d9f99d; --bark:#a0805a; --onleaf:#04210f;
+  --navbg:rgba(6,16,11,.78); --ga:rgba(61,220,132,.18); --gb:rgba(163,230,53,.11); --gc:rgba(94,234,212,.12);
+  --ibg1:#0d2218; --ibg2:#06100b; --shadow:rgba(0,0,0,.7);
+  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff;
   --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
   --disp:"Space Grotesk",var(--font); --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
+html[data-theme=light]{
+  --bg:#f2f7f1; --bg2:#e7efe5; --card:#ffffff; --line:rgba(20,70,40,.09); --line2:rgba(20,70,40,.17); --hov:rgba(20,110,60,.07);
+  --tx:#0e2116; --tx2:#47604f; --tx3:#7d9384;
+  --leaf:#16a34a; --moss:#65a30d; --mint:#0d9488; --sap:#3f6212; --bark:#7a5a3a; --onleaf:#fff;
+  --navbg:rgba(242,247,241,.84); --ga:rgba(22,163,74,.14); --gb:rgba(101,163,13,.12); --gc:rgba(13,148,136,.1);
+  --ibg1:#ffffff; --ibg2:#e4efe1; --shadow:rgba(20,60,30,.28);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--font);letter-spacing:-.005em;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--font);letter-spacing:-.005em;overflow-x:hidden;word-break:keep-all}
 a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 
-/* ───────── intro ───────── */
-#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(1200px 700px at 50% 45%,#10131a 0%,#060709 60%);overflow:hidden;cursor:pointer}
-#intro.done{animation:introOut .7s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
-@keyframes introOut{to{opacity:0;transform:scale(1.06);filter:blur(6px)}}
-#intro .grid{position:absolute;inset:-50%;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;transform:perspective(600px) rotateX(58deg) translateY(-6%);animation:gridMove 4.6s linear forwards;mask-image:radial-gradient(closest-side,#000 30%,transparent 80%)}
-@keyframes gridMove{to{background-position:0 112px}}
-.stage{position:relative;text-align:center;padding:0 16px}
-.glyphs{display:flex;gap:clamp(16px,4vw,46px);justify-content:center;align-items:flex-start}
-.g{width:clamp(64px,15vw,112px);opacity:0;transform:translateY(18px) scale(.86);animation:gIn .55s cubic-bezier(.2,.9,.3,1.25) forwards}
-.g:nth-child(1){animation-delay:.25s}.g:nth-child(2){animation-delay:.7s}.g:nth-child(3){animation-delay:1.15s}.g:nth-child(4){animation-delay:1.6s}
-@keyframes gIn{to{opacity:1;transform:none}}
-.g .ic{aspect-ratio:1;border-radius:24%;background:#0e1016;border:1px solid var(--line2);position:relative;display:grid;place-items:center;overflow:hidden;box-shadow:0 20px 40px -20px #000}
-.g b{display:block;margin-top:12px;font:700 clamp(11px,1.9vw,14px)/1 var(--disp);letter-spacing:.02em;color:var(--tx2)}
-.g:nth-child(1) .ic{box-shadow:0 0 0 1px rgba(255,59,59,.25),0 20px 50px -18px rgba(255,59,59,.55)}
-.g:nth-child(2) .ic{box-shadow:0 0 0 1px rgba(139,123,255,.25),0 20px 50px -18px rgba(139,123,255,.55)}
-.g:nth-child(3) .ic{box-shadow:0 0 0 1px rgba(255,95,31,.25),0 20px 50px -18px rgba(255,95,31,.55)}
-.g:nth-child(4) .ic{box-shadow:0 0 0 1px rgba(54,224,255,.25),0 20px 50px -18px rgba(54,224,255,.55)}
-/* ReNow: REC dot + ring buffer */
-.rec{width:58%;aspect-ratio:1;border-radius:50%;border:3px solid #2b2f38;position:relative;display:grid;place-items:center}
-.rec::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid transparent;border-top-color:var(--renow);border-right-color:var(--renow);animation:spin 1.1s linear infinite}
-.rec i{width:46%;aspect-ratio:1;border-radius:50%;background:var(--renow);animation:pulse .9s ease-in-out infinite alternate}
-.rect{position:absolute;bottom:9%;font:700 clamp(7px,1.2vw,10px)/1 var(--mono);color:var(--renow);letter-spacing:.08em}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{from{transform:scale(.8);opacity:.75}to{transform:scale(1.05);opacity:1}}
-/* DeckNow: key wave */
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7%;width:66%}
-.keys i{aspect-ratio:1;border-radius:22%;background:#1b1f2c;border:1px solid #2a3146;animation:press 1.2s ease-in-out infinite}
-.keys i:nth-child(1){--c:var(--renow);animation-delay:.9s}.keys i:nth-child(2){--c:var(--deck2);animation-delay:1s}.keys i:nth-child(3){--c:var(--deck);animation-delay:1.1s}
-.keys i:nth-child(4){--c:var(--deck2);animation-delay:1s}.keys i:nth-child(5){--c:#f76b15;animation-delay:1.1s}.keys i:nth-child(6){--c:var(--renow);animation-delay:1.2s}
-.keys i:nth-child(7){--c:var(--deck);animation-delay:1.1s}.keys i:nth-child(8){--c:#3e63dd;animation-delay:1.2s}.keys i:nth-child(9){--c:var(--deck2);animation-delay:1.3s}
-@keyframes press{0%,60%,100%{background:#1b1f2c;transform:none}25%{background:var(--c);transform:scale(.86);box-shadow:0 0 14px var(--c)}}
-/* RealCam: aperture */
-.ap{width:66%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#2a1d16,#3a271c,#2a1d16,#3a271c,#2a1d16,#3a271c,#2a1d16);border:3px solid var(--cam);position:relative;overflow:hidden;animation:spin 6s linear infinite}
-.ap i{position:absolute;inset:0;margin:auto;width:70%;aspect-ratio:1;background:#000;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);animation:iris 1.6s cubic-bezier(.6,0,.3,1) 1.3s infinite}
-.ap i::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a6b8a,#0b0f18 70%)}
-@keyframes iris{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(.3) rotate(60deg)}60%{transform:scale(.3) rotate(60deg)}}
-.flashx{position:absolute;inset:0;background:#fff;opacity:0;animation:camflash 1.6s 1.3s infinite}
-@keyframes camflash{0%,44%,62%,100%{opacity:0}50%{opacity:.85}}
-/* IRONSIGHT: crosshair */
-.xh{width:62%;aspect-ratio:1;border-radius:50%;border:3px solid var(--iron);position:relative;animation:aim 1.8s cubic-bezier(.3,0,.2,1) 1.6s both}
-.xh::before,.xh::after{content:"";position:absolute;background:var(--iron)}
-.xh::before{left:50%;top:-22%;bottom:-22%;width:3px;transform:translateX(-50%);clip-path:polygon(0 0,100% 0,100% 30%,0 30%,0 70%,100% 70%,100% 100%,0 100%)}
-.xh::after{top:50%;left:-22%;right:-22%;height:3px;transform:translateY(-50%);clip-path:polygon(0 0,30% 0,30% 100%,0 100%,0 0,70% 0,100% 0,100% 100%,70% 100%,70% 0)}
-.xh i{position:absolute;inset:0;margin:auto;width:14%;aspect-ratio:1;background:#ff3fa4;box-shadow:0 0 10px #ff3fa4}
-@keyframes aim{0%{transform:scale(1.9) rotate(-90deg);opacity:0}60%{transform:scale(.92) rotate(0);opacity:1}100%{transform:scale(1)}}
-.ic .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(54,224,255,.06) 0 2px,transparent 2px 5px)}
-/* title */
-.ititle{margin-top:clamp(26px,6vh,46px);font:700 clamp(30px,7vw,64px)/1 var(--disp);letter-spacing:-.04em;display:flex;justify-content:center}
-.ititle span{opacity:0;transform:translateY(.4em);animation:ch .45s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(2.1s + var(--i) * 45ms)}
-.ititle .sl{color:var(--tx3);margin:0 .12em}
-.ititle .ap2{background:linear-gradient(90deg,var(--renow),var(--deck),var(--cam),var(--iron));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ───────── intro: a tree grows four apps ───────── */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(1100px 700px at 50% 40%,var(--ibg1) 0%,var(--ibg2) 65%);overflow:hidden;cursor:pointer}
+#intro.done{animation:introOut .75s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+@keyframes introOut{to{opacity:0;transform:scale(1.05);filter:blur(6px)}}
+.stage{position:relative;text-align:center;padding:0 16px;z-index:1}
+.tree{width:min(540px,88vw);height:auto;overflow:visible}
+.tree .br{fill:none;stroke:var(--bark);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s cubic-bezier(.5,0,.3,1) forwards}
+.tree .trunk{stroke-width:10;animation-delay:.15s;animation-duration:.7s}
+.tree .b1,.tree .b4{stroke-width:5;animation-delay:.8s}.tree .b2,.tree .b3{stroke-width:5;animation-delay:.9s}
+.tree .tw{stroke-width:2.5;animation-delay:1.25s;animation-duration:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tree .ground{fill:var(--leaf);opacity:0;animation:gfade .6s .1s forwards}
+@keyframes gfade{to{opacity:.28}}
+.tree .lf{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.2,.9,.3,1.4) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.tree .node{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .55s cubic-bezier(.2,.9,.3,1.5) forwards}
+.tree .n1{animation-delay:1.45s}.tree .n2{animation-delay:1.6s}.tree .n3{animation-delay:1.75s}.tree .n4{animation-delay:1.9s}
+.tree .halo{transform-box:fill-box;transform-origin:center;opacity:0;animation:halo 1.6s ease-out infinite}
+.tree .n1 .halo{animation-delay:1.6s}.tree .n2 .halo{animation-delay:1.75s}.tree .n3 .halo{animation-delay:1.9s}.tree .n4 .halo{animation-delay:2.05s}
+@keyframes halo{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.tree text{font:700 12px var(--mono);fill:var(--tx2);letter-spacing:.04em;opacity:0;animation:fadeIn .5s forwards}
+.tree .t1{animation-delay:1.7s}.tree .t2{animation-delay:1.85s}.tree .t3{animation-delay:2s}.tree .t4{animation-delay:2.15s}
+@keyframes fadeIn{to{opacity:1}}
+.ititle{margin-top:clamp(14px,3vh,26px);font:700 clamp(34px,8vw,72px)/1 var(--disp);letter-spacing:-.04em;display:flex;justify-content:center}
+.ititle span{opacity:0;transform:translateY(.45em) rotate(6deg);animation:ch .5s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:calc(2.15s + var(--i) * 55ms)}
+.ititle .dot{color:var(--leaf)}
+.ititle .lb{background:linear-gradient(90deg,var(--leaf),var(--moss));-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes ch{to{opacity:1;transform:none}}
-.isub{margin-top:14px;color:var(--tx2);font-size:clamp(13px,2vw,16px);opacity:0;animation:gIn .6s 2.75s forwards}
-.ibar{width:min(320px,70vw);height:2px;margin:26px auto 0;background:var(--line);border-radius:2px;overflow:hidden}
-.ibar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--renow),var(--deck),var(--cam),var(--iron));animation:bar 4s linear forwards}
+.isub{margin-top:14px;color:var(--tx2);font-size:clamp(13px,2vw,16px);opacity:0;animation:up .6s 2.8s forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ibar{width:min(320px,70vw);height:3px;margin:24px auto 0;background:var(--line);border-radius:3px;overflow:hidden}
+.ibar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--leaf),var(--moss),var(--mint));animation:bar 4s linear forwards}
 @keyframes bar{to{transform:scaleX(1)}}
-.skip{position:absolute;right:20px;bottom:20px;z-index:2;background:rgba(255,255,255,.08);border:1px solid var(--line2);color:var(--tx2);font:500 13px var(--font);padding:8px 14px;border-radius:99px;cursor:pointer}
-.skip:hover{color:#fff;background:rgba(255,255,255,.14)}
-.shutter{position:fixed;inset:0;z-index:101;background:#fff;opacity:0;pointer-events:none}
-.shutter.go{animation:shut .55s ease-out}
-@keyframes shut{0%{opacity:0}15%{opacity:.75}100%{opacity:0}}
+.skip{position:absolute;right:20px;bottom:20px;z-index:2;background:var(--hov);border:1px solid var(--line2);color:var(--tx2);font:500 13px var(--font);padding:8px 14px;border-radius:99px;cursor:pointer}
+.skip:hover{color:var(--tx)}
+.wipe{position:fixed;inset:0;z-index:101;background:radial-gradient(circle at 50% 45%,var(--leaf),transparent 70%);opacity:0;pointer-events:none}
+.wipe.go{animation:wipe .7s ease-out}
+@keyframes wipe{0%{opacity:0}20%{opacity:.45}100%{opacity:0}}
 body.intro-on{overflow:hidden}
-body.intro-on main,body.intro-on header,body.intro-on .top{visibility:hidden}
+body.intro-on main,body.intro-on header,body.intro-on footer{visibility:hidden}
+/* drifting leaves (intro + hero) */
+.fall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fall i{position:absolute;top:-30px;width:var(--s,14px);height:calc(var(--s,14px) * .62);border-radius:0 80% 0 80%;background:linear-gradient(135deg,var(--leaf),var(--moss));opacity:var(--o,.5);animation:fall var(--t,12s) linear var(--d,0s) infinite}
+@keyframes fall{0%{transform:translate(0,-5vh) rotate(0)}25%{transform:translate(28px,25vh) rotate(90deg)}50%{transform:translate(-18px,55vh) rotate(180deg)}75%{transform:translate(24px,85vh) rotate(260deg)}100%{transform:translate(-6px,115vh) rotate(360deg)}}
 
 /* ───────── page ───────── */
-.top{position:sticky;top:0;z-index:30;background:rgba(6,7,9,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px var(--disp);letter-spacing:-.02em}
-.dots{display:grid;grid-template-columns:repeat(2,8px);gap:3px}
-.dots i{width:8px;height:8px;border-radius:50%}
-.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top{position:sticky;top:0;z-index:30;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--sp,0) * 100%);background:linear-gradient(90deg,var(--leaf),var(--moss),var(--mint));border-radius:0 2px 2px 0}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 18px var(--disp);letter-spacing:-.02em;flex:none}
+.logo svg{width:24px;height:24px}
+.logo .sprout{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.logo .dot{color:var(--leaf)}
+.top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .top nav::-webkit-scrollbar{display:none}
-.top nav a{text-decoration:none;color:var(--tx2);font-size:14px;padding:7px 11px;border-radius:8px;white-space:nowrap;display:flex;align-items:center;gap:7px}
-.top nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.top nav a{text-decoration:none;color:var(--tx2);font-size:14px;padding:7px 10px;border-radius:8px;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.top nav a:hover{color:var(--tx);background:var(--hov)}
 .top nav a i{width:7px;height:7px;border-radius:50%}
+/* switches = two seed pods */
+.kctl button{height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);font:700 12px var(--disp);transition:border-color .2s,color .2s,transform .15s}
+.kctl button:hover{border-color:var(--leaf);color:var(--tx);transform:translateY(-1px)}
+.kctl .ti{color:var(--leaf)}
+html[lang=ko] .kctl .lg .lk,html[lang=en] .kctl .lg .le{color:var(--leaf)}
 @media(max-width:720px){.top nav a.t{display:none}}
+@media(max-width:460px){.kctl .tl{display:none}.logo .lb{display:none}}
 
-.hero{position:relative;padding:clamp(70px,12vw,130px) 0 70px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:640px;background:radial-gradient(420px 260px at 18% 30%,rgba(255,59,59,.16),transparent 70%),radial-gradient(460px 280px at 45% 10%,rgba(139,123,255,.18),transparent 70%),radial-gradient(420px 260px at 70% 35%,rgba(255,95,31,.13),transparent 70%),radial-gradient(420px 260px at 92% 15%,rgba(54,224,255,.14),transparent 70%);pointer-events:none}
-.kick{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3)}
-.hero h1{position:relative;font:700 clamp(38px,7.4vw,84px)/1.04 var(--disp);letter-spacing:-.045em;margin:16px 0 22px;word-break:keep-all}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--renow),var(--deck) 35%,var(--cam) 65%,var(--iron));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{position:relative;max-width:680px;color:var(--tx2);font-size:clamp(16px,2vw,19px);margin:0;word-break:keep-all}
-.chips{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.hero{position:relative;padding:clamp(70px,11vw,124px) 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:680px;background:radial-gradient(460px 280px at 15% 30%,var(--ga),transparent 70%),radial-gradient(420px 260px at 55% 5%,var(--gb),transparent 70%),radial-gradient(460px 280px at 90% 30%,var(--gc),transparent 70%);pointer-events:none;animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:translateY(0) scale(1)}to{transform:translateY(-14px) scale(1.04)}}
+/* growth rings */
+.rings{position:absolute;right:-180px;top:-120px;width:640px;height:640px;pointer-events:none;opacity:.55}
+.rings circle{fill:none;stroke:var(--line2);transform-origin:320px 320px}
+.rings circle:nth-child(odd){stroke-dasharray:3 9;animation:turn 60s linear infinite}
+.rings circle:nth-child(even){stroke-dasharray:40 14;animation:turn 90s linear infinite reverse}
+.rings circle:nth-child(3){stroke:var(--leaf);opacity:.5}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:760px){.rings{right:-320px;opacity:.35}}
+.kick{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:8px}
+.kick::before{content:"";width:12px;height:8px;border-radius:0 80% 0 80%;background:var(--leaf);flex:none;animation:sway 3s ease-in-out infinite}
+.hero h1{position:relative;font:700 clamp(38px,7.2vw,82px)/1.05 var(--disp);letter-spacing:-.045em;margin:16px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--leaf),var(--moss) 30%,var(--mint) 60%,var(--leaf));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{to{background-position:-220% 0}}
+.hero p.lead{position:relative;max-width:680px;color:var(--tx2);font-size:clamp(16px,2vw,19px);margin:0}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
 .chip{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:9px 16px 9px 10px;font-weight:600;font-size:14px;transition:transform .15s,border-color .15s}
 .chip:hover{transform:translateY(-2px);border-color:var(--c)}
-.chip i{width:22px;height:22px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 0 16px -2px var(--c)}
+.chip i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 16px -2px var(--c)}
 .chip small{color:var(--tx3);font-weight:500}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:46px;border:1px solid var(--line2);border-radius:18px;background:var(--card);overflow:hidden}
+.stats div{padding:18px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(26px,3.4vw,38px)/1 var(--disp);letter-spacing:-.03em;color:var(--leaf)}
+.stats span{font-size:13px;color:var(--tx2)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* reveal uses `translate` so cards can still tilt with `transform` */
+.reveal{opacity:0;translate:0 24px;transition:opacity .75s var(--d,0s),translate .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.reveal.in{opacity:1;translate:none}
 
-section{padding:40px 0}
+section{padding:44px 0}
 .sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
-.sh h2{font:700 clamp(26px,4vw,38px)/1.15 var(--disp);letter-spacing:-.035em;margin:8px 0 0;word-break:keep-all}
-.sh p{color:var(--tx2);margin:0;max-width:460px}
+.sh h2{font:700 clamp(26px,4vw,38px)/1.15 var(--disp);letter-spacing:-.035em;margin:8px 0 0}
+.sh p{color:var(--tx2);margin:0;max-width:470px}
 
-/* app cards */
+/* app cards keep their own looks */
 .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:860px){.apps{grid-template-columns:1fr}}
-.app{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);display:flex;flex-direction:column;isolation:isolate;transition:transform .25s,box-shadow .25s}
-.app:hover{transform:translateY(-4px);box-shadow:0 40px 80px -40px var(--glow)}
+.app{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);display:flex;flex-direction:column;isolation:isolate;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .25s ease-out,box-shadow .25s}
+.app:hover{--lift:-4px;box-shadow:0 40px 80px -40px var(--glow)}
+.app::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.1),transparent 60%);opacity:0;transition:opacity .3s}
+.app:hover::after{opacity:1}
+.a-renow,.a-deck,.a-iron{--tx:#eceef2;--tx2:#a3a8b3;--tx3:#6c717c;--line2:rgba(255,255,255,.14);color:var(--tx)}
 .cover{position:relative;height:clamp(230px,30vw,310px);overflow:hidden}
 .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .name{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .name h3{margin:0;font:700 28px/1 var(--disp);letter-spacing:-.03em}
 .ver{font:700 11px var(--mono);padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--tx2);letter-spacing:.04em}
 .ver:empty{display:none}
-.one{margin:0;font-size:17px;font-weight:600;word-break:keep-all}
-.desc{margin:0;color:var(--tx2);font-size:15px;word-break:keep-all}
+.one{margin:0;font-size:17px;font-weight:600}
+.desc{margin:0;color:var(--tx2);font-size:15px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tags span{font:600 11.5px var(--mono);padding:4px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--tx2)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
@@ -144,35 +170,30 @@ section{padding:40px 0}
 .btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
 .btn.p{background:var(--c);border-color:transparent;color:#fff}
 .btn.p:hover{filter:brightness(1.1);background:var(--c)}
-
-/* ReNow card: broadcast dark + REC */
 .a-renow{--c:var(--renow);--glow:rgba(255,59,59,.45);background:linear-gradient(180deg,#121317,#0c0d10)}
 .a-renow .cover{background:radial-gradient(500px 220px at 70% 0,rgba(255,59,59,.22),transparent 70%),#0c0d10;padding:28px 0 0 28px}
 .a-renow .cover img{width:118%;max-width:none;border-radius:12px 0 0 0;border:1px solid var(--line2);border-right:0;border-bottom:0;box-shadow:0 30px 60px -20px #000}
 .a-renow .badge{position:absolute;top:16px;right:16px;z-index:2;font:700 11px var(--mono);letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,59,59,.5);padding:5px 9px;border-radius:6px;display:flex;align-items:center;gap:7px}
 .a-renow .badge i{width:8px;height:8px;border-radius:50%;background:var(--renow);animation:pulse .8s infinite alternate}
+@keyframes pulse{from{transform:scale(.8);opacity:.75}to{transform:scale(1.05);opacity:1}}
 .buf{position:absolute;left:28px;right:28px;bottom:16px;z-index:2;display:flex;gap:3px}
 .buf i{flex:1;height:6px;border-radius:2px;background:#2a2d35;animation:bufc 3s linear infinite;animation-delay:calc(var(--i) * .1s)}
 @keyframes bufc{0%{background:#2a2d35}5%,70%{background:var(--renow)}100%{background:#2a2d35}}
-/* DeckNow card: navy tactile */
 .a-deck{--c:#6d5cff;--glow:rgba(139,123,255,.5);background:linear-gradient(180deg,#121732,#0a0e1a)}
 .a-deck .cover{background:radial-gradient(400px 220px at 30% 10%,rgba(139,123,255,.3),transparent 70%),radial-gradient(300px 200px at 90% 90%,rgba(18,165,148,.22),transparent 70%),#0a0e1a;display:grid;place-items:center;padding:24px}
 .tablet{width:min(92%,470px);padding:10px;border-radius:20px;background:#05070d;border:1px solid #2a324f;box-shadow:0 30px 70px -20px #000;transform:perspective(900px) rotateX(10deg) rotateZ(-3deg);transition:transform .4s}
 .a-deck:hover .tablet{transform:perspective(900px) rotateX(4deg) rotateZ(-1deg) translateY(-4px)}
 .tablet img{border-radius:11px}
-/* RealCam card: photo paper */
-.a-cam{--c:var(--cam);--glow:rgba(255,95,31,.4);background:#f1ece2;color:#1d1a16;border-color:#d8d0c1}
-.a-cam .desc,.a-cam .tags span{color:#5e574c}.a-cam .tags span{border-color:#cfc6b5}
+.a-cam{--c:var(--cam);--glow:rgba(255,95,31,.4);--tx2:#5e574c;--line2:#cfc6b5;background:#f1ece2;color:#1d1a16;border-color:#d8d0c1}
 .a-cam .ver{background:#e3dbcd;color:#5e574c}
-.a-cam .btn{border-color:#cfc6b5;background:#fff8ee;color:#1d1a16}.a-cam .btn:hover{background:#fff}
+.a-cam .btn{background:#fff8ee;color:#1d1a16}.a-cam .btn:hover{background:#fff}
 .a-cam .btn.p{background:var(--cam);color:#fff}
-.a-cam .cover{background:radial-gradient(circle at 50% 120%,#e6dccb,#f1ece2 60%);display:flex;justify-content:center;align-items:flex-start;padding-top:26px;gap:0}
+.a-cam .cover{background:radial-gradient(circle at 50% 120%,#e6dccb,#f1ece2 60%);display:flex;justify-content:center;align-items:flex-start;padding-top:26px}
 .a-cam .cover::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");pointer-events:none}
 .ph{width:min(30%,150px);border-radius:18px;border:5px solid #1d1a16;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.45);background:#000;transition:transform .35s}
 .ph:nth-child(1){transform:rotate(-8deg) translate(24px,22px)}.ph:nth-child(2){z-index:2}.ph:nth-child(3){transform:rotate(8deg) translate(-24px,22px)}
 .a-cam:hover .ph:nth-child(1){transform:rotate(-11deg) translate(10px,16px)}.a-cam:hover .ph:nth-child(3){transform:rotate(11deg) translate(-10px,16px)}
 .exif{position:absolute;left:16px;bottom:14px;z-index:3;font:700 10.5px var(--mono);letter-spacing:.06em;color:#5e574c;display:flex;gap:10px}
-/* IRONSIGHT card: neon pixel night */
 .a-iron{--c:#0fb8e0;--glow:rgba(54,224,255,.45);background:linear-gradient(180deg,#0d0f24,#07081a);border-color:rgba(54,224,255,.25)}
 .a-iron h3{font-family:"Press Start 2P",var(--disp);font-size:20px;letter-spacing:0;background:linear-gradient(180deg,#e8f6ff 40%,#8fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .a-iron .cover{background:#07081a}
@@ -181,29 +202,31 @@ section{padding:40px 0}
 .a-iron .tags span{border-color:rgba(54,224,255,.3);color:#9fdcf0}
 .a-iron .ai{font-size:13px;color:#9fdcf0;margin:0}
 
-/* together */
 .together{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:860px){.together{grid-template-columns:1fr}}
-.tg{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px}
-.tg h4{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}
-.tg p{margin:0;color:var(--tx2);font-size:14.5px;word-break:keep-all}
+.tg{background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px;transition:transform .2s,border-color .2s}
+.tg:hover{transform:translateY(-3px);border-color:var(--leaf)}
+.tg h4{margin:0 0 6px;font-size:17px}
+.tg p{margin:0;color:var(--tx2);font-size:14.5px}
 .tg .pair{display:flex;gap:6px;margin-bottom:12px}
 .tg .pair i{width:10px;height:10px;border-radius:50%}
+.tg .pair i:last-child{animation:pulse 1.2s ease-in-out infinite alternate}
 
-/* IRONSIGHT detail */
 #ironsight{scroll-margin-top:70px}
-.iron{border-radius:26px;overflow:hidden;border:1px solid rgba(54,224,255,.22);background:radial-gradient(700px 300px at 10% 0,rgba(176,107,255,.2),transparent 70%),radial-gradient(600px 300px at 100% 100%,rgba(54,224,255,.14),transparent 70%),#07081a}
+.iron{--line2:rgba(255,255,255,.14);color:#eceef2;border-radius:26px;overflow:hidden;border:1px solid rgba(54,224,255,.22);background:radial-gradient(700px 300px at 10% 0,rgba(176,107,255,.2),transparent 70%),radial-gradient(600px 300px at 100% 100%,rgba(54,224,255,.14),transparent 70%),#07081a}
 .iron .in{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;padding:clamp(24px,4vw,44px)}
+.iron .in>*{min-width:0}
 @media(max-width:900px){.iron .in{grid-template-columns:1fr}}
+.iron .kick{color:#7fa6ff}.iron .kick::before{background:#36e0ff}
 .iron .logo2{font:400 clamp(22px,4vw,34px)/1.2 "Press Start 2P",var(--disp);margin:6px 0 14px;background:linear-gradient(180deg,#f4fbff 45%,#7fa6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.iron p{color:#b7c3dc;margin:0 0 14px;word-break:keep-all}
+.iron p{color:#b7c3dc;margin:0 0 14px}
 .feat{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px}
-.feat li{display:flex;gap:10px;color:#cfd8ea;font-size:15px;word-break:keep-all}
+.feat li{display:flex;gap:10px;color:#cfd8ea;font-size:15px}
 .feat b{color:#fff}
-.feat span{flex:none;width:26px;text-align:center}
-.warn{font-size:13px;color:#ffd38a;background:rgba(255,190,80,.08);border:1px solid rgba(255,190,80,.25);border-radius:12px;padding:10px 14px;margin:0 0 16px;word-break:keep-all}
+.feat>li>span{flex:none;width:26px;text-align:center}
+.warn{font-size:13px;color:#ffd38a;background:rgba(255,190,80,.08);border:1px solid rgba(255,190,80,.25);border-radius:12px;padding:10px 14px;margin:0 0 16px}
 .uiimg{border-radius:14px;border:1px solid rgba(54,224,255,.3);image-rendering:pixelated;width:100%;box-shadow:0 30px 60px -30px #000}
-.maps{margin-top:6px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.maps{margin-top:6px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .maps .track{display:flex;gap:12px;width:max-content;animation:marq 40s linear infinite;padding:4px 0 18px}
 .maps:hover .track{animation-play-state:paused}
 .maps figure{margin:0;width:220px;flex:none}
@@ -211,110 +234,162 @@ section{padding:40px 0}
 .maps figcaption{font:700 10px "Press Start 2P",var(--mono);color:#8ea3c8;margin-top:8px;letter-spacing:.02em}
 @keyframes marq{to{transform:translateX(-50%)}}
 
-/* AI notice */
-.ainote{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:linear-gradient(135deg,rgba(217,119,87,.14),rgba(217,119,87,.04));border:1px solid rgba(217,119,87,.35);border-radius:20px;padding:24px 26px}
-.ainote .mk{width:46px;height:46px;border-radius:13px;background:#d97757;display:grid;place-items:center;font:700 14px var(--mono);color:#fff}
+.ainote{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:linear-gradient(135deg,var(--ga),transparent);border:1px solid var(--line2);border-radius:20px;padding:24px 26px}
+.ainote .mk{width:46px;height:46px;border-radius:13px;background:var(--leaf);display:grid;place-items:center;font:700 14px var(--mono);color:var(--onleaf)}
 .ainote h3{margin:0 0 6px;font-size:18px}
-.ainote p{margin:0;color:var(--tx2);font-size:15px;word-break:keep-all}
+.ainote p{margin:0;color:var(--tx2);font-size:15px}
 
 footer{padding:50px 0 60px;color:var(--tx3);font-size:13.5px;border-top:1px solid var(--line);margin-top:50px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{color:var(--tx2)}
 footer button{background:none;border:0;color:var(--tx2);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
-.tm{flex-basis:100%;font-size:12px;color:#4d525c}
+.tm{flex-basis:100%;font-size:12px;color:var(--tx3)}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.reveal{opacity:1;translate:none}.fall{display:none}}
+/*KIT:CSS*/
+/* ── shared kit: language, app bar, switches, viewer ── */
+html[lang=en] body [lang=ko],html[lang=ko] body [lang=en]{display:none!important}
+html.kgy-tt,html.kgy-tt *,html.kgy-tt *:before,html.kgy-tt *:after{transition:background-color .35s,color .35s,border-color .35s,fill .35s!important}
+.kfam{position:relative;z-index:40;background:var(--kf-bg);color:var(--kf-tx);border-bottom:1px solid var(--kf-line);font:var(--kf-font,500 12.5px/1 Pretendard,"Pretendard Variable",system-ui,sans-serif)}
+.kfam-in{max-width:1180px;margin:0 auto;padding:0 16px;height:36px;display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.kfam-in::-webkit-scrollbar{display:none}
+.kfam a{color:inherit;text-decoration:none;padding:7px 10px;border-radius:var(--kf-r,7px);display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+.kfam a:hover{color:var(--kf-hi);background:var(--kf-hov)}
+.kfam a.cur{color:var(--kf-hi);background:var(--kf-act)}
+.kfam a.home{color:var(--kf-hi);font-weight:700}
+.kfam a.home svg{width:14px;height:14px}
+.kfam i{width:7px;height:7px;border-radius:50%;flex:none}
+.kfam .sep{width:1px;height:14px;background:var(--kf-line);margin:0 6px;flex:none}
+.kfam .ghl{margin-left:auto;opacity:.7}
+.kctl{display:inline-flex;align-items:center;gap:6px;flex:none}
+.kctl button{cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.kctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kctl .ti{display:none}
+html[data-theme-pref=auto] .kctl .ti-auto,html[data-theme-pref=light] .kctl .ti-light,html[data-theme-pref=dark] .kctl .ti-dark{display:block}
+.kctl .lg b{opacity:.42;font-weight:inherit}
+html[lang=ko] .kctl .lg .lk,html[lang=en] .kctl .lg .le{opacity:1}
+img.zoomable{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:999;background:rgba(6,7,9,.92);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lbx.open{display:flex;animation:lbxIn .18s ease-out}
+.lbx img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 30px 80px -20px #000}
+.lbx .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 22px/1 system-ui;cursor:pointer}
+.lbx .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#c9ccd3;font:500 13px/1.4 Pretendard,system-ui,sans-serif;padding:0 20px}
+@keyframes lbxIn{from{opacity:0}to{opacity:1}}
+/*/KIT:CSS*/
 </style>
 </head>
 <body class="intro-on">
 
 <div id="intro" role="presentation" aria-hidden="true">
-  <div class="grid"></div>
+  <div class="fall" id="ifall"></div>
   <div class="stage">
-    <div class="glyphs">
-      <div class="g"><div class="ic"><div class="rec"><i></i></div><span class="rect">REC</span></div><b>ReNow</b></div>
-      <div class="g"><div class="ic"><div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><b>DeckNow</b></div>
-      <div class="g"><div class="ic"><div class="ap"><i></i></div><div class="flashx"></div></div><b>RealCam</b></div>
-      <div class="g"><div class="ic"><div class="scan"></div><div class="xh"><i></i></div></div><b>IRONSIGHT</b></div>
-    </div>
-    <div class="ititle" aria-label="kgy9948 / apps"></div>
-    <div class="isub">녹화하고 · 누르고 · 찍고 · 쏘는 — 직접 만든 앱 네 개</div>
+    <svg class="tree" viewBox="0 0 420 270" id="tree">
+      <ellipse class="ground" cx="210" cy="252" rx="120" ry="5"/>
+      <path class="br trunk" pathLength="1" d="M210 252 C210 220 205 196 210 166"/>
+      <path class="br b1" pathLength="1" d="M209 172 C182 150 124 138 70 104"/>
+      <path class="br b2" pathLength="1" d="M210 166 C200 128 172 90 160 52"/>
+      <path class="br b3" pathLength="1" d="M210 166 C220 128 248 90 262 52"/>
+      <path class="br b4" pathLength="1" d="M211 172 C238 150 296 138 350 104"/>
+      <path class="br tw" pathLength="1" d="M130 128 C120 112 112 100 108 86"/>
+      <path class="br tw" pathLength="1" d="M290 128 C300 112 308 100 312 86"/>
+      <path class="br tw" pathLength="1" d="M186 110 C200 96 206 84 210 66"/>
+      <g id="leaves"></g>
+      <g class="node n1"><circle class="halo" cx="70" cy="104" r="13" fill="none" stroke="#ff3b3b" stroke-width="2"/><circle cx="70" cy="104" r="13" fill="#ff3b3b"/><circle cx="70" cy="104" r="5" fill="#fff"/></g>
+      <g class="node n2"><circle class="halo" cx="160" cy="52" r="13" fill="none" stroke="#8b7bff" stroke-width="2"/><circle cx="160" cy="52" r="13" fill="#8b7bff"/><rect x="154" y="46" width="5" height="5" rx="1" fill="#fff"/><rect x="161" y="46" width="5" height="5" rx="1" fill="#fff"/><rect x="154" y="53" width="5" height="5" rx="1" fill="#fff"/><rect x="161" y="53" width="5" height="5" rx="1" fill="#fff"/></g>
+      <g class="node n3"><circle class="halo" cx="262" cy="52" r="13" fill="none" stroke="#ff5f1f" stroke-width="2"/><circle cx="262" cy="52" r="13" fill="#ff5f1f"/><circle cx="262" cy="52" r="6" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+      <g class="node n4"><circle class="halo" cx="350" cy="104" r="13" fill="none" stroke="#36e0ff" stroke-width="2"/><circle cx="350" cy="104" r="13" fill="#36e0ff"/><path d="M350 96v5M350 107v5M342 104h5M353 104h5" stroke="#07081a" stroke-width="2.2"/></g>
+      <text class="t1" x="70" y="78" text-anchor="middle">ReNow</text>
+      <text class="t2" x="160" y="26" text-anchor="middle">DeckNow</text>
+      <text class="t3" x="262" y="26" text-anchor="middle">RealCam</text>
+      <text class="t4" x="350" y="78" text-anchor="middle">IRONSIGHT</text>
+    </svg>
+    <div class="ititle" aria-label="NAMU.LABS"></div>
+    <div class="isub"><span lang="ko">녹화하고 · 누르고 · 찍고 · 쏘는 — 한 그루에서 자란 앱 네 개</span><span lang="en">Record · press · shoot · aim — four apps from one tree</span></div>
     <div class="ibar"><i></i></div>
   </div>
-  <button class="skip" type="button">건너뛰기 ›</button>
+  <button class="skip" type="button"><span lang="ko">건너뛰기 ›</span><span lang="en">Skip ›</span></button>
 </div>
-<div class="shutter" id="shutter"></div>
+<div class="wipe" id="wipe"></div>
 
-<header class="top"><div class="wrap">
-  <a class="logo" href="#"><span class="dots"><i style="background:var(--renow)"></i><i style="background:var(--deck)"></i><i style="background:var(--cam)"></i><i style="background:var(--iron)"></i></span>kgy9948</a>
-  <nav aria-label="앱">
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><g class="sprout"><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9z" fill="var(--leaf)"/><path d="M12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--moss)"/></g></svg><span>NAMU<span class="dot">.</span><span class="lb">LABS</span></span></a>
+  <nav aria-label="Apps">
     <a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a>
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
     <a href="#ironsight"><i style="background:var(--iron)"></i>IRONSIGHT</a>
     <a class="t" href="https://github.com/kgy9948">GitHub</a>
   </nav>
+  <!--KIT:CTL--><div class="kctl"><button type="button" class="th" data-kctl="theme" aria-label="Theme"><svg class="ti ti-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="ti ti-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="tl"></span></button><button type="button" class="lg" data-kctl="lang" aria-label="Language"><b class="lk">KO</b><b class="le">EN</b></button></div><!--/KIT:CTL-->
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
-  <div class="kick reveal">Windows · Android · Minecraft</div>
-  <h1 class="reveal">필요해서 직접 만든<br><em>앱 네 개</em></h1>
-  <p class="lead reveal">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, 그리고 마인크래프트를 전술 FPS로 바꾸는 맵. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</p>
-  <div class="chips reveal">
+<section class="hero"><div class="fall" id="hfall"></div>
+  <svg class="rings" viewBox="0 0 640 640" aria-hidden="true"><circle cx="320" cy="320" r="300"/><circle cx="320" cy="320" r="250"/><circle cx="320" cy="320" r="200"/><circle cx="320" cy="320" r="150"/><circle cx="320" cy="320" r="100"/><circle cx="320" cy="320" r="55"/></svg>
+  <div class="wrap">
+  <div class="kick reveal">NAMU.LABS · Windows · Android · Minecraft</div>
+  <h1 class="reveal" style="--d:.08s"><span lang="ko">필요해서 직접 키운<br><em>앱 네 그루</em></span><span lang="en">Four apps,<br><em>grown from need</em></span></h1>
+  <p class="lead reveal" style="--d:.16s"><span lang="ko">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, 그리고 마인크래프트를 전술 FPS로 바꾸는 맵. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</span><span lang="en">A recorder that saves the moment you just missed, an app that turns a tablet into a PC control deck, a camera that keeps photos as shot, and a map that turns Minecraft into a tactical FPS. All free, open source (MIT) and made together with AI (Claude).</span></p>
+  <div class="chips reveal" style="--d:.24s">
     <a class="chip" style="--c:var(--renow)" href="#app-renow"><i></i>ReNow <small>Windows</small></a>
     <a class="chip" style="--c:var(--deck)" href="#app-decknow"><i></i>DeckNow <small>Windows + Android</small></a>
     <a class="chip" style="--c:var(--cam)" href="#app-realcam"><i></i>RealCam <small>Android</small></a>
     <a class="chip" style="--c:var(--iron)" href="#app-ironsight"><i></i>IRONSIGHT <small>Minecraft Java</small></a>
   </div>
+  <div class="stats reveal" style="--d:.32s">
+    <div><b data-count="4">4</b><span lang="ko">개의 앱 · 모두 무료</span><span lang="en">apps, all free</span></div>
+    <div><b data-count="26">26</b><span lang="ko">RealCam 테마</span><span lang="en">RealCam themes</span></div>
+    <div><b data-count="33">33</b><span lang="ko">IRONSIGHT 무기</span><span lang="en">IRONSIGHT weapons</span></div>
+    <div><b data-count="100" data-suffix="%">100%</b><span lang="ko">오픈소스 (MIT)</span><span lang="en">open source (MIT)</span></div>
+  </div>
 </div></section>
 
 <section id="apps"><div class="wrap">
-  <div class="sh reveal"><div><div class="kick">Apps</div><h2>골라서 들어가 보세요</h2></div><p>각 앱에 자세한 소개 · 미리보기 · 설치 안내 사이트가 있습니다. 어느 사이트에서든 맨 위 막대로 다른 앱이나 이 페이지로 돌아올 수 있습니다.</p></div>
+  <div class="sh reveal"><div><div class="kick">Apps</div><h2><span lang="ko">골라서 들어가 보세요</span><span lang="en">Pick one and step in</span></h2></div><p><span lang="ko">각 앱에 자세한 소개 · 미리보기 · 설치 안내 사이트가 있습니다. 어느 사이트에서든 맨 위 막대로 다른 앱이나 이 페이지로 돌아올 수 있습니다.</span><span lang="en">Each app has its own site with details, previews and install steps. The bar at the top of every site takes you to the other apps or back here.</span></p></div>
   <div class="apps">
 
     <article class="app a-renow reveal" id="app-renow">
-      <div class="cover"><span class="badge"><i></i>REC · BUFFER</span><img src="img/renow.png" alt="ReNow 홈 화면" width="1280" height="860" loading="lazy"><div class="buf" id="buf"></div></div>
+      <div class="cover"><span class="badge"><i></i>REC · BUFFER</span><img src="img/renow.png" alt="ReNow 홈 화면" data-en-alt="ReNow home screen" width="1280" height="860" loading="lazy"><div class="buf" id="buf"></div></div>
       <div class="body">
         <div class="name"><h3>ReNow</h3><span class="ver" data-repo="ReNow"></span></div>
-        <p class="one">방금 그 장면, 단축키 한 번으로 저장</p>
-        <p class="desc">화면을 메모리에 계속 담아 두었다가 <b>Ctrl + Alt + F10</b>을 누르면 지나간 N초를 파일로 저장하는 초경량 리플레이 녹화기. GPU 인코딩, 게임 이벤트 자동 클립, 클립 보관함.</p>
+        <p class="one"><span lang="ko">방금 그 장면, 단축키 한 번으로 저장</span><span lang="en">Save the moment you just missed, with one hotkey</span></p>
+        <p class="desc"><span lang="ko">화면을 메모리에 계속 담아 두었다가 <b>Ctrl + Alt + F10</b>을 누르면 지나간 N초를 파일로 저장하는 초경량 리플레이 녹화기. GPU 인코딩, 게임 이벤트 자동 클립, 클립 보관함.</span><span lang="en">A tiny replay recorder that keeps your screen in memory and saves the last N seconds when you press <b>Ctrl + Alt + F10</b>. GPU encoding, automatic game-event clips and a clip library.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~640 KB</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ReNow/">사이트 보기 →</a><a class="btn" href="https://github.com/kgy9948/ReNow/releases/latest">⬇ 다운로드</a><a class="btn" href="https://github.com/kgy9948/ReNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ReNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ReNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ReNow">GitHub</a></div>
       </div>
     </article>
 
-    <article class="app a-deck reveal" id="app-decknow">
-      <div class="cover"><div class="tablet"><img src="img/decknow.png" alt="DeckNow 태블릿 덱 화면" width="1600" height="1000" loading="lazy"></div></div>
+    <article class="app a-deck reveal" id="app-decknow" style="--d:.1s">
+      <div class="cover"><div class="tablet"><img src="img/decknow.png" alt="DeckNow 태블릿 덱 화면" data-en-alt="DeckNow tablet deck" width="1600" height="1000" loading="lazy"></div></div>
       <div class="body">
         <div class="name"><h3>DeckNow</h3><span class="ver" data-repo="DeckNow"></span></div>
-        <p class="one">태블릿을 PC의 컨트롤 데크로</p>
-        <p class="desc">안드로이드 태블릿 · 폰을 스트림 덱 · PC 상태 · 볼륨 믹서 · 리모컨 · 미니 모니터로. 태블릿이 없으면 보조 모니터를 덱으로 쓰는 서브 모니터 모드. ReNow와 연동됩니다.</p>
-        <div class="tags"><span>Windows + Android 8.0+</span><span>.NET 10 · Compose</span><span>테마 12종</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/DeckNow/">사이트 보기 →</a><a class="btn" href="https://github.com/kgy9948/DeckNow/releases/latest">⬇ 다운로드</a><a class="btn" href="https://github.com/kgy9948/DeckNow">GitHub</a></div>
+        <p class="one"><span lang="ko">태블릿을 PC의 컨트롤 데크로</span><span lang="en">Your tablet as a control deck for your PC</span></p>
+        <p class="desc"><span lang="ko">안드로이드 태블릿 · 폰을 스트림 덱 · PC 상태 · 볼륨 믹서 · 리모컨 · 미니 모니터로. 태블릿이 없으면 보조 모니터를 덱으로 쓰는 서브 모니터 모드. ReNow와 연동됩니다.</span><span lang="en">Turns an Android tablet or phone into a stream deck, PC stats, volume mixer, remote and mini monitor. No tablet? Sub-monitor mode uses a spare screen as the deck. Works with ReNow.</span></p>
+        <div class="tags"><span>Windows + Android 8.0+</span><span>.NET 10 · Compose</span><span lang="ko">테마 12종</span><span lang="en">12 themes</span></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/DeckNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/DeckNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/DeckNow">GitHub</a></div>
       </div>
     </article>
 
     <article class="app a-cam reveal" id="app-realcam">
-      <div class="cover"><div class="ph"><img src="img/realcam_2.png" alt="RealCam 인스턴트 테마" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_1.png" alt="RealCam SLR 모드" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_3.png" alt="RealCam 글래스 테마" width="600" height="1300" loading="lazy"></div><div class="exif"><span>ƒ/1.7</span><span>1/125s</span><span>ISO 100</span></div></div>
+      <div class="cover"><div class="ph"><img src="img/realcam_2.png" alt="RealCam 인스턴트 테마" data-en-alt="RealCam Instant theme" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_1.png" alt="RealCam SLR 모드" data-en-alt="RealCam SLR mode" width="600" height="1300" loading="lazy"></div><div class="ph"><img src="img/realcam_3.png" alt="RealCam 글래스 테마" data-en-alt="RealCam Glass theme" width="600" height="1300" loading="lazy"></div><div class="exif"><span>ƒ/1.7</span><span>1/125s</span><span>ISO 100</span></div></div>
       <div class="body">
         <div class="name"><h3>RealCam</h3><span class="ver" data-repo="RealCam"></span></div>
-        <p class="one">찍힌 그대로 남기는 안드로이드 카메라</p>
-        <p class="desc">셔터를 꾹 누르는 동안만 화면이 열리는 SLR · 스냅샷 모드, 테마 26종, 필름 프리셋, 다른 기기에서 조작하는 RealConnect, 프레임 · 스트랩 · 워터마크.</p>
-        <div class="tags"><span>Android 13+</span><span>Camera2 · Compose</span><span>한국어 / English</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/RealCam/">사이트 보기 →</a><a class="btn" href="https://github.com/kgy9948/RealCam/releases/latest">⬇ APK</a><a class="btn" href="https://github.com/kgy9948/RealCam">GitHub</a></div>
+        <p class="one"><span lang="ko">찍힌 그대로 남기는 안드로이드 카메라</span><span lang="en">An Android camera that keeps it as shot</span></p>
+        <p class="desc"><span lang="ko">셔터를 꾹 누르는 동안만 화면이 열리는 SLR · 스냅샷 모드, 테마 26종, 필름 프리셋, 다른 기기에서 조작하는 RealConnect, 프레임 · 스트랩 · 워터마크.</span><span lang="en">SLR and Snapshot modes that open the live view only while you hold the shutter, 26 themes, film presets, RealConnect remote control, plus frames, straps and watermarks.</span></p>
+        <div class="tags"><span>Android 13+</span><span>Camera2 · Compose</span><span lang="ko">한국어 / English</span><span lang="en">Korean / English</span></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/RealCam/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/RealCam/releases/latest">⬇ APK</a><a class="btn" href="https://github.com/kgy9948/RealCam">GitHub</a></div>
       </div>
     </article>
 
-    <article class="app a-iron reveal" id="app-ironsight">
-      <div class="cover"><img src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" width="640" height="400" loading="lazy"></div>
+    <article class="app a-iron reveal" id="app-ironsight" style="--d:.1s">
+      <div class="cover"><img src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" data-en-alt="IRONSIGHT title screen" width="640" height="400" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3>IRONSIGHT</h3><span class="ver" data-repo="IRONSIGHT"></span></div>
-        <p class="one">바닐라 마인크래프트가 전술 FPS로</p>
-        <p class="desc">Java 26.3용 데이터팩 + 셰이더 리소스팩. 모드 없이 PVE 팀 생존 · PVP 폭파 미션 · 랭크 경쟁전, 무기 33종, 맵 17종.</p>
-        <div class="tags"><span>Minecraft Java 26.3</span><span>데이터팩 + 리소스팩</span><span>모드 없음</span></div>
-        <p class="ai">AI(Claude)로 제작 · 기획 · 테스트 jukchang</p>
-        <div class="btns"><a class="btn p" href="#ironsight">자세히 →</a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ 다운로드</a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
+        <p class="one"><span lang="ko">바닐라 마인크래프트가 전술 FPS로</span><span lang="en">Vanilla Minecraft, turned into a tactical FPS</span></p>
+        <p class="desc"><span lang="ko">Java 26.3용 데이터팩 + 셰이더 리소스팩. 모드 없이 PVE 팀 생존 · PVP 폭파 미션 · 랭크 경쟁전, 무기 33종, 맵 17종.</span><span lang="en">A data pack + shader resource pack for Java 26.3. No mods: PVE team survival, PVP demolition, ranked matches, 33 weapons and 17 maps.</span></p>
+        <div class="tags"><span>Minecraft Java 26.3</span><span lang="ko">데이터팩 + 리소스팩</span><span lang="en">data + resource pack</span><span lang="ko">모드 없음</span><span lang="en">no mods</span></div>
+        <p class="ai"><span lang="ko">AI(Claude)로 제작 · 기획 · 테스트 jukchang</span><span lang="en">Made with AI (Claude) · direction &amp; testing: jukchang</span></p>
+        <div class="btns"><a class="btn p" href="#ironsight"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
       </div>
     </article>
 
@@ -322,11 +397,11 @@ footer button{background:none;border:0;color:var(--tx2);font:inherit;text-decora
 </div></section>
 
 <section><div class="wrap">
-  <div class="sh reveal"><div><div class="kick">Better together</div><h2>같이 쓰면 더 편해요</h2></div></div>
+  <div class="sh reveal"><div><div class="kick">Better together</div><h2><span lang="ko">같이 쓰면 더 편해요</span><span lang="en">Better together</span></h2></div></div>
   <div class="together">
-    <div class="tg reveal"><div class="pair"><i style="background:var(--renow)"></i><i style="background:var(--deck)"></i></div><h4>ReNow × DeckNow</h4><p>태블릿 '클립' 탭이나 서브 모니터에서 리플레이 저장 · 클립 재생 · 녹음 믹서를 바로 누릅니다. DeckNow 설치 프로그램에 ReNow가 함께 들어 있습니다.</p></div>
-    <div class="tg reveal"><div class="pair"><i style="background:var(--deck)"></i><i style="background:var(--iron)"></i></div><h4>DeckNow × 게임</h4><p>게임 중에도 서브 모니터 덱은 포커스를 뺏지 않아 단축키가 게임으로 그대로 갑니다. PC 상태를 옆 화면에 띄워 두세요.</p></div>
-    <div class="tg reveal"><div class="pair"><i style="background:var(--cam)"></i><i style="background:var(--deck2)"></i></div><h4>RealCam × RealConnect</h4><p>같은 Wi-Fi의 다른 폰 · 태블릿에서 RealCam 화면을 보고 셔터 · 녹화 · 설정을 조작합니다.</p></div>
+    <div class="tg reveal"><div class="pair"><i style="background:var(--renow)"></i><i style="background:var(--deck)"></i></div><h4>ReNow × DeckNow</h4><p><span lang="ko">태블릿 '클립' 탭이나 서브 모니터에서 리플레이 저장 · 클립 재생 · 녹음 믹서를 바로 누릅니다. DeckNow 설치 프로그램에 ReNow가 함께 들어 있습니다.</span><span lang="en">Save replays, play clips and mix audio straight from the tablet's Clips tab or the sub-monitor. The DeckNow installer includes ReNow.</span></p></div>
+    <div class="tg reveal" style="--d:.1s"><div class="pair"><i style="background:var(--deck)"></i><i style="background:var(--iron)"></i></div><h4><span lang="ko">DeckNow × 게임</span><span lang="en">DeckNow × games</span></h4><p><span lang="ko">게임 중에도 서브 모니터 덱은 포커스를 뺏지 않아 단축키가 게임으로 그대로 갑니다. PC 상태를 옆 화면에 띄워 두세요.</span><span lang="en">The sub-monitor deck never steals focus, so hotkeys keep reaching your game. Keep PC stats on the side screen while you play.</span></p></div>
+    <div class="tg reveal" style="--d:.2s"><div class="pair"><i style="background:var(--cam)"></i><i style="background:var(--deck2)"></i></div><h4>RealCam × RealConnect</h4><p><span lang="ko">같은 Wi-Fi의 다른 폰 · 태블릿에서 RealCam 화면을 보고 셔터 · 녹화 · 설정을 조작합니다.</span><span lang="en">See RealCam's screen on another phone or tablet on the same Wi-Fi and control the shutter, recording and settings.</span></p></div>
   </div>
 </div></section>
 
@@ -334,71 +409,93 @@ footer button{background:none;border:0;color:var(--tx2);font:inherit;text-decora
   <div class="iron reveal">
     <div class="in">
       <div>
-        <div class="kick" style="color:#7fa6ff">Minecraft Java 26.3 · Data pack + Resource pack</div>
+        <div class="kick">Minecraft Java 26.3 · Data pack + Resource pack</div>
         <div class="logo2">IRONSIGHT</div>
-        <p>마인크래프트를 총으로 싸우는 FPS 게임으로 바꿉니다. 총구 화염 · 조준경 · 피격 · 연막 같은 화면 효과는 리소스팩의 후처리 셰이더가 그리고, 게임 규칙은 데이터팩이 처리합니다. 바닐라 26.3 월드 하나면 됩니다.</p>
+        <p><span lang="ko">마인크래프트를 총으로 싸우는 FPS 게임으로 바꿉니다. 총구 화염 · 조준경 · 피격 · 연막 같은 화면 효과는 리소스팩의 후처리 셰이더가 그리고, 게임 규칙은 데이터팩이 처리합니다. 바닐라 26.3 월드 하나면 됩니다.</span><span lang="en">Turns Minecraft into a gun-fighting FPS. Muzzle flash, scopes, hit effects and smoke are drawn by the resource pack's post-processing shaders, and the data pack runs the rules. All you need is a vanilla 26.3 world.</span></p>
         <ul class="feat">
-          <li><span>⚔</span><div><b>PVE 팀 생존</b> — 네 방향 문으로 몰려오는 몬스터 30종 이상과 보스 7종. 로그라이크 · 하드코어 · 나이트코어 · 익스트림</div></li>
-          <li><span>💥</span><div><b>PVP</b> — 폭파 미션, 증강 폭파, 스킬 PVP, 1대1, 개인전, 에스컬레이션, 🏅 랭크 경쟁전. 사람이 모자라면 봇이 채움</div></li>
-          <li><span>🔫</span><div><b>무기 33종</b> — 정조준 · 재장전 · 반동 · 무기 들여다보기</div></li>
-          <li><span>★</span><div><b>성장</b> — 프레스티지 강화 · 무기 스킨 · 로비 BGM · 디자인 테마 · 업적 · 칭호</div></li>
-          <li><span>🌐</span><div><b>한국어 · English</b></div></li>
+          <li><span>⚔</span><div><span lang="ko"><b>PVE 팀 생존</b> — 네 방향 문으로 몰려오는 몬스터 30종 이상과 보스 7종. 로그라이크 · 하드코어 · 나이트코어 · 익스트림</span><span lang="en"><b>PVE team survival</b> — 30+ monster types and 7 bosses pouring in from four gates. Roguelike, hardcore, nightcore and extreme</span></div></li>
+          <li><span>💥</span><div><span lang="ko"><b>PVP</b> — 폭파 미션, 증강 폭파, 스킬 PVP, 1대1, 개인전, 에스컬레이션, 🏅 랭크 경쟁전. 사람이 모자라면 봇이 채움</span><span lang="en"><b>PVP</b> — demolition, augmented demolition, skill PVP, 1v1, free-for-all, escalation and 🏅 ranked. Bots fill empty slots</span></div></li>
+          <li><span>🔫</span><div><span lang="ko"><b>무기 33종</b> — 정조준 · 재장전 · 반동 · 무기 들여다보기</span><span lang="en"><b>33 weapons</b> — aim down sights, reloads, recoil and weapon inspect</span></div></li>
+          <li><span>★</span><div><span lang="ko"><b>성장</b> — 프레스티지 강화 · 무기 스킨 · 로비 BGM · 디자인 테마 · 업적 · 칭호</span><span lang="en"><b>Progression</b> — prestige upgrades, weapon skins, lobby music, design themes, achievements and titles</span></div></li>
+          <li><span>🌐</span><div><b><span lang="ko">한국어 · English</span><span lang="en">Korean · English</span></b></div></li>
         </ul>
-        <p class="warn">⚠ 광과민성 발작 주의: 섬광 · 총구 화염 · 화면 흔들림 효과가 있습니다. 맵을 지을 때 그 자리의 블록을 지우므로 <b>반드시 새 월드</b>에서 쓰세요.</p>
-        <div class="btns" style="--c:#0fb8e0"><a class="btn p" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ 데이터팩 + 리소스팩</a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT#-설치">설치 방법</a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
+        <p class="warn"><span lang="ko">⚠ 광과민성 발작 주의: 섬광 · 총구 화염 · 화면 흔들림 효과가 있습니다. 맵을 지을 때 그 자리의 블록을 지우므로 <b>반드시 새 월드</b>에서 쓰세요.</span><span lang="en">⚠ Photosensitivity warning: flashes, muzzle flash and screen shake. Building the maps clears the blocks in place, so <b>always use a new world</b>.</span></p>
+        <div class="btns" style="--c:#0fb8e0"><a class="btn p" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ <span lang="ko">데이터팩 + 리소스팩</span><span lang="en">Data pack + resource pack</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT#readme"><span lang="ko">설치 방법</span><span lang="en">How to install</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
       </div>
-      <div><img class="uiimg" src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" width="640" height="400" loading="lazy"></div>
+      <div><img class="uiimg" src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" data-en-alt="IRONSIGHT title screen" width="640" height="400" loading="lazy"></div>
     </div>
-    <div class="maps" aria-label="맵 미리보기"><div class="track" id="maps"></div></div>
+    <div class="maps" aria-label="Maps"><div class="track" id="maps"></div></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="ainote reveal">
     <div class="mk">AI</div>
-    <div><h3>AI로 만든 프로젝트입니다</h3><p>네 프로젝트의 코드 · 문서 · 웹사이트는 Anthropic의 AI 모델 Claude(Claude Code)로 만들었고, 작성자가 방향을 정하고 직접 써 보며 다듬었습니다 (IRONSIGHT 기획 · 테스트: jukchang). <i>Built with AI: code, docs and sites were created with Claude (Claude Code) by Anthropic, directed and tested by the author.</i></p></div>
+    <div><h3><span lang="ko">AI로 만든 프로젝트입니다</span><span lang="en">Made with AI</span></h3><p><span lang="ko">네 프로젝트의 코드 · 문서 · 웹사이트는 Anthropic의 AI 모델 Claude(Claude Code)로 만들었고, 작성자가 방향을 정하고 직접 써 보며 다듬었습니다 (IRONSIGHT 기획 · 테스트: jukchang).</span><span lang="en">The code, docs and websites of all four projects were created with Claude (Claude Code) by Anthropic; the author set the direction and refined them through daily use (IRONSIGHT direction &amp; testing: jukchang).</span></p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div>© 2026 kgy9948 · 모든 앱 MIT License · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
-  <div><button type="button" id="replay">인트로 다시 보기</button></div>
-  <div class="tm">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다. IRONSIGHT는 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+  <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 앱 MIT License</span><span lang="en">all apps MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
+  <div><button type="button" id="replay"><span lang="ko">인트로 다시 보기</span><span lang="en">Replay intro</span></button></div>
+  <div class="tm"><span lang="ko">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Minecraft, Stream Deck and others are trademarks of their owners.</span> IRONSIGHT: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
 </div></footer>
 
 <script>
+window.KIT = {
+  title: ['NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT', 'NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT'],
+  desc: ['필요해서 직접 키운 앱 네 그루: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Four apps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera and the IRONSIGHT Minecraft FPS. All free, open source and made with AI (Claude).'],
+  tc: { dark: '#06100b', light: '#f2f7f1' }
+};
 (() => {
   const intro = document.getElementById('intro'), body = document.body;
-  // title letters
-  const t = 'kgy9948/apps'; const tt = intro.querySelector('.ititle');
-  [...t].forEach((c, i) => { const s = document.createElement('span'); s.textContent = c; s.style.setProperty('--i', i); if (c === '/') s.className = 'sl'; if (i > 7) s.classList.add('ap2'); tt.appendChild(s); });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // wordmark letters
+  const tt = intro.querySelector('.ititle');
+  [...'NAMU.LABS'].forEach((c, i) => { const s = document.createElement('span'); s.textContent = c; s.style.setProperty('--i', i); if (c === '.') s.className = 'dot'; else if (i > 4) s.className = 'lb'; tt.appendChild(s); });
+  // canopy: leaves pop in around the branches
+  const NS = 'http://www.w3.org/2000/svg', lv = document.getElementById('leaves');
+  const greens = ['#3ddc84', '#22c55e', '#a3e635', '#4ade80', '#86efac', '#15803d', '#65a30d'];
+  for (let i = 0; i < 56; i++) {
+    const a = Math.random() * Math.PI, r = Math.sqrt(Math.random());
+    const x = 210 + Math.cos(a) * 165 * r * (Math.random() < .5 ? -1 : 1), y = 92 - Math.sin(a) * 62 * r + 18 * Math.random();
+    const e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('cx', x.toFixed(1)); e.setAttribute('cy', y.toFixed(1)); e.setAttribute('rx', (4 + Math.random() * 4).toFixed(1)); e.setAttribute('ry', (2.2 + Math.random() * 1.6).toFixed(1));
+    e.setAttribute('fill', greens[i % greens.length]); e.setAttribute('opacity', (.55 + Math.random() * .4).toFixed(2));
+    e.setAttribute('transform', `rotate(${(Math.random() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`);
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'lf'); g.style.animationDelay = (1 + Math.random() * 1.3).toFixed(2) + 's';
+    g.appendChild(e); lv.appendChild(g);
+  }
+  // drifting leaves
+  const drift = (el, n) => { for (let i = 0; i < n; i++) { const l = document.createElement('i'); l.style.left = (Math.random() * 100) + '%'; l.style.setProperty('--s', (9 + Math.random() * 12) + 'px'); l.style.setProperty('--t', (9 + Math.random() * 10) + 's'); l.style.setProperty('--d', (-Math.random() * 18) + 's'); l.style.setProperty('--o', (.18 + Math.random() * .35).toFixed(2)); el.appendChild(l); } };
+  if (!reduce) { drift(document.getElementById('ifall'), 16); drift(document.getElementById('hfall'), 12); }
 
-  let ended = false;
+  let ended = false, revealed = false;
   const reveal = () => {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+    if (revealed) return; revealed = true;
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.classList.contains('stats')) count(); } }), { threshold: .1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   };
-  const end = (flash) => {
+  const end = (wipe) => {
     if (ended) return; ended = true;
     try { sessionStorage.setItem('kgyIntro', '1'); } catch (e) {}
-    if (flash) { const sh = document.getElementById('shutter'); sh.classList.add('go'); }
+    if (wipe) { const w = document.getElementById('wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
     intro.classList.add('done'); body.classList.remove('intro-on');
-    setTimeout(() => { intro.style.display = 'none'; }, 750);
+    setTimeout(() => { if (ended) intro.style.display = 'none'; }, 750);
     reveal();
   };
   const play = () => {
     ended = false; intro.style.display = ''; intro.classList.remove('done'); body.classList.add('intro-on');
-    intro.querySelectorAll('*').forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+    intro.querySelectorAll('*').forEach(el => { el.style.animation = 'none'; el.getBoundingClientRect(); el.style.animation = ''; });
     window.scrollTo(0, 0);
     clearTimeout(play.t); play.t = setTimeout(() => end(true), 4300);
   };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen = false; try { seen = sessionStorage.getItem('kgyIntro') === '1'; } catch (e) {}
   if (new URLSearchParams(location.search).has('intro')) seen = false;
   if (seen || location.hash) { intro.style.display = 'none'; body.classList.remove('intro-on'); ended = true; reveal(); }
   else {
-    // time the exit from the moment the intro animation actually starts painting (fonts/CSS may delay it); hard cap 7 s
+    // time the exit from when the intro actually starts painting (fonts/CSS can delay it); hard cap 7 s
     const total = reduce ? 1200 : 4300;
     play.t = setTimeout(() => end(true), 7000);
     const bar = intro.querySelector('.ibar i');
@@ -410,20 +507,79 @@ footer button{background:none;border:0;color:var(--tx2);font:inherit;text-decora
   addEventListener('keydown', e => { if (!ended && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); end(false); } });
   document.getElementById('replay').addEventListener('click', play);
 
+  // stats count up
+  let counted = false;
+  const count = () => {
+    if (counted || reduce) return; counted = true;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const to = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+      const step = now => { const p = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v + suf; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  };
+  // scroll progress (a vine along the header)
+  const top = document.getElementById('top');
+  const sp = () => { const h = document.documentElement.scrollHeight - innerHeight; top.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); };
+  addEventListener('scroll', sp, { passive: true }); sp();
+  // card tilt + spotlight (mouse only)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.querySelectorAll('.app').forEach(c => {
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        c.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  }
   // ReNow buffer bar
   const buf = document.getElementById('buf');
   for (let i = 0; i < 24; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); buf.appendChild(b); }
-
   // IRONSIGHT maps marquee (twice for a seamless loop)
-  const maps = [['skyline','SKYLINE'],['sakura','SAKURA'],['foundry','FOUNDRY'],['frostbase','FROSTBASE'],['temple','TEMPLE'],['showdown','SHOWDOWN'],['canyon','CANYON'],['reactor','REACTOR']];
+  const maps = ['skyline', 'sakura', 'foundry', 'frostbase', 'temple', 'showdown', 'canyon', 'reactor'];
   const tr = document.getElementById('maps');
-  [...maps, ...maps].forEach(([f, n], i) => { tr.insertAdjacentHTML('beforeend', `<figure${i >= maps.length ? ' aria-hidden="true"' : ''}><img src="img/maps/${f}.png" alt="${n} 맵" width="600" height="380" loading="lazy"><figcaption>${n}</figcaption></figure>`); });
-
+  [...maps, ...maps].forEach((f, i) => { const n = f.toUpperCase(); tr.insertAdjacentHTML('beforeend', `<figure${i >= maps.length ? ' aria-hidden="true"' : ''}><img src="img/maps/${f}.png" alt="${n}" width="600" height="380" loading="lazy"><figcaption>${n}</figcaption></figure>`); });
   // latest versions
   document.querySelectorAll('.ver[data-repo]').forEach(el => {
     fetch(`https://api.github.com/repos/kgy9948/${el.dataset.repo}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => { if (j && j.tag_name) el.textContent = j.tag_name; }).catch(() => {});
   });
 })();
 </script>
+<!--KIT:JS--><div class="lbx" id="lbx" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><img alt=""><div class="cap"></div></div>
+<script>/* shared kit: theme + language switches, image viewer */(()=>{
+  const d=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)'), K=window.KIT||{};
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const en=()=>d.lang==='en';
+  const TL={auto:['자동','Auto'],light:['라이트','Light'],dark:['다크','Dark']};
+  const label=()=>{const p=d.dataset.themePref||'auto',t=TL[p][en()?1:0];
+    document.querySelectorAll('[data-kctl=theme]').forEach(b=>{b.querySelector('.tl').textContent=t;b.title=b.ariaLabel=(en()?'Theme: ':'테마: ')+t+(en()?' (click to change)':' (눌러서 바꾸기)');});
+    document.querySelectorAll('[data-kctl=lang]').forEach(b=>{b.title=b.ariaLabel=en()?'한국어로 보기':'View in English';});};
+  const theme=()=>{const p=d.dataset.themePref||'auto';d.dataset.theme=(p==='dark'||(p==='auto'&&mq.matches))?'dark':'light';
+    const m=document.querySelector('meta[name=theme-color]'); if(m&&K.tc) m.content=K.tc[d.dataset.theme]; label();
+    dispatchEvent(new CustomEvent('kgy:theme',{detail:d.dataset.theme}));};
+  const lang=()=>{const E=en();
+    document.querySelectorAll('[data-en-alt]').forEach(e=>{if(e.dataset.koAlt===undefined)e.dataset.koAlt=e.alt;e.alt=E?e.dataset.enAlt:e.dataset.koAlt;});
+    document.querySelectorAll('[data-en-aria]').forEach(e=>{if(e.dataset.koAria===undefined)e.dataset.koAria=e.getAttribute('aria-label')||'';e.setAttribute('aria-label',E?e.dataset.enAria:e.dataset.koAria);});
+    if(K.title) document.title=K.title[E?1:0];
+    const md=document.querySelector('meta[name=description]'); if(md&&K.desc) md.content=K.desc[E?1:0];
+    label(); dispatchEvent(new CustomEvent('kgy:lang',{detail:d.lang}));};
+  (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(()=>{if((d.dataset.themePref||'auto')==='auto')theme();});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-kctl]'); if(!b) return;
+    if(b.dataset.kctl==='theme'){const o=['auto','light','dark'],p=o[(o.indexOf(d.dataset.themePref||'auto')+1)%3];
+      d.dataset.themePref=p; save('kgy.theme',p); d.classList.add('kgy-tt'); theme(); setTimeout(()=>d.classList.remove('kgy-tt'),450);}
+    else{d.lang=en()?'ko':'en'; save('kgy.lang',d.lang); lang();}});
+  theme(); lang();
+  /* image viewer */
+  const box=document.getElementById('lbx'), big=box.querySelector('img'), cap=box.querySelector('.cap');
+  const skip='.phone img, nav img, .kfam img, .brand img, .lbx img, .nozoom img, img.nozoom';
+  const ok=im=>!im.matches(skip)&&!im.closest('a')&&(im.naturalWidth||0)>=320;
+  const mark=()=>document.querySelectorAll('img').forEach(im=>{if(ok(im))im.classList.add('zoomable');});
+  addEventListener('load',mark); document.querySelectorAll('img').forEach(im=>im.addEventListener('load',mark,{once:true}));
+  const vis=el=>{const c=el.cloneNode(true); c.querySelectorAll(en()?'[lang=ko]':'[lang=en]').forEach(x=>x.remove()); return c.textContent.trim();};
+  document.addEventListener('click',e=>{const t=e.target.closest('img, .scr'); if(!t) return;
+    const s=t.closest('.scr'), im=s?(s.querySelector('img.on')||t):t; if(!im||im.tagName!=='IMG'||!ok(im)) return;
+    e.preventDefault(); big.src=im.currentSrc||im.src; const f=im.closest('figure'), fc=f&&f.querySelector('figcaption');
+    cap.textContent=fc?vis(fc):(im.alt||''); box.classList.add('open'); d.style.overflow='hidden';});
+  const close=()=>{box.classList.remove('open'); d.style.overflow='';};
+  box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();</script><!--/KIT:JS-->
 </body>
 </html>
