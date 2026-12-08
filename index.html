@@ -51,20 +51,17 @@ img{max-width:100%;height:auto;display:block}
 .tree{width:min(540px,88vw);height:auto;overflow:visible}
 .tree .br{fill:none;stroke:var(--bark);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s cubic-bezier(.5,0,.3,1) forwards}
 .tree .trunk{stroke-width:10;animation-delay:.15s;animation-duration:.7s}
-.tree .b1,.tree .b4{stroke-width:5;animation-delay:.8s}.tree .b2,.tree .b3{stroke-width:5;animation-delay:.9s}
-.tree .tw{stroke-width:2.5;animation-delay:1.25s;animation-duration:.5s}
+.tree .bb{stroke-width:5}
+.tree .tw{stroke-width:2.5;animation-duration:.5s}
 @keyframes draw{to{stroke-dashoffset:0}}
 .tree .ground{fill:var(--leaf);opacity:0;animation:gfade .6s .1s forwards}
 @keyframes gfade{to{opacity:.28}}
 .tree .lf{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .45s cubic-bezier(.2,.9,.3,1.4) forwards}
 @keyframes pop{to{transform:scale(1)}}
 .tree .node{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .55s cubic-bezier(.2,.9,.3,1.5) forwards}
-.tree .n1{animation-delay:1.45s}.tree .n2{animation-delay:1.6s}.tree .n3{animation-delay:1.75s}.tree .n4{animation-delay:1.9s}
 .tree .halo{transform-box:fill-box;transform-origin:center;opacity:0;animation:halo 1.6s ease-out infinite}
-.tree .n1 .halo{animation-delay:1.6s}.tree .n2 .halo{animation-delay:1.75s}.tree .n3 .halo{animation-delay:1.9s}.tree .n4 .halo{animation-delay:2.05s}
 @keyframes halo{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
 .tree text{font:700 12px var(--mono);fill:var(--tx2);letter-spacing:.04em;opacity:0;animation:fadeIn .5s forwards}
-.tree .t1{animation-delay:1.7s}.tree .t2{animation-delay:1.85s}.tree .t3{animation-delay:2s}.tree .t4{animation-delay:2.15s}
 @keyframes fadeIn{to{opacity:1}}
 .ititle{margin-top:clamp(14px,3vh,26px);font:700 clamp(34px,8vw,72px)/1 var(--disp);letter-spacing:-.04em;display:flex;justify-content:center}
 .ititle span{opacity:0;transform:translateY(.45em) rotate(6deg);animation:ch .5s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:calc(2.15s + var(--i) * 55ms)}
@@ -326,25 +323,12 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <svg class="tree" viewBox="0 0 420 270" id="tree">
       <ellipse class="ground" cx="210" cy="252" rx="120" ry="5"/>
       <path class="br trunk" pathLength="1" d="M210 252 C210 220 205 196 210 166"/>
-      <path class="br b1" pathLength="1" d="M209 172 C182 150 124 138 70 104"/>
-      <path class="br b2" pathLength="1" d="M210 166 C200 128 172 90 160 52"/>
-      <path class="br b3" pathLength="1" d="M210 166 C220 128 248 90 262 52"/>
-      <path class="br b4" pathLength="1" d="M211 172 C238 150 296 138 350 104"/>
-      <path class="br tw" pathLength="1" d="M130 128 C120 112 112 100 108 86"/>
-      <path class="br tw" pathLength="1" d="M290 128 C300 112 308 100 312 86"/>
-      <path class="br tw" pathLength="1" d="M186 110 C200 96 206 84 210 66"/>
+      <g id="branches"></g>
       <g id="leaves"></g>
-      <g class="node n1"><circle class="halo" cx="70" cy="104" r="13" fill="none" stroke="#ff3b3b" stroke-width="2"/><circle cx="70" cy="104" r="13" fill="#ff3b3b"/><circle cx="70" cy="104" r="5" fill="#fff"/></g>
-      <g class="node n2"><circle class="halo" cx="160" cy="52" r="13" fill="none" stroke="#8b7bff" stroke-width="2"/><circle cx="160" cy="52" r="13" fill="#8b7bff"/><rect x="154" y="46" width="5" height="5" rx="1" fill="#fff"/><rect x="161" y="46" width="5" height="5" rx="1" fill="#fff"/><rect x="154" y="53" width="5" height="5" rx="1" fill="#fff"/><rect x="161" y="53" width="5" height="5" rx="1" fill="#fff"/></g>
-      <g class="node n3"><circle class="halo" cx="262" cy="52" r="13" fill="none" stroke="#ff5f1f" stroke-width="2"/><circle cx="262" cy="52" r="13" fill="#ff5f1f"/><circle cx="262" cy="52" r="6" fill="none" stroke="#fff" stroke-width="2.5"/></g>
-      <g class="node n4"><circle class="halo" cx="350" cy="104" r="13" fill="none" stroke="#36e0ff" stroke-width="2"/><circle cx="350" cy="104" r="13" fill="#36e0ff"/><path d="M350 96v5M350 107v5M342 104h5M353 104h5" stroke="#07081a" stroke-width="2.2"/></g>
-      <text class="t1" x="70" y="78" text-anchor="middle">ReNow</text>
-      <text class="t2" x="160" y="26" text-anchor="middle">DeckNow</text>
-      <text class="t3" x="262" y="26" text-anchor="middle">RealCam</text>
-      <text class="t4" x="350" y="78" text-anchor="middle">IRONSIGHT</text>
+      <g id="nodes"></g>
     </svg>
     <div class="ititle" aria-label="NAMU.LABS"></div>
-    <div class="isub"><span lang="ko">녹화하고 · 누르고 · 찍고 · 쏘는 — 한 그루에서 자란 앱과 맵</span><span lang="en">Record · press · shoot · aim — apps and maps from one tree</span></div>
+    <div class="isub"><span lang="ko">필요해서 직접 키운 앱과 맵 — 모두 한 그루에서 자랍니다</span><span lang="en">Apps and maps grown from need — all from one tree</span></div>
     <div class="ibar"><i></i></div>
   </div>
   <button class="skip" type="button"><span lang="ko">건너뛰기 ›</span><span lang="en">Skip ›</span></button>
@@ -472,8 +456,38 @@ window.KIT = {
   // wordmark letters
   const tt = intro.querySelector('.ititle');
   [...'NAMU.LABS'].forEach((c, i) => { const s = document.createElement('span'); s.textContent = c; s.style.setProperty('--i', i); if (c === '.') s.className = 'dot'; else if (i > 4) s.className = 'lb'; tt.appendChild(s); });
+  // branches: one per project, spread evenly over the crown, however many there are.
+  // Add a project here and the tree grows a branch for it. kind 'app' = round fruit, 'map' = a block.
+  const PROJECTS = [
+    { name: 'ReNow', color: '#ff3b3b', kind: 'app', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#fff"/>` },
+    { name: 'DeckNow', color: '#8b7bff', kind: 'app', icon: (x, y) => [[-6, -6], [1, -6], [-6, 1], [1, 1]].map(([a, b]) => `<rect x="${x + a}" y="${y + b}" width="5" height="5" rx="1" fill="#fff"/>`).join('') },
+    { name: 'RealCam', color: '#ff5f1f', kind: 'app', icon: (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#fff" stroke-width="2.5"/>` },
+    { name: 'IRONSIGHT', color: '#36e0ff', kind: 'map', icon: (x, y) => `<path d="M${x} ${y - 8}v5M${x} ${y + 3}v5M${x - 8} ${y}h5M${x + 3} ${y}h5" stroke="#07081a" stroke-width="2.2"/>` },
+  ];
+  const NS = 'http://www.w3.org/2000/svg', TX = 210, TY = 166, N = PROJECTS.length;
+  const svgEl = html => { const g = document.createElementNS(NS, 'g'); g.innerHTML = html; return g; };
+  const brs = document.getElementById('branches'), nds = document.getElementById('nodes');
+  const many = N > 5, step = Math.min(.15, .6 / Math.max(1, N)), r = many ? 10 : 13;
+  PROJECTS.forEach((p, i) => {
+    const f = N === 1 ? .5 : .15 + .7 * i / (N - 1), a = Math.PI * (1 + f);         // left → right across the top
+    const inner = many && i % 2, rx = many ? (inner ? 118 : 170) : 150, ry = many ? (inner ? 92 : 134) : 130;  // crowded: two staggered rows
+    const x = Math.round(TX + rx * Math.cos(a)), y = Math.round(TY + 6 + ry * Math.sin(a));
+    const c1x = TX + (x - TX) * .15, c1y = TY - (TY - y) * .55, c2x = x - (x - TX) * .35, c2y = y + (TY - y) * .25;
+    const mx = (TX + x) / 2, my = (TY + y) / 2 - 4, dl = (.8 + i * .05).toFixed(2);
+    brs.appendChild(svgEl(`<path class="br bb" pathLength="1" style="animation-delay:${dl}s" d="M${TX} ${TY} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${x} ${y}"/>`
+      + `<path class="br tw" pathLength="1" style="animation-delay:${(+dl + .45).toFixed(2)}s" d="M${mx.toFixed(1)} ${my.toFixed(1)} q${(x < TX ? -1 : 1) * 4} -14 ${(x < TX ? -1 : 1) * 2} -26"/>`));
+    const nd = (1.45 + i * step).toFixed(2), shape = (cls, fill, stroke) => p.kind === 'map'
+      ? `<rect class="${cls}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="4" fill="${fill}"${stroke}/>`
+      : `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" fill="${fill}"${stroke}/>`;
+    const node = svgEl(shape('halo', 'none', ` stroke="${p.color}" stroke-width="2" style="animation-delay:${(+nd + .15).toFixed(2)}s"`) + shape('', p.color, '') + p.icon(x, y));
+    node.setAttribute('class', 'node'); node.style.animationDelay = nd + 's'; nds.appendChild(node);
+    const t = document.createElementNS(NS, 'text'); t.textContent = p.name;
+    t.setAttribute('x', x); t.setAttribute('y', y - r - (many ? 7 : 13)); t.setAttribute('text-anchor', 'middle');
+    if (many) t.style.fontSize = '10px';
+    t.style.animationDelay = (+nd + .25).toFixed(2) + 's'; nds.appendChild(t);
+  });
   // canopy: leaves pop in around the branches
-  const NS = 'http://www.w3.org/2000/svg', lv = document.getElementById('leaves');
+  const lv = document.getElementById('leaves');
   const greens = ['#3ddc84', '#22c55e', '#a3e635', '#4ade80', '#86efac', '#15803d', '#65a30d'];
   for (let i = 0; i < 56; i++) {
     const a = Math.random() * Math.PI, r = Math.sqrt(Math.random());
