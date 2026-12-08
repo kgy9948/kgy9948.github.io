@@ -397,7 +397,15 @@ footer button{background:none;border:0;color:var(--tx2);font:inherit;text-decora
   let seen = false; try { seen = sessionStorage.getItem('kgyIntro') === '1'; } catch (e) {}
   if (new URLSearchParams(location.search).has('intro')) seen = false;
   if (seen || location.hash) { intro.style.display = 'none'; body.classList.remove('intro-on'); ended = true; reveal(); }
-  else { play.t = setTimeout(() => end(true), reduce ? 1200 : 4300); }
+  else {
+    // time the exit from the moment the intro animation actually starts painting (fonts/CSS may delay it); hard cap 7 s
+    const total = reduce ? 1200 : 4300;
+    play.t = setTimeout(() => end(true), 7000);
+    const bar = intro.querySelector('.ibar i');
+    const a = bar.getAnimations ? bar.getAnimations()[0] : null;
+    const sched = () => { clearTimeout(play.t); play.t = setTimeout(() => end(true), Math.max(300, total - ((a && a.currentTime) || 0))); };
+    if (a && a.ready) a.ready.then(sched, sched); else sched();
+  }
   intro.addEventListener('click', () => end(false));
   addEventListener('keydown', e => { if (!ended && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); end(false); } });
   document.getElementById('replay').addEventListener('click', play);
