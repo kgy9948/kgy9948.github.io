@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT</title>
-<meta name="description" content="필요해서 직접 키운 앱 네 그루: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
+<meta name="description" content="필요해서 직접 키운 앱과 맵: Windows 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.">
 <meta property="og:title" content="NAMU.LABS">
 <meta property="og:description" content="ReNow · DeckNow · RealCam · IRONSIGHT — free, open source, made with Claude Code">
 <meta property="og:image" content="https://kgy9948.github.io/img/decknow.png">
@@ -43,7 +43,7 @@ a{color:inherit}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
 
-/* ───────── intro: a tree grows four apps ───────── */
+/* ───────── intro: a tree grows the projects ───────── */
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(1100px 700px at 50% 40%,var(--ibg1) 0%,var(--ibg2) 65%);overflow:hidden;cursor:pointer}
 #intro.done{animation:introOut .75s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
 @keyframes introOut{to{opacity:0;transform:scale(1.05);filter:blur(6px)}}
@@ -344,7 +344,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       <text class="t4" x="350" y="78" text-anchor="middle">IRONSIGHT</text>
     </svg>
     <div class="ititle" aria-label="NAMU.LABS"></div>
-    <div class="isub"><span lang="ko">녹화하고 · 누르고 · 찍고 · 쏘는 — 한 그루에서 자란 앱 네 개</span><span lang="en">Record · press · shoot · aim — four apps from one tree</span></div>
+    <div class="isub"><span lang="ko">녹화하고 · 누르고 · 찍고 · 쏘는 — 한 그루에서 자란 앱과 맵</span><span lang="en">Record · press · shoot · aim — apps and maps from one tree</span></div>
     <div class="ibar"><i></i></div>
   </div>
   <button class="skip" type="button"><span lang="ko">건너뛰기 ›</span><span lang="en">Skip ›</span></button>
@@ -353,7 +353,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><g class="sprout"><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9z" fill="var(--leaf)"/><path d="M12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--moss)"/></g></svg><span>NAMU<span class="dot">.</span><span class="lb">LABS</span></span></a>
-  <nav aria-label="Apps" data-kmenu>
+  <nav aria-label="Projects" data-kmenu>
     <a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a>
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
@@ -368,7 +368,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
   <svg class="rings" viewBox="0 0 640 640" aria-hidden="true"><circle cx="320" cy="320" r="300"/><circle cx="320" cy="320" r="250"/><circle cx="320" cy="320" r="200"/><circle cx="320" cy="320" r="150"/><circle cx="320" cy="320" r="100"/><circle cx="320" cy="320" r="55"/></svg>
   <div class="wrap">
   <div class="kick reveal">NAMU.LABS · Windows · Android · Minecraft</div>
-  <h1 class="reveal" style="--d:.08s"><span lang="ko">필요해서 직접 키운<br><em>앱 네 그루</em></span><span lang="en">Four apps,<br><em>grown from need</em></span></h1>
+  <h1 class="reveal" style="--d:.08s"><span lang="ko">필요해서 직접 키운<br><em>앱과 맵</em></span><span lang="en">Apps and maps,<br><em>grown from need</em></span></h1>
   <p class="lead reveal" style="--d:.16s"><span lang="ko">방금 그 장면을 저장하는 녹화기, 태블릿을 PC 컨트롤 데크로 바꾸는 앱, 찍힌 그대로 남기는 카메라, 그리고 마인크래프트를 전술 FPS로 바꾸는 맵. 모두 무료 · 오픈소스(MIT)이고, AI(Claude)와 함께 만들었습니다.</span><span lang="en">A recorder that saves the moment you just missed, an app that turns a tablet into a PC control deck, a camera that keeps photos as shot, and a map that turns Minecraft into a tactical FPS. All free, open source (MIT) and made together with AI (Claude).</span></p>
   <div class="chips reveal" style="--d:.24s">
     <a class="chip" style="--c:var(--renow)" href="#app-renow"><i></i>ReNow <small>Windows</small></a>
@@ -377,7 +377,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <a class="chip" style="--c:var(--iron)" href="#app-ironsight"><i></i>IRONSIGHT <small>Minecraft Java</small></a>
   </div>
   <div class="stats reveal" style="--d:.32s">
-    <div><b data-count="4">4</b><span lang="ko">개의 앱 · 모두 무료</span><span lang="en">apps, all free</span></div>
+    <div><b><span lang="ko">0원</span><span lang="en">$0</span></b><span lang="ko">가격 · 전부 무료</span><span lang="en">price, everything is free</span></div>
     <div><b data-count="26">26</b><span lang="ko">RealCam 테마</span><span lang="en">RealCam themes</span></div>
     <div><b data-count="41">41</b><span lang="ko">IRONSIGHT 무기</span><span lang="en">IRONSIGHT weapons</span></div>
     <div><b data-count="100" data-suffix="%">100%</b><span lang="ko">오픈소스 (MIT)</span><span lang="en">open source (MIT)</span></div>
@@ -385,7 +385,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 </div></section>
 
 <section id="apps"><div class="wrap">
-  <div class="sh reveal"><div><div class="kick">Apps</div><h2><span lang="ko">골라서 들어가 보세요</span><span lang="en">Pick one and step in</span></h2></div><p><span lang="ko">각 앱에 자세한 소개 · 미리보기 · 설치 안내 사이트가 있습니다. 어느 사이트에서든 맨 위 막대로 다른 앱이나 이 페이지로 돌아올 수 있습니다.</span><span lang="en">Each app has its own site with details, previews and install steps. The bar at the top of every site takes you to the other apps or back here.</span></p></div>
+  <div class="sh reveal"><div><div class="kick">Projects</div><h2><span lang="ko">골라서 들어가 보세요</span><span lang="en">Pick one and step in</span></h2></div><p><span lang="ko">각 프로젝트에 자세한 소개 · 미리보기 · 설치 안내 사이트가 있습니다. 어느 사이트에서든 맨 위 막대로 다른 프로젝트나 이 페이지로 돌아올 수 있습니다.</span><span lang="en">Each project has its own site with details, previews and install steps. The bar at the top of every site takes you to the others or back here.</span></p></div>
   <div class="apps">
 
     <article class="app a-renow reveal" id="app-renow">
@@ -448,14 +448,14 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 <section><div class="wrap">
   <div class="ainote reveal">
     <div class="mk">AI</div>
-    <div><h3><span lang="ko">AI로 만든 프로젝트입니다</span><span lang="en">Made with AI</span></h3><p><span lang="ko">네 프로젝트의 코드 · 문서 · 웹사이트는 Anthropic의 AI 모델 Claude(Claude Code)로 만들었고, 작성자가 방향을 정하고 직접 써 보며 다듬었습니다 (IRONSIGHT 기획 · 테스트: jukchang).</span><span lang="en">The code, docs and websites of all four projects were created with Claude (Claude Code) by Anthropic; the author set the direction and refined them through daily use (IRONSIGHT direction &amp; testing: jukchang).</span></p></div>
+    <div><h3><span lang="ko">AI로 만든 프로젝트입니다</span><span lang="en">Made with AI</span></h3><p><span lang="ko">모든 프로젝트의 코드 · 문서 · 웹사이트는 Anthropic의 AI 모델 Claude(Claude Code)로 만들었고, 작성자가 방향을 정하고 직접 써 보며 다듬었습니다 (IRONSIGHT 기획 · 테스트: jukchang).</span><span lang="en">The code, docs and websites of every project were created with Claude (Claude Code) by Anthropic; the author set the direction and refined them through daily use (IRONSIGHT direction &amp; testing: jukchang).</span></p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://github.com/kgy9948">GitHub</a></nav>
-  <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 앱 MIT License</span><span lang="en">all apps MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
+  <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 프로젝트 MIT License</span><span lang="en">every project MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
   <div><button type="button" id="replay"><span lang="ko">인트로 다시 보기</span><span lang="en">Replay intro</span></button></div>
   <div class="tm"><span lang="ko">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Minecraft, Stream Deck and others are trademarks of their owners.</span> IRONSIGHT: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
 </div></footer>
@@ -463,7 +463,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 <script>
 window.KIT = {
   title: ['NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT', 'NAMU.LABS — ReNow · DeckNow · RealCam · IRONSIGHT'],
-  desc: ['필요해서 직접 키운 앱 네 그루: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Four apps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera and the IRONSIGHT Minecraft FPS. All free, open source and made with AI (Claude).'],
+  desc: ['필요해서 직접 키운 앱과 맵: 리플레이 녹화기 ReNow, 태블릿 컨트롤 데크 DeckNow, 안드로이드 카메라 RealCam, 마인크래프트 FPS 맵 IRONSIGHT. 모두 무료 · 오픈소스이며 AI(Claude)와 함께 만들었습니다.', 'Apps and maps grown from need: the ReNow replay recorder, the DeckNow tablet control deck, the RealCam Android camera and the IRONSIGHT Minecraft FPS map. All free, open source and made with AI (Claude).'],
   tc: { dark: '#06100b', light: '#f2f7f1' }
 };
 (() => {
@@ -602,7 +602,7 @@ window.KIT = {
   const bi=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`;
   m.innerHTML='<div class="kmenu-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="kmenu-h"><span>'+(cur||'NAMU.LABS')+'</span><button type="button" aria-label="Close">×</button></div>'
     +(links.length?'<div class="kmenu-t">'+bi('이 페이지','On this page')+'</div><nav class="kmenu-s">'+links.map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')+'</nav>':'')
-    +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('모든 앱','All apps')+'</a>'
+    +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('전체 보기','See everything')+'</a>'
     +APPS.map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')
     +'<a href="https://github.com/kgy9948'+(cur?'/'+cur:'')+'"><i style="background:currentColor;opacity:.5"></i>GitHub</a></nav></div>';
   document.body.appendChild(m);
