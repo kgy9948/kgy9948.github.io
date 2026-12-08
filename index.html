@@ -109,6 +109,8 @@ body.intro-on main,body.intro-on header,body.intro-on footer{visibility:hidden}
 html[lang=ko] .kctl .lg .lk,html[lang=en] .kctl .lg .le{color:var(--leaf)}
 @media(max-width:720px){.top nav a.t{display:none}}
 @media(max-width:460px){.kctl .tl{display:none}.logo .lb{display:none}}
+@media(max-width:600px){.top nav[data-kmenu]{display:none}.top .kctl{margin-left:auto}}
+@media(min-width:601px){html.kgy-menu .top .kctl .mn{display:none}}
 
 .hero{position:relative;padding:clamp(70px,11vw,124px) 0 64px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:680px;background:radial-gradient(460px 280px at 15% 30%,var(--ga),transparent 70%),radial-gradient(420px 260px at 55% 5%,var(--gb),transparent 70%),radial-gradient(460px 280px at 90% 30%,var(--gc),transparent 70%);pointer-events:none;animation:breathe 9s ease-in-out infinite alternate}
@@ -212,7 +214,7 @@ section{padding:44px 0}
 .tg .pair i{width:10px;height:10px;border-radius:50%}
 .tg .pair i:last-child{animation:pulse 1.2s ease-in-out infinite alternate}
 
-#ironsight{scroll-margin-top:70px}
+.sitemap{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}.sitemap a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600}.sitemap i{width:7px;height:7px;border-radius:50%}
 .iron{--line2:rgba(255,255,255,.14);color:#eceef2;border-radius:26px;overflow:hidden;border:1px solid rgba(54,224,255,.22);background:radial-gradient(700px 300px at 10% 0,rgba(176,107,255,.2),transparent 70%),radial-gradient(600px 300px at 100% 100%,rgba(54,224,255,.14),transparent 70%),#07081a}
 .iron .in{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;padding:clamp(24px,4vw,44px)}
 .iron .in>*{min-width:0}
@@ -275,6 +277,44 @@ img.zoomable{cursor:zoom-in}
 .lbx .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:400 22px/1 system-ui;cursor:pointer}
 .lbx .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#c9ccd3;font:500 13px/1.4 Pretendard,system-ui,sans-serif;padding:0 20px}
 @keyframes lbxIn{from{opacity:0}to{opacity:1}}
+.kfam small{opacity:.55;font-size:.88em;font-weight:500}
+@media(max-width:760px){.kfam small{display:none}}
+/* ── section highlight (the site's own nav) ── */
+nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
+/* ── mobile menu: the site's sections + every app (button shows where the section links are hidden) ── */
+.kctl .mn{display:none}
+@media(max-width:900px){html.kgy-menu .kctl .mn{display:inline-flex}}
+.kmenu{position:fixed;inset:0;z-index:998;display:none;background:rgba(5,6,9,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.kmenu.open{display:block;animation:lbxIn .16s ease-out}
+.kmenu-p{position:absolute;top:0;right:0;bottom:0;width:min(330px,88vw);overflow-y:auto;background:var(--kf-bg,#14161b);color:var(--kf-tx,#b9bec8);
+  border-left:1px solid var(--kf-line,#2a2e36);padding:14px 14px 28px;font:var(--kf-font,500 14px/1.35 Pretendard,"Pretendard Variable",system-ui,sans-serif);
+  box-shadow:-30px 0 60px -30px #000;animation:kmIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes kmIn{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.kmenu-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;color:var(--kf-hi,#fff);font-weight:700;font-size:15px}
+.kmenu-h button{width:36px;height:36px;border-radius:50%;border:0;background:var(--kf-hov,rgba(255,255,255,.08));color:inherit;font:400 22px/1 system-ui;cursor:pointer}
+.kmenu-t{margin:16px 4px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.kmenu a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--kf-r,8px);color:inherit;text-decoration:none;font-size:15px}
+.kmenu a:hover,.kmenu a.kon{background:var(--kf-hov,rgba(255,255,255,.07));color:var(--kf-hi,#fff)}
+.kmenu a.cur{background:var(--kf-act,rgba(255,255,255,.1));color:var(--kf-hi,#fff)}
+.kmenu a i{width:8px;height:8px;border-radius:50%;flex:none}
+.kmenu a small{margin-left:auto;opacity:.55;font-size:12px}
+/* ── "more from NAMU.LABS" band above the footer of every app site ── */
+.kmore{background:var(--kf-bg);color:var(--kf-tx);border-top:1px solid var(--kf-line);font:var(--kf-font,500 14px/1.45 Pretendard,"Pretendard Variable",system-ui,sans-serif)}
+.kmore-in{max-width:1180px;margin:0 auto;padding:34px 20px 38px}
+.kmore-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kmore-h b{color:var(--kf-hi);font-size:16px;letter-spacing:.02em}
+.kmore-h a{margin-left:auto;color:inherit;text-decoration:none;font-size:13px;opacity:.8}
+.kmore-h a:hover{color:var(--kf-hi);opacity:1}
+.kmore-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.kmore-g{grid-template-columns:1fr}}
+.kmc{position:relative;display:block;padding:16px 16px 15px 18px;border:1px solid var(--kf-line);border-radius:var(--kf-r,10px);color:inherit;text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s,background .2s}
+.kmc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.kmc:hover{border-color:var(--c);background:var(--kf-hov);transform:translateY(-2px)}
+.kmc .n{display:flex;align-items:center;gap:8px;color:var(--kf-hi);font-weight:700;font-size:15px}
+.kmc .n small{font-weight:500;font-size:11.5px;opacity:.6;color:var(--kf-tx)}
+.kmc .n em{margin-left:auto;font-style:normal;opacity:.5;transition:transform .2s,opacity .2s}
+.kmc:hover .n em{transform:translateX(3px);opacity:1}
+.kmc p{margin:6px 0 0;font-size:13px;line-height:1.45}
 /*/KIT:CSS*/
 </style>
 </head>
@@ -313,14 +353,14 @@ img.zoomable{cursor:zoom-in}
 
 <header class="top" id="top"><div class="wrap">
   <a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><g class="sprout"><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9z" fill="var(--leaf)"/><path d="M12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--moss)"/></g></svg><span>NAMU<span class="dot">.</span><span class="lb">LABS</span></span></a>
-  <nav aria-label="Apps">
+  <nav aria-label="Apps" data-kmenu>
     <a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a>
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
-    <a href="#ironsight"><i style="background:var(--iron)"></i>IRONSIGHT</a>
+    <a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a>
     <a class="t" href="https://github.com/kgy9948">GitHub</a>
   </nav>
-  <!--KIT:CTL--><div class="kctl"><button type="button" class="th" data-kctl="theme" aria-label="Theme"><svg class="ti ti-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="ti ti-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="tl"></span></button><button type="button" class="lg" data-kctl="lang" aria-label="Language"><b class="lk">KO</b><b class="le">EN</b></button></div><!--/KIT:CTL-->
+  <!--KIT:CTL--><div class="kctl"><button type="button" class="th" data-kctl="theme" aria-label="Theme"><svg class="ti ti-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="ti ti-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="tl"></span></button><button type="button" class="lg" data-kctl="lang" aria-label="Language"><b class="lk">KO</b><b class="le">EN</b></button><button type="button" class="mn" data-kctl="menu" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><!--/KIT:CTL-->
 </div></header>
 
 <main>
@@ -339,7 +379,7 @@ img.zoomable{cursor:zoom-in}
   <div class="stats reveal" style="--d:.32s">
     <div><b data-count="4">4</b><span lang="ko">개의 앱 · 모두 무료</span><span lang="en">apps, all free</span></div>
     <div><b data-count="26">26</b><span lang="ko">RealCam 테마</span><span lang="en">RealCam themes</span></div>
-    <div><b data-count="33">33</b><span lang="ko">IRONSIGHT 무기</span><span lang="en">IRONSIGHT weapons</span></div>
+    <div><b data-count="41">41</b><span lang="ko">IRONSIGHT 무기</span><span lang="en">IRONSIGHT weapons</span></div>
     <div><b data-count="100" data-suffix="%">100%</b><span lang="ko">오픈소스 (MIT)</span><span lang="en">open source (MIT)</span></div>
   </div>
 </div></section>
@@ -386,10 +426,10 @@ img.zoomable{cursor:zoom-in}
       <div class="body">
         <div class="name"><h3>IRONSIGHT</h3><span class="ver" data-repo="IRONSIGHT"></span></div>
         <p class="one"><span lang="ko">바닐라 마인크래프트가 전술 FPS로</span><span lang="en">Vanilla Minecraft, turned into a tactical FPS</span></p>
-        <p class="desc"><span lang="ko">Java 26.3용 데이터팩 + 셰이더 리소스팩. 모드 없이 PVE 팀 생존 · PVP 폭파 미션 · 랭크 경쟁전, 무기 33종, 맵 17종.</span><span lang="en">A data pack + shader resource pack for Java 26.3. No mods: PVE team survival, PVP demolition, ranked matches, 33 weapons and 17 maps.</span></p>
+        <p class="desc"><span lang="ko">Java 26.3용 데이터팩 + 셰이더 리소스팩. 모드 없이 PVE 팀 생존 · PVP 폭파 미션 · 랭크 경쟁전, 무기 41종, 맵 21종.</span><span lang="en">A data pack + shader resource pack for Java 26.3. No mods: PVE team survival, PVP demolition, ranked matches, 41 weapons and 21 maps.</span></p>
         <div class="tags"><span>Minecraft Java 26.3</span><span lang="ko">데이터팩 + 리소스팩</span><span lang="en">data + resource pack</span><span lang="ko">모드 없음</span><span lang="en">no mods</span></div>
         <p class="ai"><span lang="ko">AI(Claude)로 제작 · 기획 · 테스트 jukchang</span><span lang="en">Made with AI (Claude) · direction &amp; testing: jukchang</span></p>
-        <div class="btns"><a class="btn p" href="#ironsight"><span lang="ko">자세히 →</span><span lang="en">Details →</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/IRONSIGHT/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
       </div>
     </article>
 
@@ -405,29 +445,6 @@ img.zoomable{cursor:zoom-in}
   </div>
 </div></section>
 
-<section id="ironsight"><div class="wrap">
-  <div class="iron reveal">
-    <div class="in">
-      <div>
-        <div class="kick">Minecraft Java 26.3 · Data pack + Resource pack</div>
-        <div class="logo2">IRONSIGHT</div>
-        <p><span lang="ko">마인크래프트를 총으로 싸우는 FPS 게임으로 바꿉니다. 총구 화염 · 조준경 · 피격 · 연막 같은 화면 효과는 리소스팩의 후처리 셰이더가 그리고, 게임 규칙은 데이터팩이 처리합니다. 바닐라 26.3 월드 하나면 됩니다.</span><span lang="en">Turns Minecraft into a gun-fighting FPS. Muzzle flash, scopes, hit effects and smoke are drawn by the resource pack's post-processing shaders, and the data pack runs the rules. All you need is a vanilla 26.3 world.</span></p>
-        <ul class="feat">
-          <li><span>⚔</span><div><span lang="ko"><b>PVE 팀 생존</b> — 네 방향 문으로 몰려오는 몬스터 30종 이상과 보스 7종. 로그라이크 · 하드코어 · 나이트코어 · 익스트림</span><span lang="en"><b>PVE team survival</b> — 30+ monster types and 7 bosses pouring in from four gates. Roguelike, hardcore, nightcore and extreme</span></div></li>
-          <li><span>💥</span><div><span lang="ko"><b>PVP</b> — 폭파 미션, 증강 폭파, 스킬 PVP, 1대1, 개인전, 에스컬레이션, 🏅 랭크 경쟁전. 사람이 모자라면 봇이 채움</span><span lang="en"><b>PVP</b> — demolition, augmented demolition, skill PVP, 1v1, free-for-all, escalation and 🏅 ranked. Bots fill empty slots</span></div></li>
-          <li><span>🔫</span><div><span lang="ko"><b>무기 33종</b> — 정조준 · 재장전 · 반동 · 무기 들여다보기</span><span lang="en"><b>33 weapons</b> — aim down sights, reloads, recoil and weapon inspect</span></div></li>
-          <li><span>★</span><div><span lang="ko"><b>성장</b> — 프레스티지 강화 · 무기 스킨 · 로비 BGM · 디자인 테마 · 업적 · 칭호</span><span lang="en"><b>Progression</b> — prestige upgrades, weapon skins, lobby music, design themes, achievements and titles</span></div></li>
-          <li><span>🌐</span><div><b><span lang="ko">한국어 · English</span><span lang="en">Korean · English</span></b></div></li>
-        </ul>
-        <p class="warn"><span lang="ko">⚠ 광과민성 발작 주의: 섬광 · 총구 화염 · 화면 흔들림 효과가 있습니다. 맵을 지을 때 그 자리의 블록을 지우므로 <b>반드시 새 월드</b>에서 쓰세요.</span><span lang="en">⚠ Photosensitivity warning: flashes, muzzle flash and screen shake. Building the maps clears the blocks in place, so <b>always use a new world</b>.</span></p>
-        <div class="btns" style="--c:#0fb8e0"><a class="btn p" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ <span lang="ko">데이터팩 + 리소스팩</span><span lang="en">Data pack + resource pack</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT#readme"><span lang="ko">설치 방법</span><span lang="en">How to install</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
-      </div>
-      <div><img class="uiimg" src="img/ironsight_ui.png" alt="IRONSIGHT 타이틀 화면" data-en-alt="IRONSIGHT title screen" width="640" height="400" loading="lazy"></div>
-    </div>
-    <div class="maps" aria-label="Maps"><div class="track" id="maps"></div></div>
-  </div>
-</div></section>
-
 <section><div class="wrap">
   <div class="ainote reveal">
     <div class="mk">AI</div>
@@ -437,6 +454,7 @@ img.zoomable{cursor:zoom-in}
 </main>
 
 <footer><div class="wrap">
+  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://github.com/kgy9948">GitHub</a></nav>
   <div>© 2026 NAMU.LABS (kgy9948) · <span lang="ko">모든 앱 MIT License</span><span lang="en">all apps MIT License</span> · <a href="https://github.com/kgy9948">github.com/kgy9948</a></div>
   <div><button type="button" id="replay"><span lang="ko">인트로 다시 보기</span><span lang="en">Replay intro</span></button></div>
   <div class="tm"><span lang="ko">Windows · macOS · Android · Minecraft · Stream Deck 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Minecraft, Stream Deck and others are trademarks of their owners.</span> IRONSIGHT: NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
@@ -533,10 +551,6 @@ window.KIT = {
   // ReNow buffer bar
   const buf = document.getElementById('buf');
   for (let i = 0; i < 24; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); buf.appendChild(b); }
-  // IRONSIGHT maps marquee (twice for a seamless loop)
-  const maps = ['skyline', 'sakura', 'foundry', 'frostbase', 'temple', 'showdown', 'canyon', 'reactor'];
-  const tr = document.getElementById('maps');
-  [...maps, ...maps].forEach((f, i) => { const n = f.toUpperCase(); tr.insertAdjacentHTML('beforeend', `<figure${i >= maps.length ? ' aria-hidden="true"' : ''}><img src="img/maps/${f}.png" alt="${n}" width="600" height="380" loading="lazy"><figcaption>${n}</figcaption></figure>`); });
   // latest versions
   document.querySelectorAll('.ver[data-repo]').forEach(el => {
     fetch(`https://api.github.com/repos/kgy9948/${el.dataset.repo}/releases/latest`).then(r => r.ok ? r.json() : null).then(j => { if (j && j.tag_name) el.textContent = j.tag_name; }).catch(() => {});
@@ -565,7 +579,7 @@ window.KIT = {
   document.addEventListener('click',e=>{const b=e.target.closest('[data-kctl]'); if(!b) return;
     if(b.dataset.kctl==='theme'){const o=['auto','light','dark'],p=o[(o.indexOf(d.dataset.themePref||'auto')+1)%3];
       d.dataset.themePref=p; save('kgy.theme',p); d.classList.add('kgy-tt'); theme(); setTimeout(()=>d.classList.remove('kgy-tt'),450);}
-    else{d.lang=en()?'ko':'en'; save('kgy.lang',d.lang); lang();}});
+    else if(b.dataset.kctl==='lang'){d.lang=en()?'ko':'en'; save('kgy.lang',d.lang); lang();}});
   theme(); lang();
   /* image viewer */
   const box=document.getElementById('lbx'), big=box.querySelector('img'), cap=box.querySelector('.cap');
@@ -580,6 +594,31 @@ window.KIT = {
     cap.textContent=fc?vis(fc):(im.alt||''); box.classList.add('open'); d.style.overflow='hidden';});
   const close=()=>{box.classList.remove('open'); d.style.overflow='';};
   box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();</script><script>/* shared kit: mobile menu (site sections + apps), section highlight */(()=>{
+  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]]], cur=(document.body.dataset.app||'');
+  const links=[...document.querySelectorAll('nav.top .links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
+  if(links.length||document.querySelector('[data-kmenu]')) d.classList.add('kgy-menu');
+  const m=document.createElement('div'); m.className='kmenu'; m.id='kmenu';
+  const bi=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`;
+  m.innerHTML='<div class="kmenu-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="kmenu-h"><span>'+(cur||'NAMU.LABS')+'</span><button type="button" aria-label="Close">×</button></div>'
+    +(links.length?'<div class="kmenu-t">'+bi('이 페이지','On this page')+'</div><nav class="kmenu-s">'+links.map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')+'</nav>':'')
+    +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('모든 앱','All apps')+'</a>'
+    +APPS.map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')
+    +'<a href="https://github.com/kgy9948'+(cur?'/'+cur:'')+'"><i style="background:currentColor;opacity:.5"></i>GitHub</a></nav></div>';
+  document.body.appendChild(m);
+  const open=()=>{m.classList.add('open'); d.style.overflow='hidden'; m.querySelector('.kmenu-h button').focus();};
+  const close=()=>{m.classList.remove('open'); d.style.overflow='';};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-kctl=menu]')) open();});
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.kmenu-h button')||e.target.closest('a')) close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')) close();});
+  /* section highlight: the last section whose top is above 40% of the screen */
+  const ids=links.map(a=>a.getAttribute('href').slice(1)), secs=ids.map(i=>document.getElementById(i)).filter(Boolean);
+  if(!secs.length) return;
+  const all=[...links,...m.querySelectorAll('.kmenu-s a')]; let last='', tk=0;
+  const spy=()=>{tk=0; let on=''; for(const s of secs){ if(s.getBoundingClientRect().top<innerHeight*.4) on=s.id; }
+    if(innerHeight+scrollY>=d.scrollHeight-4) on=secs[secs.length-1].id;
+    if(on===last) return; last=on; all.forEach(a=>a.classList.toggle('kon',a.getAttribute('href')==='#'+on));};
+  addEventListener('scroll',()=>{if(!tk) tk=setTimeout(spy,80);},{passive:true}); spy();
 })();</script><!--/KIT:JS-->
 </body>
 </html>
