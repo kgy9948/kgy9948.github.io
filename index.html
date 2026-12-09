@@ -12,7 +12,12 @@
 <!--KIT:BOOT--><script>/* theme + language before first paint */(()=>{const d=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const th=g('kgy.theme')||'auto',lg=g('kgy.lang')||'auto',q=new URLSearchParams(location.search).get('lang');
 d.dataset.themePref=th;d.dataset.theme=(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';
-d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.language||'']).some(l=>/^ko/i.test(l))?'ko':'en');})();</script><!--/KIT:BOOT-->
+d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.language||'']).some(l=>/^ko/i.test(l))?'ko':'en');
+const M={};window.kgyRel=r=>{r=String(r).replace(/^kgy9948\//,'');if(M[r])return M[r];const k='kgy.rel.'+r;
+try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&Date.now()-c.t<18e5)return M[r]=Promise.resolve(c.j)}catch(e){}
+return M[r]=fetch('https://api.github.com/repos/kgy9948/'+r+'/releases/latest').then(x=>x.ok?x.json():null).then(j=>{if(!j||!j.tag_name)return null;
+j={tag_name:j.tag_name,html_url:j.html_url,assets:(j.assets||[]).map(a=>({name:a.name,size:a.size,browser_download_url:a.browser_download_url}))};
+try{localStorage.setItem(k,JSON.stringify({t:Date.now(),j}))}catch(e){}return j}).catch(()=>null)};})();</script><!--/KIT:BOOT-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306100b'/%3E%3Cpath d='M16 27V15' stroke='%23a0805a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 17C9 17 7 11 8 6c6 0 9 4 8 11zM16 15c1-6 4-9 9-9 1 5-2 10-9 9z' fill='%233ddc84'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -308,7 +313,15 @@ footer button{background:none;border:0;color:var(--tx2);font:inherit;text-decora
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.reveal{opacity:1;translate:none}.fall{display:none}}
 /*KIT:CSS*/
-/* ── shared kit: language, app bar, switches, viewer ── */
+/* ── shared kit: language, app bar, switches, viewer, download menu ── */
+a.kdl-m::after{content:"▾";margin-left:6px;font-size:.8em;opacity:.75}
+.kdlm{position:fixed;z-index:300;min-width:250px;max-width:calc(100vw - 16px);padding:6px;border-radius:12px;background:var(--kf-bg,#14161b);color:var(--kf-tx,#b9bec8);border:1px solid var(--kf-line,rgba(255,255,255,.14));box-shadow:0 16px 44px rgba(0,0,0,.38);font:500 14px/1.3 Pretendard,"Pretendard Variable",system-ui,sans-serif;text-align:left;animation:kdlin .14s ease-out}
+.kdlm a{display:block;padding:9px 12px;border-radius:8px;color:inherit;text-decoration:none}
+.kdlm a:hover,.kdlm a:focus-visible{background:var(--kf-hov,rgba(255,255,255,.08));outline:none}
+.kdlm b{display:block;color:var(--kf-hi,#fff);font-weight:650}
+.kdlm small{display:block;margin-top:3px;opacity:.7;font-size:12px;word-break:break-all}
+.kdlm a.all{margin-top:4px;border-top:1px solid var(--kf-line,rgba(255,255,255,.14));border-radius:0 0 8px 8px;font-size:12.5px;opacity:.85}
+@keyframes kdlin{from{opacity:0;transform:translateY(-4px)}}
 html[lang=en] body [lang=ko],html[lang=ko] body [lang=en]{display:none!important}
 html.kgy-tt,html.kgy-tt *,html.kgy-tt *:before,html.kgy-tt *:after{transition:background-color .35s,color .35s,border-color .35s,fill .35s!important}
 .kfam{position:relative;z-index:40;background:var(--kf-bg);color:var(--kf-tx);border-bottom:1px solid var(--kf-line);font:var(--kf-font,500 12.5px/1 Pretendard,"Pretendard Variable",system-ui,sans-serif)}
@@ -467,7 +480,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">방금 그 장면, 단축키 한 번으로 저장</span><span lang="en">Save the moment you just missed, with one hotkey</span></p>
         <p class="desc"><span lang="ko">화면을 메모리에 계속 담아 두었다가 <b>Ctrl + Alt + F10</b>을 누르면 지나간 N초를 파일로 저장하는 초경량 리플레이 녹화기. GPU 인코딩, 게임 이벤트 자동 클립, 클립 보관함.</span><span lang="en">A tiny replay recorder that keeps your screen in memory and saves the last N seconds when you press <b>Ctrl + Alt + F10</b>. GPU encoding, automatic game-event clips and a clip library.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~640 KB</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ReNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ReNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ReNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ReNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="ReNow-*-Setup.exe" href="https://github.com/kgy9948/ReNow/releases/download/v1.1.0/ReNow-1.1.0-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ReNow">GitHub</a></div>
       </div>
     </article>
 
@@ -478,7 +491,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">태블릿을 PC의 컨트롤 데크로</span><span lang="en">Your tablet as a control deck for your PC</span></p>
         <p class="desc"><span lang="ko">안드로이드 태블릿 · 폰을 스트림 덱 · PC 상태 · 볼륨 믹서 · 리모컨 · 미니 모니터로. 태블릿이 없으면 보조 모니터를 덱으로 쓰는 서브 모니터 모드. ReNow와 연동됩니다.</span><span lang="en">Turns an Android tablet or phone into a stream deck, PC stats, volume mixer, remote and mini monitor. No tablet? Sub-monitor mode uses a spare screen as the deck. Works with ReNow.</span></p>
         <div class="tags"><span>Windows + Android 8.0+</span><span>.NET 10 · Compose</span><span lang="ko">테마 12종</span><span lang="en">12 themes</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/DeckNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/DeckNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/DeckNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/DeckNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="DeckNow-*-Setup.exe DeckNow-*.apk" href="https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-1.0.3-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/DeckNow">GitHub</a></div>
       </div>
     </article>
 
@@ -489,7 +502,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">찍힌 그대로 남기는 안드로이드 카메라</span><span lang="en">An Android camera that keeps it as shot</span></p>
         <p class="desc"><span lang="ko">셔터를 꾹 누르는 동안만 화면이 열리는 SLR · 스냅샷 모드, 테마 28종, 필름 프리셋, 다른 기기에서 조작하는 RealConnect, 프레임 · 스트랩 · 워터마크.</span><span lang="en">SLR and Snapshot modes that open the live view only while you hold the shutter, 28 themes, film presets, RealConnect remote control, plus frames, straps and watermarks.</span></p>
         <div class="tags"><span>Android 13+</span><span>Camera2 · Compose</span><span lang="ko">한국어 / English</span><span lang="en">Korean / English</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/RealCam/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/RealCam/releases/latest">⬇ APK</a><a class="btn" href="https://github.com/kgy9948/RealCam">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/RealCam/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="RealCam-*.apk" href="https://github.com/kgy9948/RealCam/releases/download/v1.0.5/RealCam-1.0.5.apk">⬇ APK</a><a class="btn" href="https://github.com/kgy9948/RealCam">GitHub</a></div>
       </div>
     </article>
 
@@ -500,7 +513,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">Claude Code 가 끝내면, 폰이 먼저 압니다</span><span lang="en">When Claude Code is done, your phone knows first</span></p>
         <p class="desc"><span lang="ko">무엇을 어떻게 끝냈는지, 남은 질문 · 후속 작업, 사용량 80 · 90 · 99 · 100% 경고와 5시간 · 주간 초기화까지 폰으로. 종단간 암호화, DeckNow 실험실 플러그인으로도.</span><span lang="en">What Claude did and how, open questions and follow-ups, usage warnings at 80, 90, 99 and 100%, and 5-hour and weekly resets, on your phone. End-to-end encrypted, also as a DeckNow Labs plugin.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>Android 8.0+</span><span>Claude Code hooks</span><span>AES-256-GCM</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ClaNotiNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ClaNotiNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ClaNotiNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ClaNotiNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="ClaNotiNow.exe ClaNotiNow-*.apk" href="https://github.com/kgy9948/ClaNotiNow/releases/download/v1.2.1/ClaNotiNow.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ClaNotiNow">GitHub</a></div>
       </div>
     </article>
 
@@ -511,7 +524,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">Now 앱 설치 · 업데이트 · 연결을 한곳에서</span><span lang="en">Install, update and connect every Now app</span></p>
         <p class="desc"><span lang="ko">Now 앱을 설치 · 업데이트 · 재설치 · 제거하고, 함께 쓰는 앱끼리 설정을 대신 이어 줍니다. IRONSIGHT 같은 마인크래프트 팩도 알아서 넣고 최신으로 유지합니다.</span><span lang="en">Installs, updates, reinstalls and removes Now apps, wires up the ones that work together, and keeps Minecraft packs like IRONSIGHT installed and up to date.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.4 MB</span><span>CLI</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/LauncherNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/LauncherNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/LauncherNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/LauncherNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="LauncherNow-*-Setup.exe" href="https://github.com/kgy9948/LauncherNow/releases/download/v1.0.4/LauncherNow-1.0.4-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/LauncherNow">GitHub</a></div>
       </div>
     </article>
 
@@ -522,7 +535,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">저장 공간을 되찾는 정리 앱</span><span lang="en">Win back your disk space</span></p>
         <p class="desc"><span lang="ko">지워도 되는 임시 파일 · 캐시 · 업데이트 찌꺼기 · 덤프를 정리하고, 중복 파일 · 큰 파일 · 오래 안 쓴 파일 · 프로그램 크기 · 폴더 지도까지 보여 줍니다. 수십만 개 파일도 몇 초 만에.</span><span lang="en">Cleans temp files, caches, update leftovers and dumps that are safe to delete, and shows duplicates, large and unused files, program sizes and a folder map. Hundreds of thousands of files in seconds.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.3 MB</span><span>CLI</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/StoraNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/StoraNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/StoraNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/StoraNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="StoraNow-*-Setup.exe" href="https://github.com/kgy9948/StoraNow/releases/download/v1.1.0/StoraNow-1.1.0-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/StoraNow">GitHub</a></div>
       </div>
     </article>
 
@@ -533,7 +546,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">메모리 보기 · 누수 잡기</span><span lang="en">See memory, catch leaks</span></p>
         <p class="desc"><span lang="ko">RAM 모듈 정보(속도 · 제조사 · 빈 슬롯)부터 앱마다 쓰는 메모리, 꾸준히 늘기만 하는 누수 의심 앱까지. 대기 메모리 · 작업 집합 정리와 앱마다 상한 걸기.</span><span lang="en">From your RAM modules (speed, maker, empty slots) to memory per app and apps that look like they leak. Clean standby memory and working sets, or cap each app.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.3 MB</span><span>CLI</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/MemNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/MemNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/MemNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/MemNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="MemNow-*-Setup.exe" href="https://github.com/kgy9948/MemNow/releases/download/v1.0.1/MemNow-1.0.1-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/MemNow">GitHub</a></div>
       </div>
     </article>
 
@@ -544,7 +557,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">새 PC 를 한 번에 준비</span><span lang="en">Set up a new PC in one go</span></p>
         <p class="desc"><span lang="ko">Windows 를 새로 깐 PC 에 필수 프로그램을 분류별로 골라 설치 · 업데이트하고, 드라이버를 확인하고, 게임 · 작업 · 사무에 맞게 Windows 를 최적화합니다. 바꾼 설정은 언제든 되돌릴 수 있습니다. 고급 시스템 탭에서는 Windows Update · Edge 제거 · 서비스 · 로컬 보안 정책까지.</span><span lang="en">Pick essential programs by category and install or update them, check drivers and tune Windows for gaming, work or office on a fresh install. Every change can be reverted. The Advanced system tab goes further: Windows Update, Edge removal, services and local security policy.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.3 MB</span><span>winget</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/QSetNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/QSetNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/QSetNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/QSetNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="QSetNow-*-Setup.exe" href="https://github.com/kgy9948/QSetNow/releases/download/v1.1.0/QSetNow-1.1.0-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/QSetNow">GitHub</a></div>
       </div>
     </article>
 
@@ -555,7 +568,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">모든 코어로 압축 · 풀기</span><span lang="en">Compress on every core</span></p>
         <p class="desc"><span lang="ko">파일마다 다른 코어에서 동시에 압축하는 자체 ZIP 엔진. 끌어다 놓거나 탐색기 메뉴 한 번이면 끝. 7z · tar.zst · tar.xz 만들기, rar · iso 풀기, ZIP 암호(AES-256), 명령줄까지.</span><span lang="en">Its own ZIP engine compresses each file on a different core at once. Drop files or use the Explorer menu. Also makes 7z, tar.zst and tar.xz, extracts rar and iso, AES-256 ZIP passwords and a CLI.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.3 MB</span><span>CLI</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ZipNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ZipNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ZipNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ZipNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="ZipNow-*-Setup.exe" href="https://github.com/kgy9948/ZipNow/releases/download/v1.1.0/ZipNow-1.1.0-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ZipNow">GitHub</a></div>
       </div>
     </article>
 
@@ -566,7 +579,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">이 PC 를 파일 서버로</span><span lang="en">This PC as a file server</span></p>
         <p class="desc"><span lang="ko">사용자 목록 하나로 SFTP · SCP · FTP · FTPS · WebDAV 와 ClientNow 고속 연결을 한꺼번에 켭니다. 사용자마다 보이는 폴더와 쓰기 권한, Windows 공유(SMB)도 여기서. 알림 영역에서 조용히.</span><span lang="en">One user list turns on SFTP, SCP, FTP, FTPS, WebDAV and the fast ClientNow link. Choose folders and write access per user and create Windows (SMB) shares here too. Runs quietly in the tray.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.4 MB</span><span>SFTP · FTP · WebDAV</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ServerNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ServerNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ServerNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ServerNow/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="ServerNow-*-Setup.exe" href="https://github.com/kgy9948/ServerNow/releases/download/v1.2.0/ServerNow-1.2.0-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ServerNow">GitHub</a></div>
       </div>
     </article>
 
@@ -577,7 +590,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="one"><span lang="ko">두 창 파일 전송</span><span lang="en">Dual-pane file transfer</span></p>
         <p class="desc"><span lang="ko">내 PC 와 서버를 나란히 띄우고 SFTP · FTP · FTPS · WebDAV · Windows 공유에 접속합니다. ServerNow 와는 큰 파일을 여러 연결로 나눠 동시에 보내는 전용 연결. 끊겨도 이어서. 여러 서버를 탭으로 동시에, 탐색기처럼 한 창으로도.</span><span lang="en">Your PC and a server side by side, over SFTP, FTP, FTPS, WebDAV and Windows shares. To ServerNow it uses a dedicated link that splits big files across several connections. Interrupted transfers resume. Several servers at once in tabs, or a single Explorer-style pane.</span></p>
         <div class="tags"><span>Windows 10 · 11</span><span>.NET Framework 4.8</span><span>~0.3 MB</span><span>SFTP · SMB</span></div>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ServerNow/client/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/ServerNow/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ServerNow">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/ServerNow/client/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="ClientNow-*-Setup.exe" href="https://github.com/kgy9948/ServerNow/releases/download/v1.2.0/ClientNow-1.2.0-Setup.exe">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/ServerNow">GitHub</a></div>
       </div>
     </article>
 
@@ -589,7 +602,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
         <p class="desc"><span lang="ko">Java 26.3용 데이터팩 + 셰이더 리소스팩. 모드 없이 PVE 팀 생존 · PVP 폭파 미션 · 랭크 경쟁전, 무기 41종, 맵 21종.</span><span lang="en">A data pack + shader resource pack for Java 26.3. No mods: PVE team survival, PVP demolition, ranked matches, 41 weapons and 21 maps.</span></p>
         <div class="tags"><span>Minecraft Java 26.3</span><span lang="ko">데이터팩 + 리소스팩</span><span lang="en">data + resource pack</span><span lang="ko">모드 없음</span><span lang="en">no mods</span></div>
         <p class="ai"><span lang="ko">AI(Claude)로 제작 · 기획 · 테스트 jukchang</span><span lang="en">Made with AI (Claude) · direction &amp; testing: jukchang</span></p>
-        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/IRONSIGHT/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT/releases/latest">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
+        <div class="btns"><a class="btn p" href="https://kgy9948.github.io/IRONSIGHT/"><span lang="ko">사이트 보기 →</span><span lang="en">Visit site →</span></a><a class="btn" data-kdl="IRONSIGHT_datapack.zip IRONSIGHT_resourcepack.zip" href="https://github.com/kgy9948/IRONSIGHT/releases/download/v1.0c2-r275/IRONSIGHT_datapack.zip">⬇ <span lang="ko">다운로드</span><span lang="en">Download</span></a><a class="btn" href="https://github.com/kgy9948/IRONSIGHT">GitHub</a></div>
       </div>
     </article>
 
@@ -752,7 +765,7 @@ window.KIT = {
   const verReq = {};  // one request per repo (ServerNow + ClientNow share a release); GitHub allows 60 anonymous calls an hour
   document.querySelectorAll('.ver[data-repo]').forEach(el => {
     const repo = el.dataset.repo;
-    (verReq[repo] = verReq[repo] || fetch(`https://api.github.com/repos/kgy9948/${repo}/releases/latest`).then(r => r.ok ? r.json() : null).catch(() => null))
+    (verReq[repo] = verReq[repo] || kgyRel(repo))
       .then(j => { if (j && j.tag_name) el.textContent = j.tag_name; }).catch(() => {});
   });
 })();
@@ -820,6 +833,34 @@ window.KIT = {
     if(innerHeight+scrollY>=d.scrollHeight-4) on=secs[secs.length-1].id;
     if(on===last) return; last=on; all.forEach(a=>a.classList.toggle('kon',a.getAttribute('href')==='#'+on));};
   addEventListener('scroll',()=>{if(!tk) tk=setTimeout(spy,80);},{passive:true}); spy();
+})();</script><script>window.KDL={"ReNow":{"tag_name":"v1.1.0","html_url":"https://github.com/kgy9948/ReNow/releases/tag/v1.1.0","assets":[{"name":"ReNow-1.1.0-Portable.zip","size":423151,"browser_download_url":"https://github.com/kgy9948/ReNow/releases/download/v1.1.0/ReNow-1.1.0-Portable.zip"},{"name":"ReNow-1.1.0-Setup.exe","size":604377,"browser_download_url":"https://github.com/kgy9948/ReNow/releases/download/v1.1.0/ReNow-1.1.0-Setup.exe"}]},"DeckNow":{"tag_name":"v1.0.3","html_url":"https://github.com/kgy9948/DeckNow/releases/tag/v1.0.3","assets":[{"name":"DeckNow-1.0.3-Portable.zip","size":69145921,"browser_download_url":"https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-1.0.3-Portable.zip"},{"name":"DeckNow-1.0.3-Setup.exe","size":70212245,"browser_download_url":"https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-1.0.3-Setup.exe"},{"name":"DeckNow-1.0.3.apk","size":3098480,"browser_download_url":"https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-1.0.3.apk"},{"name":"DeckNow-Band-1.0.3.rpk","size":55692,"browser_download_url":"https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-Band-1.0.3.rpk"},{"name":"DeckNow-Watch-1.0.3.rpk","size":44206,"browser_download_url":"https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-Watch-1.0.3.rpk"},{"name":"DeckNow-Wear-1.0.3.zip","size":1246840,"browser_download_url":"https://github.com/kgy9948/DeckNow/releases/download/v1.0.3/DeckNow-Wear-1.0.3.zip"}]},"RealCam":{"tag_name":"v1.0.5","html_url":"https://github.com/kgy9948/RealCam/releases/tag/v1.0.5","assets":[{"name":"RealCam-1.0.5.apk","size":4755165,"browser_download_url":"https://github.com/kgy9948/RealCam/releases/download/v1.0.5/RealCam-1.0.5.apk"}]},"ClaNotiNow":{"tag_name":"v1.2.1","html_url":"https://github.com/kgy9948/ClaNotiNow/releases/tag/v1.2.1","assets":[{"name":"ClaNotiNow-1.2.1.apk","size":1486632,"browser_download_url":"https://github.com/kgy9948/ClaNotiNow/releases/download/v1.2.1/ClaNotiNow-1.2.1.apk"},{"name":"ClaNotiNow.exe","size":49581205,"browser_download_url":"https://github.com/kgy9948/ClaNotiNow/releases/download/v1.2.1/ClaNotiNow.exe"}]},"LauncherNow":{"tag_name":"v1.0.4","html_url":"https://github.com/kgy9948/LauncherNow/releases/tag/v1.0.4","assets":[{"name":"LauncherNow-1.0.4-Portable.zip","size":252916,"browser_download_url":"https://github.com/kgy9948/LauncherNow/releases/download/v1.0.4/LauncherNow-1.0.4-Portable.zip"},{"name":"LauncherNow-1.0.4-Setup.exe","size":434830,"browser_download_url":"https://github.com/kgy9948/LauncherNow/releases/download/v1.0.4/LauncherNow-1.0.4-Setup.exe"}]},"StoraNow":{"tag_name":"v1.1.0","html_url":"https://github.com/kgy9948/StoraNow/releases/tag/v1.1.0","assets":[{"name":"StoraNow-1.1.0-Portable.zip","size":177893,"browser_download_url":"https://github.com/kgy9948/StoraNow/releases/download/v1.1.0/StoraNow-1.1.0-Portable.zip"},{"name":"StoraNow-1.1.0-Setup.exe","size":359253,"browser_download_url":"https://github.com/kgy9948/StoraNow/releases/download/v1.1.0/StoraNow-1.1.0-Setup.exe"}]},"MemNow":{"tag_name":"v1.0.1","html_url":"https://github.com/kgy9948/MemNow/releases/tag/v1.0.1","assets":[{"name":"MemNow-1.0.1-Portable.zip","size":147128,"browser_download_url":"https://github.com/kgy9948/MemNow/releases/download/v1.0.1/MemNow-1.0.1-Portable.zip"},{"name":"MemNow-1.0.1-Setup.exe","size":315051,"browser_download_url":"https://github.com/kgy9948/MemNow/releases/download/v1.0.1/MemNow-1.0.1-Setup.exe"}]},"QSetNow":{"tag_name":"v1.1.0","html_url":"https://github.com/kgy9948/QSetNow/releases/tag/v1.1.0","assets":[{"name":"QSetNow-1.1.0-Portable.zip","size":193669,"browser_download_url":"https://github.com/kgy9948/QSetNow/releases/download/v1.1.0/QSetNow-1.1.0-Portable.zip"},{"name":"QSetNow-1.1.0-Setup.exe","size":367945,"browser_download_url":"https://github.com/kgy9948/QSetNow/releases/download/v1.1.0/QSetNow-1.1.0-Setup.exe"}]},"ZipNow":{"tag_name":"v1.1.0","html_url":"https://github.com/kgy9948/ZipNow/releases/tag/v1.1.0","assets":[{"name":"ZipNow-1.1.0-Portable.zip","size":166271,"browser_download_url":"https://github.com/kgy9948/ZipNow/releases/download/v1.1.0/ZipNow-1.1.0-Portable.zip"},{"name":"ZipNow-1.1.0-Setup.exe","size":339115,"browser_download_url":"https://github.com/kgy9948/ZipNow/releases/download/v1.1.0/ZipNow-1.1.0-Setup.exe"}]},"ServerNow":{"tag_name":"v1.2.0","html_url":"https://github.com/kgy9948/ServerNow/releases/tag/v1.2.0","assets":[{"name":"ClientNow-1.2.0-Portable.zip","size":212001,"browser_download_url":"https://github.com/kgy9948/ServerNow/releases/download/v1.2.0/ClientNow-1.2.0-Portable.zip"},{"name":"ClientNow-1.2.0-Setup.exe","size":376452,"browser_download_url":"https://github.com/kgy9948/ServerNow/releases/download/v1.2.0/ClientNow-1.2.0-Setup.exe"},{"name":"ServerNow-1.2.0-Portable.zip","size":257011,"browser_download_url":"https://github.com/kgy9948/ServerNow/releases/download/v1.2.0/ServerNow-1.2.0-Portable.zip"},{"name":"ServerNow-1.2.0-Setup.exe","size":438313,"browser_download_url":"https://github.com/kgy9948/ServerNow/releases/download/v1.2.0/ServerNow-1.2.0-Setup.exe"}]},"IRONSIGHT":{"tag_name":"v1.0c2-r275","html_url":"https://github.com/kgy9948/IRONSIGHT/releases/tag/v1.0c2-r275","assets":[{"name":"IRONSIGHT_datapack.zip","size":6216509,"browser_download_url":"https://github.com/kgy9948/IRONSIGHT/releases/download/v1.0c2-r275/IRONSIGHT_datapack.zip"},{"name":"IRONSIGHT_resourcepack.zip","size":2657539,"browser_download_url":"https://github.com/kgy9948/IRONSIGHT/releases/download/v1.0c2-r275/IRONSIGHT_resourcepack.zip"}]}};</script><script>/* shared kit: download buttons. links a[data-kdl="App-*-Setup.exe App-*.apk"] whose href names the repo (github.com/kgy9948/Repo/...); * is the version.
+   One file: the link is the file itself (baked by site-kit.py, updated from the latest release). Several: a menu of the files. */(()=>{
+  const K=window.KDL||{}, bi=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`;
+  const rx=p=>new RegExp('^'+p.split('*').map(x=>x.replace(/[.+?^${}()|[\]\\-]/g,'\\$&')).join('[0-9][\\w.-]*?')+'$','i');
+  const btns=[...document.querySelectorAll('a[data-kdl]')]; if(!btns.length) return;
+  const LB=[[/Setup\.exe$/i,'설치 파일','Installer'],[/Portable\.zip$/i,'포터블 (zip)','Portable (zip)'],[/\.apk$/i,'안드로이드 앱 (APK)','Android app (APK)'],
+    [/datapack/i,'데이터팩','Data pack'],[/resourcepack/i,'리소스팩','Resource pack'],[/\.exe$/i,'PC 앱 (exe)','PC app (exe)']];
+  const mb=n=>(n/1048576).toFixed(1)+' MB';
+  const apply=(a,rel)=>{const fs=a.dataset.kdl.trim().split(/\s+/).map(p=>(rel.assets||[]).find(x=>rx(p).test(x.name))).filter(Boolean);
+    if(!fs.length) return; a._kdl=fs; a.href=fs[0].browser_download_url;
+    if(fs.length>1) a.classList.add('kdl-m'); else a.title=fs[0].name+' · '+mb(fs[0].size);};
+  btns.forEach(a=>{a._repo=a.dataset.repo||(a.getAttribute('href').match(/github\.com\/kgy9948\/([^/?#"]+)/)||[])[1]; if(K[a._repo]) apply(a,K[a._repo]);});
+  [...new Set(btns.map(a=>a._repo).filter(Boolean))].forEach(r=>window.kgyRel&&kgyRel(r).then(j=>{if(j&&j.assets) btns.filter(a=>a._repo===r).forEach(a=>apply(a,j));}));
+  let menu=null; const close=()=>{if(menu){menu.remove();menu=null;}};
+  document.addEventListener('click',e=>{
+    if(menu&&e.target.closest('.kdlm')){ if(e.target.closest('a')) setTimeout(close,0); return; }
+    const a=e.target.closest('a[data-kdl]'), was=menu&&menu._a; close();
+    if(!a||!a._kdl||a._kdl.length<2||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    e.preventDefault(); if(was===a) return;
+    menu=document.createElement('div'); menu.className='kdlm'; menu.setAttribute('role','menu'); menu._a=a;
+    menu.innerHTML=a._kdl.map(f=>{const l=LB.find(x=>x[0].test(f.name))||[0,f.name,f.name];
+      return `<a role="menuitem" href="${f.browser_download_url}"><b>⬇ ${bi(l[1],l[2])}</b><small>${f.name} · ${mb(f.size)}</small></a>`;}).join('')
+      +`<a class="all" role="menuitem" href="https://github.com/kgy9948/${a._repo}/releases/latest">${bi('릴리스 노트 · 모든 파일 →','Release notes · all files →')}</a>`;
+    document.body.appendChild(menu);
+    const r=a.getBoundingClientRect(), w=menu.offsetWidth, h=menu.offsetHeight; let y=r.bottom+6; if(y+h>innerHeight-8) y=Math.max(8,r.top-h-6);
+    menu.style.left=Math.round(Math.min(Math.max(8,r.left),innerWidth-w-8))+'px'; menu.style.top=Math.round(y)+'px';
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape') close();}); addEventListener('resize',close); addEventListener('scroll',close,{passive:true});
 })();</script><!--/KIT:JS-->
 </body>
 </html>
