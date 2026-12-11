@@ -104,6 +104,11 @@ APPS = {
         (S, "M43,72l-4,5M65,72l4,5"),
         (F, circle(54, 57, 3.8)),
     ]),
+    "NetNow": ("#9AD23A", "#4E8A12", [  # firewall shield + network link, solid node
+        (S, "M54,31l18,7v13c0,12 -8,21 -18,25c-10,-4 -18,-13 -18,-25v-13z"),
+        (S, "M44,64l10,-10l10,10"),
+        (F, circle(54, 51, 4.6)),
+    ]),
     "ClientNow": ("#38BBFF", "#1173D0", [  # laptop + download arrow
         (S, rrect(37, 35, 34, 26, 4)),
         (S, "M30,70H78"),
