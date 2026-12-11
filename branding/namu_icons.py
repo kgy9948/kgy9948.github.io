@@ -90,6 +90,12 @@ APPS = {
         (S, "M41,66h10"),
         (F, circle(65, 42, 3.8)),
     ]),
+    "RemoteNow": ("#4AA3FF", "#1D5FD6", [  # remote display + pointer + connection dot
+        (S, rrect(32, 35, 44, 31, 5)),
+        (S, "M54,66v8M45,74h18"),
+        (S, "M43,47l8,5l-8,5"),
+        (F, circle(64, 51, 4)),
+    ]),
     "ClientNow": ("#38BBFF", "#1173D0", [  # laptop + download arrow
         (S, rrect(37, 35, 34, 26, 4)),
         (S, "M30,70H78"),
