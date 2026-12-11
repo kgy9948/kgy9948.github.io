@@ -109,6 +109,11 @@ APPS = {
         (S, "M44,64l10,-10l10,10"),
         (F, circle(54, 51, 4.6)),
     ]),
+    "ControlNow": ("#B47BFF", "#7A2FE0", [  # gamepad + d-pad, one solid face button
+        (S, "M39,41h30c6,0 9.5,4 10.5,9.5l3,14c1,5.5 -5,8.5 -9.5,4l-6,-6h-26l-6,6c-4.5,4.5 -10.5,1.5 -9.5,-4l3,-14c1,-5.5 4.5,-9.5 10.5,-9.5z"),
+        (S, "M42,51v9M37.5,55.5h9"),
+        (F, circle(67, 55.5, 4.2)),
+    ]),
     "ClientNow": ("#38BBFF", "#1173D0", [  # laptop + download arrow
         (S, rrect(37, 35, 34, 26, 4)),
         (S, "M30,70H78"),
