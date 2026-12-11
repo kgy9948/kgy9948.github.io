@@ -96,6 +96,14 @@ APPS = {
         (S, "M43,47l8,5l-8,5"),
         (F, circle(64, 51, 4)),
     ]),
+    "AlarmNow": ("#FFC23D", "#E58A00", [  # alarm clock: face + hands + two bells + legs, solid centre dot
+        (S, circle(54, 57, 17)),
+        (S, "M54,46v11l7,4"),
+        (S, "M33,41a9,9 0 0,1 10,-9"),
+        (S, "M75,41a9,9 0 0,0 -10,-9"),
+        (S, "M43,72l-4,5M65,72l4,5"),
+        (F, circle(54, 57, 3.8)),
+    ]),
     "ClientNow": ("#38BBFF", "#1173D0", [  # laptop + download arrow
         (S, rrect(37, 35, 34, 26, 4)),
         (S, "M30,70H78"),
