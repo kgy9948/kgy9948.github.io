@@ -206,7 +206,6 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     <a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a>
     <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
     <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
-    <a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a>
     <a class="who" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
     <a class="t" href="https://github.com/kgy9948">GitHub</a>
   </nav>
@@ -253,7 +252,7 @@ TH4NKS.</p>
 </div></main>
 
 <footer><div class="wrap">
-  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/IRONSIGHT/"><i style="background:var(--iron)"></i>IRONSIGHT</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
+  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
   <div>© 2026 NAMU.LABS (kgy9948)</div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -321,7 +320,7 @@ window.KIT = {
   const close=()=>{box.classList.remove('open'); d.style.overflow='';};
   box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();</script><script>/* shared kit: mobile menu (site sections + apps), section highlight */(()=>{
-  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["IRONSIGHT", "https://kgy9948.github.io/IRONSIGHT/", "#36e0ff", ["마인크래프트 Java", "Minecraft Java"]]], cur=(document.body.dataset.app||'');
+  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]]], cur=(document.body.dataset.app||'');
   const links=[...document.querySelectorAll('nav.top .links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
   if(links.length||document.querySelector('[data-kmenu]')) d.classList.add('kgy-menu');
   const m=document.createElement('div'); m.className='kmenu'; m.id='kmenu';
