@@ -239,28 +239,66 @@ section{padding:44px 0}
 .ring::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid var(--clano);animation:halo 3s ease-out infinite}
 @keyframes ringshake{0%,60%,100%{rotate:0deg}64%{rotate:14deg}68%{rotate:-12deg}72%{rotate:9deg}76%{rotate:-6deg}80%{rotate:0deg}}
 .a-clano .cover img:not(.ring img){animation:breathe 4s ease-in-out infinite alternate}
-.a-nw .fx{position:absolute;left:12px;right:12px;bottom:9px;height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-.a-nw .fx::before,.a-nw .fx::after{content:"";position:absolute;top:0;bottom:0;border-radius:99px;background:var(--nc)}
-.t-launch .nw-ic{animation:nwLaunch 2.6s ease-in-out infinite}@keyframes nwLaunch{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
-.t-launch .fx::before{left:0;width:0;animation:nwFill 2.6s ease-in-out infinite}@keyframes nwFill{0%{width:0}55%,100%{width:100%}}
-.t-stora .fx::before{left:0;width:88%;animation:nwFree 3.2s ease-in-out infinite}@keyframes nwFree{0%,15%{width:88%}55%,100%{width:42%}}
-.t-mem .fx::before{left:0;width:60%;animation:nwMem 1.8s ease-in-out infinite alternate}@keyframes nwMem{from{width:34%}to{width:72%}}
-.t-qset .fx{width:22px;right:auto;height:12px;bottom:6px}.t-qset .fx::before{left:2px;top:2px;bottom:2px;width:8px;background:#fff;animation:nwTog 2.4s ease-in-out infinite}.t-qset .fx::after{inset:0;opacity:0;animation:nwTogBg 2.4s ease-in-out infinite}
-@keyframes nwTog{0%,40%{transform:none}50%,90%{transform:translateX(10px)}}@keyframes nwTogBg{0%,40%{opacity:0}50%,90%{opacity:.85}}
-.t-zip .nw-ic{animation:nwZip 2.2s ease-in-out infinite;transform-origin:50% 100%}@keyframes nwZip{0%,50%,100%{transform:none}25%{transform:scale(1.08,.8)}}
-.t-zip .fx::before{left:0;right:0;background:repeating-linear-gradient(90deg,var(--nc) 0 6px,transparent 6px 9px);animation:nwCores 1.1s steps(4) infinite}@keyframes nwCores{to{transform:translateX(9px)}}
-.t-server .fx{background:none;display:flex}.t-server .fx::before,.t-server .fx::after{width:5px;left:0;animation:nwLed 1.2s infinite}.t-server .fx::after{left:10px;animation-delay:.4s}@keyframes nwLed{0%,100%{opacity:1}50%{opacity:.2}}
-.t-client .fx::before{width:26%;left:0;animation:nwMove 1.6s linear infinite}.t-client .fx::after{width:26%;left:0;animation:nwMove 1.6s .8s linear infinite;opacity:.6}
-.t-net .fx::before{width:10%;left:0;animation:nwMove 2s linear infinite}.t-net .fx::after{width:10%;left:0;animation:nwMove 2s 1s linear infinite;opacity:.5}
-.t-pad .fx::before{width:12%;left:0;animation:nwMove 1.4s ease-in-out infinite alternate}.t-pad .fx::after{width:12%;left:0;animation:nwMove 1.4s .7s ease-in-out infinite alternate;opacity:.5}
-.t-novrc .fx::before{width:14%;left:0;animation:nwMove 1.1s ease-in-out infinite alternate}.t-novrc .fx::after{width:14%;left:0;animation:nwMove 1.1s .55s ease-in-out infinite alternate;opacity:.5}
-.t-alarm .fx::before{width:14%;left:0;animation:nwMove 1.2s steps(6) infinite}.t-alarm .fx::after{width:14%;left:0;animation:nwMove 1.2s .6s steps(6) infinite;opacity:.6}
-.t-remote .fx::before{width:18%;left:0;animation:nwMove 2.2s linear infinite}@keyframes nwMove{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+/* 앱별 아이콘 애니메이션 (아이콘 자체 + ::before/::after 장식) */
+.a-nw .nw-ic::before,.a-nw .nw-ic::after{content:"";position:absolute;pointer-events:none}
+/* LauncherNow: 로켓이 떠오르며 불꽃 */
+.t-launch .nw-ic{animation:nwLaunch 2.6s ease-in-out infinite}@keyframes nwLaunch{0%,100%{transform:none}35%{transform:translateY(-7px)}42%{transform:translate(-1px,-7px)}48%{transform:translate(1px,-7px)}60%{transform:translateY(-2px)}}
+.t-launch .nw-ic::after{left:50%;top:100%;width:12px;height:14px;margin-left:-6px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(ellipse at 50% 20%,#fff,#ffd166 35%,#ff7a3d 65%,transparent 72%);transform-origin:50% 0;animation:nwFlame 2.6s ease-in-out infinite}
+@keyframes nwFlame{0%,15%,75%,100%{opacity:0;transform:scaleY(.3)}35%,55%{opacity:1;transform:scaleY(1.15)}45%{opacity:.85;transform:scaleY(.8)}}
+/* StoraNow: 드라이브를 쓸고 가는 반짝임 (정리) */
+.t-stora .nw-ic{overflow:hidden;border-radius:12px}
+.t-stora .nw-ic::after{inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);animation:nwSweep 3s ease-in-out infinite}
+@keyframes nwSweep{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+/* MemNow: 메모리 칩이 숨 쉬듯 · 바깥으로 퍼지는 신호 */
+.t-mem .nw-ic{animation:nwBeat 1.6s ease-in-out infinite}@keyframes nwBeat{0%,100%{transform:none}15%{transform:scale(1.07)}30%{transform:none}45%{transform:scale(1.04)}}
+.t-mem .nw-ic::after{inset:0;border-radius:13px;border:2px solid var(--nc);animation:nwPing 1.6s ease-out infinite}
+@keyframes nwPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
+/* QSetNow: 설정이 끝나면 체크 표시 */
+.t-qset .nw-ic{animation:nwTick 2.8s ease-in-out infinite}@keyframes nwTick{0%,45%,100%{transform:none}50%{transform:rotate(-6deg)}56%{transform:rotate(4deg)}62%{transform:none}}
+.t-qset .nw-ic::after{right:-7px;bottom:-7px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231DB3A0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 4px 10px rgba(0,0,0,.4);transform:scale(0);animation:nwPop 2.8s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes nwPop{0%,45%{transform:scale(0)}55%,88%{transform:scale(1)}100%{transform:scale(0)}}
+/* ZipNow: 꾹 눌러 압축했다가 풀기 */
+.t-zip .nw-ic{animation:nwZip 2.2s cubic-bezier(.5,0,.3,1.4) infinite;transform-origin:50% 100%}@keyframes nwZip{0%,55%,100%{transform:none}20%,35%{transform:scale(1.1,.72)}}
+.t-zip .nw-ic::after{left:-4px;right:-4px;top:-9px;height:3px;border-radius:3px;background:var(--nc);opacity:0;animation:nwPress 2.2s cubic-bezier(.5,0,.3,1.4) infinite}
+@keyframes nwPress{0%,55%,100%{opacity:0;transform:translateY(-6px)}20%,35%{opacity:1;transform:translateY(14px)}}
+/* ServerNow: 서버 표시등 깜빡임 */
+.t-server .nw-ic::before,.t-server .nw-ic::after{left:30px;width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:nwLed 1.1s steps(1) infinite}
+.t-server .nw-ic::before{top:15.5px}.t-server .nw-ic::after{top:30.5px;animation-duration:.7s;animation-delay:.3s}
+@keyframes nwLed{0%,100%{opacity:1}50%{opacity:.15}}
+/* ClientNow: 내려받는 화살표가 떨어져 쌓임 */
+.t-client .nw-ic{animation:nwLand 1.8s ease-in infinite}@keyframes nwLand{0%,70%,100%{transform:none}78%{transform:translateY(2px) scale(1.03,.97)}86%{transform:none}}
+.t-client .nw-ic::after{left:50%;top:-14px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:#fff;box-shadow:0 0 8px var(--nc);animation:nwDrop 1.8s ease-in infinite}
+@keyframes nwDrop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}70%{opacity:1;transform:translateY(28px) scale(.7)}76%,100%{opacity:0;transform:translateY(30px) scale(.3)}}
+/* RemoteNow: 손가락으로 톡 (터치 물결) */
+.t-remote .nw-ic::before{right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.4);animation:nwTap 2s ease-in-out infinite}
+.t-remote .nw-ic::after{right:-14px;bottom:-14px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;animation:nwRip 2s ease-out infinite}
+@keyframes nwTap{0%,100%{transform:translate(6px,6px) scale(.9);opacity:0}25%{opacity:1;transform:none}35%{transform:scale(.8)}45%{transform:none}70%{opacity:1}85%{opacity:0}}
+@keyframes nwRip{0%,33%{opacity:0;transform:scale(.3)}36%{opacity:.9}70%,100%{opacity:0;transform:scale(1.3)}}
+/* AlarmNow: 시계가 울리며 흔들림 · 소리 물결 */
+.t-alarm .nw-ic{transform-origin:50% 15%;animation:nwRing 2.4s ease-in-out infinite}
+@keyframes nwRing{0%,50%,100%{rotate:0deg}54%{rotate:13deg}58%{rotate:-12deg}62%{rotate:10deg}66%{rotate:-8deg}70%{rotate:5deg}74%{rotate:0deg}}
+.t-alarm .nw-ic::before,.t-alarm .nw-ic::after{top:6px;width:14px;height:40px;border:3px solid var(--nc);border-radius:50%;opacity:0;animation:nwWave 2.4s ease-out infinite}
+.t-alarm .nw-ic::before{left:-14px;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.t-alarm .nw-ic::after{right:-14px;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+@keyframes nwWave{0%,50%{opacity:0;transform:scale(.6)}58%{opacity:1}78%,100%{opacity:0;transform:scale(1.25)}}
+/* NetNow: 방패 위를 훑는 검사선 */
+.t-net .nw-ic{overflow:hidden;border-radius:12px;animation:nwGuard 2.6s ease-in-out infinite}@keyframes nwGuard{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}50%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--nc) 80%,transparent))}}
+.t-net .nw-ic::after{left:0;right:0;top:0;height:3px;background:#eaffc2;box-shadow:0 0 10px 3px rgba(190,255,120,.7);animation:nwScan 2.6s ease-in-out infinite}
+@keyframes nwScan{0%{transform:translateY(-4px);opacity:0}10%{opacity:1}50%{transform:translateY(52px);opacity:1}55%,100%{transform:translateY(52px);opacity:0}}
+/* ControlNow: 버튼을 누르면 진동 */
+.t-pad .nw-ic{animation:nwRumble 2.4s linear infinite}
+@keyframes nwRumble{0%,55%,100%{transform:none}58%{transform:translate(-2px,1px) rotate(-2deg)}61%{transform:translate(2px,-1px) rotate(2deg)}64%{transform:translate(-2px,0) rotate(-1deg)}67%{transform:translate(2px,1px) rotate(1deg)}70%{transform:translate(-1px,-1px)}73%{transform:none}}
+.t-pad .nw-ic::after{inset:-6px;border-radius:16px;border:2px solid var(--nc);opacity:0;animation:nwBuzz 2.4s ease-out infinite}
+@keyframes nwBuzz{0%,55%{opacity:0;transform:scale(.9)}60%{opacity:.9}80%,100%{opacity:0;transform:scale(1.2)}}
+/* NoVRC: 켜지려다 바로 꺼짐 */
+.t-novrc .nw-ic{animation:nwNo 2.6s ease-in-out infinite}
+@keyframes nwNo{0%,30%,100%{transform:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}34%{transform:translateX(-5px)}40%{transform:translateX(5px)}46%{transform:translateX(-4px)}52%{transform:translateX(3px)}58%{transform:none}62%,80%{filter:grayscale(1) brightness(.6) drop-shadow(0 10px 18px rgba(0,0,0,.55))}}
+.t-novrc .nw-ic::after{left:-4px;right:-4px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#fff;box-shadow:0 0 8px #E03A4A;transform:rotate(-40deg) scaleX(0);animation:nwCut 2.6s ease-in-out infinite}
+@keyframes nwCut{0%,55%{transform:rotate(-40deg) scaleX(0)}62%,82%{transform:rotate(-40deg) scaleX(1)}90%,100%{transform:rotate(-40deg) scaleX(0);opacity:0}}
 .a-nw{--c:var(--nc);--glow:color-mix(in srgb,var(--nc) 42%,transparent);--tx:#eceef2;--tx2:#a3a8b3;--tx3:#6c717c;--line2:rgba(255,255,255,.14);color:var(--tx);background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 10%,#121317),#0c0d10);border-color:color-mix(in srgb,var(--nc) 30%,transparent)}
 .a-nw .cover{background:radial-gradient(480px 230px at 75% 0,color-mix(in srgb,var(--nc) 28%,transparent),transparent 70%),#0c0d10;padding:30px 0 0 100px}
 .a-nw .cover>img{width:125%;max-width:none;border-radius:12px 0 0 0;border:1px solid var(--line2);border-right:0;border-bottom:0;box-shadow:0 30px 60px -20px #000}
 .a-nw .nw-ic{position:absolute;z-index:2;left:26px;top:30px;width:52px;height:52px;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}.a-nw .nw-ic img{width:100%;height:100%;display:block}
-.a-nw .fx{left:26px;right:auto;width:52px;top:94px;bottom:auto}.a-nw.t-qset .fx{width:22px}
 .a-nw .tags span{border-color:color-mix(in srgb,var(--nc) 32%,transparent);color:color-mix(in srgb,var(--nc) 55%,#fff)}
 .a-nw.wide{grid-column:1/-1}
 @media(min-width:861px){.a-nw.wide{flex-direction:row}.a-nw.wide .cover{flex:0 0 52%;height:auto;min-height:300px}.a-nw.wide .body{flex:1}}
@@ -522,7 +560,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-launch wide reveal" id="app-launchernow" style="--nc:#4F6BFF">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/launchernow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/launchernow.png" alt="LauncherNow 앱 목록" data-en-alt="LauncherNow app list" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/launchernow.svg" alt=""></span><img src="img/now/launchernow.png" alt="LauncherNow 앱 목록" data-en-alt="LauncherNow app list" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/launchernow.svg" alt="">LauncherNow</h3><span class="ver" data-repo="LauncherNow">v1.0.5</span></div>
         <p class="one"><span lang="ko">Now 앱 설치 · 업데이트 · 연결을 한곳에서</span><span lang="en">Install, update and connect every Now app</span></p>
@@ -533,7 +571,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-stora reveal" id="app-storanow" style="--nc:#F59A12">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/storanow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/storanow.png" alt="StoraNow 정크 정리" data-en-alt="StoraNow junk cleanup" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/storanow.svg" alt=""></span><img src="img/now/storanow.png" alt="StoraNow 정크 정리" data-en-alt="StoraNow junk cleanup" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/storanow.svg" alt="">StoraNow</h3><span class="ver" data-repo="StoraNow"></span></div>
         <p class="one"><span lang="ko">저장 공간을 되찾는 정리 앱</span><span lang="en">Win back your disk space</span></p>
@@ -544,7 +582,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-mem reveal" id="app-memnow" style="--nc:#C548D0;--d:.1s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/memnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/memnow.png" alt="MemNow 프로세스 메모리" data-en-alt="MemNow process memory" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/memnow.svg" alt=""></span><img src="img/now/memnow.png" alt="MemNow 프로세스 메모리" data-en-alt="MemNow process memory" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/memnow.svg" alt="">MemNow</h3><span class="ver" data-repo="MemNow"></span></div>
         <p class="one"><span lang="ko">메모리 보기 · 누수 잡기</span><span lang="en">See memory, catch leaks</span></p>
@@ -555,7 +593,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-qset reveal" id="app-qsetnow" style="--nc:#1DB3A0">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/qsetnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/qsetnow.png" alt="QSetNow 필수 프로그램" data-en-alt="QSetNow essential programs" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/qsetnow.svg" alt=""></span><img src="img/now/qsetnow.png" alt="QSetNow 필수 프로그램" data-en-alt="QSetNow essential programs" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/qsetnow.svg" alt="">QSetNow</h3><span class="ver" data-repo="QSetNow"></span></div>
         <p class="one"><span lang="ko">새 PC 를 한 번에 준비</span><span lang="en">Set up a new PC in one go</span></p>
@@ -566,7 +604,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-zip reveal" id="app-zipnow" style="--nc:#E83E74;--d:.1s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/zipnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/zipnow.png" alt="ZipNow 압축 파일 열어 보기" data-en-alt="ZipNow archive browser" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/zipnow.svg" alt=""></span><img src="img/now/zipnow.png" alt="ZipNow 압축 파일 열어 보기" data-en-alt="ZipNow archive browser" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/zipnow.svg" alt="">ZipNow</h3><span class="ver" data-repo="ZipNow"></span></div>
         <p class="one"><span lang="ko">모든 코어로 압축 · 풀기</span><span lang="en">Compress on every core</span></p>
@@ -577,7 +615,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-server reveal" id="app-servernow" style="--nc:#6F83B8">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/servernow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/servernow.png" alt="ServerNow Windows 공유" data-en-alt="ServerNow Windows shares" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/servernow.svg" alt=""></span><img src="img/now/servernow.png" alt="ServerNow Windows 공유" data-en-alt="ServerNow Windows shares" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/servernow.svg" alt="">ServerNow</h3><span class="ver" data-repo="ServerNow"></span></div>
         <p class="one"><span lang="ko">이 PC 를 파일 서버로</span><span lang="en">This PC as a file server</span></p>
@@ -588,7 +626,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
     </article>
 
     <article class="app a-nw t-client reveal" id="app-clientnow" style="--nc:#38BBFF;--d:.1s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/clientnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/clientnow.png" alt="ClientNow 두 창 파일 전송" data-en-alt="ClientNow dual-pane transfer" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/clientnow.svg" alt=""></span><img src="img/now/clientnow.png" alt="ClientNow 두 창 파일 전송" data-en-alt="ClientNow dual-pane transfer" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/clientnow.svg" alt="">ClientNow</h3><span class="ver" data-repo="ServerNow"></span></div>
         <p class="one"><span lang="ko">두 창 파일 전송</span><span lang="en">Dual-pane file transfer</span></p>
@@ -598,7 +636,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
     <article class="app a-nw t-remote reveal" id="app-remotenow" style="--nc:#2E8BFF;--d:.15s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/remotenow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/remotenow.png" alt="RemoteNow 실행 방식 설정" data-en-alt="RemoteNow run mode settings" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/remotenow.svg" alt=""></span><img src="img/now/remotenow.png" alt="RemoteNow 실행 방식 설정" data-en-alt="RemoteNow run mode settings" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/remotenow.svg" alt="">RemoteNow</h3><span class="ver" data-repo="RemoteNow">v1.0.1</span></div>
         <p class="one"><span lang="ko">손가락으로 다루는 원격 데스크톱</span><span lang="en">A remote desktop for your fingers</span></p>
@@ -608,7 +646,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
     <article class="app a-nw t-alarm reveal" id="app-alarmnow" style="--nc:#F2A505;--d:.2s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/alarmnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/alarmnow.png" alt="AlarmNow 알람 목록" data-en-alt="AlarmNow alarm list" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/alarmnow.svg" alt=""></span><img src="img/now/alarmnow.png" alt="AlarmNow 알람 목록" data-en-alt="AlarmNow alarm list" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/alarmnow.svg" alt="">AlarmNow</h3><span class="ver" data-repo="AlarmNow">v1.0.0</span></div>
         <p class="one"><span lang="ko">PC 알람을 모든 기기에서</span><span lang="en">PC alarms on every device</span></p>
@@ -618,7 +656,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
     <article class="app a-nw t-net reveal" id="app-netnow" style="--nc:#6CA81C;--d:.25s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/netnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/netnow.png" alt="NetNow 방화벽 상태" data-en-alt="NetNow firewall status" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/netnow.svg" alt=""></span><img src="img/now/netnow.png" alt="NetNow 방화벽 상태" data-en-alt="NetNow firewall status" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/netnow.svg" alt="">NetNow</h3><span class="ver" data-repo="NetNow">v1.0.0</span></div>
         <p class="one"><span lang="ko">어떤 프로그램이 어느 문을 열었는지</span><span lang="en">Which program opened which door</span></p>
@@ -628,7 +666,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
     <article class="app a-nw t-pad reveal" id="app-controlnow" style="--nc:#9B4DFF;--d:.3s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/controlnow.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/controlnow.png" alt="ControlNow 버튼 배치" data-en-alt="ControlNow button layout" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/controlnow.svg" alt=""></span><img src="img/now/controlnow.png" alt="ControlNow 버튼 배치" data-en-alt="ControlNow button layout" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/controlnow.svg" alt="">ControlNow</h3><span class="ver" data-repo="ControlNow">v1.0.0</span></div>
         <p class="one"><span lang="ko">컨트롤러 하나로 PC 전체를</span><span lang="en">The whole PC from one controller</span></p>
@@ -638,7 +676,7 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
       </div>
     </article>
     <article class="app a-nw t-novrc reveal" id="app-novrc" style="--nc:#E03A4A;--d:.3s">
-      <div class="cover"><span class="nw-ic"><img src="img/icons/novrc.svg" alt=""></span><i class="fx" aria-hidden="true"></i><img src="img/now/novrc.png" alt="NoVRC VR · 애드온 · 도구 화면" data-en-alt="NoVRC VR, add-ons and tools page" width="1100" height="770" loading="lazy"></div>
+      <div class="cover"><span class="nw-ic"><img src="img/icons/novrc.svg" alt=""></span><img src="img/now/novrc.png" alt="NoVRC VR · 애드온 · 도구 화면" data-en-alt="NoVRC VR, add-ons and tools page" width="1100" height="770" loading="lazy"></div>
       <div class="body">
         <div class="name"><h3><img src="img/icons/novrc.svg" alt="">NoVRC</h3><span class="ver" data-repo="NoVRC">v1.1.0</span></div>
         <p class="one"><span lang="ko">켜면 끄고, 설치되면 지우고</span><span lang="en">Closed when opened, gone when installed</span></p>
