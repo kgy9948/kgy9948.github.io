@@ -28,7 +28,9 @@
     "NoVRC",
     "StackNow",
     "PinbNow",
-    "RhythmNow"
+    "RhythmNow",
+    "TinpNow",
+    "HarborNow"
    ]
   },
   {
@@ -934,6 +936,68 @@
     "보여 주는 방법만 바뀌고, 누르는 법은 끝까지 그대로입니다.",
     "Only the view changes. How you play stays the same."
    ]
+  },
+  {
+   "name": "TinpNow",
+   "color": "#2fb8c6",
+   "repo": "TinpNow",
+   "site": "https://kgy9948.github.io/TinpNow/",
+   "plat": [
+    "Windows",
+    "Windows"
+   ],
+   "kdl": "TinpNow-*-Setup.exe",
+   "one": [
+    "플레이어가 아직 한 명 남아 있던 때",
+    "When one player was still left"
+   ],
+   "desc": [
+    "TINP 시리즈의 프리퀄 1인칭 슈팅. 파도마다 바닥이 솟고 꺼지며 전투장이 바뀌고, 마지막에는 당신의 버릇을 그대로 따라 하는 봇 메아리를 만납니다. 다섯 이야기와 끝없는 시험.",
+    "A first-person prequel to the TINP series. The arena rebuilds itself every wave, and at the end you meet ECHO, a bot that copies your own habits. Five records and an endless trial."
+   ],
+   "shots": [
+    {
+     "src": "img/now/tinpnow.png",
+     "alt": [
+      "TinpNow 자기장 전투 화면",
+      "TinpNow fight inside the zone"
+     ],
+     "w": 1152,
+     "h": 900
+    }
+   ],
+   "fx": "t-tinp"
+  },
+  {
+   "name": "HarborNow",
+   "color": "#ffb84a",
+   "repo": "HarborNow",
+   "site": "https://kgy9948.github.io/HarborNow/",
+   "plat": [
+    "Windows",
+    "Windows"
+   ],
+   "kdl": "HarborNow-*-Setup.exe",
+   "one": [
+    "등대 빛 하나로 배를 항구까지",
+    "Bring ships home with one beam of light"
+   ],
+   "desc": [
+    "어두운 배는 똑바로만 가고, 빛을 받은 배만 바위를 피합니다. 누구를 먼저 비출지 고르고 뱃고동과 조명탄으로 일곱 밤을 지키세요. 끝없는 밤과 날마다 바뀌는 오늘의 밤도 있습니다.",
+    "In the dark a ship sails straight; only a lit one steers around the rocks. Choose who to light first and keep watch for seven nights with a horn and flares. Endless nights and a new sea every day, too."
+   ],
+   "shots": [
+    {
+     "src": "img/now/harbornow.png",
+     "alt": [
+      "HarborNow 안개 낀 밤바다와 등대 빛",
+      "HarborNow lighthouse beam on a foggy night sea"
+     ],
+     "w": 1152,
+     "h": 900
+    }
+   ],
+   "fx": "t-harb"
   }
  ]
 }
