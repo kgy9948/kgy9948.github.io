@@ -799,18 +799,31 @@
   {
    "name": "EditNow",
    "color": "#e4577a",
-   "soon": true,
+   "repo": "EditNow",
+   "site": "https://kgy9948.github.io/EditNow/",
    "plat": [
     "Windows",
     "Windows"
    ],
+   "kdl": "EditNow-*-Setup.exe",
    "one": [
-    "지금 선을 중심으로 편집하는 영상 편집기",
-    "A video editor built around the Now line"
+    "자를 곳은 언제나 지금, 화면 한가운데",
+    "The cut is always now, right in the middle"
    ],
    "desc": [
-    "자르기만 하는 Cuts, 편집하는 Edits, 만들어 내는 Acts. 필요한 만큼 고르는 세 가지 판으로 준비하고 있습니다.",
-    "Three editions are in the works, from quick trims to full edits: Cuts, Edits and Acts."
+    "지금 선을 가운데에 두고 필름을 밀어 자르고 잇는 영상 편집기. 화질 손실 없이 내보내고, GPU 가속과 적은 메모리로 큰 영상도 다룹니다. 지금은 <b>Cuts</b> 판이 나와 있고 Edits · Acts 를 만들고 있습니다.",
+    "A video editor that keeps the Now line in the middle while you slide the film to cut and join. Exports without losing quality, uses the GPU and stays light on memory. The <b>Cuts</b> edition is out; Edits and Acts are in the works."
+   ],
+   "shots": [
+    {
+     "src": "img/now/editnow.png",
+     "alt": [
+      "EditNow 편집 화면",
+      "EditNow editing screen"
+     ],
+     "w": 1322,
+     "h": 872
+    }
    ]
   },
   {

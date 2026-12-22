@@ -64,6 +64,7 @@ def rec(z):
         if n == 'ReNow': v = img(a['shots'][0]) + '<span class="buf" aria-hidden="true">' + ''.join(f'<i style="--i:{i}"></i>' for i in range(24)) + '</span>'
         elif n == 'DeckNow': v = '<div class="tablet"><i class="tap" aria-hidden="true"></i>' + img(a['shots'][0]) + '</div>'
         elif n == 'RealCam': v = '<div class="phs">' + ''.join(f'<div class="ph">{img(s)}' + ('<i class="af" aria-hidden="true"></i><i class="flash" aria-hidden="true"></i>' if i == 1 else '') + '</div>' for i, s in enumerate(a['shots'])) + '</div>'
+        elif n == 'EditNow' and not a.get('soon'): v = '<div class="cutv">' + img(a['shots'][0]) + '<span class="half" style="--s:url(' + a['shots'][0]['src'] + ')" aria-hidden="true"></span><i class="nl" aria-hidden="true"><b>✂</b></i></div>'
         else: v = SCN[n] if a.get('soon') else img(a['shots'][0])
         b = f'<h3>{n}</h3>{text(a)}{plat(a)}<div>{SOON}</div>' if a.get('soon') else head(a) + text(a) + plat(a) + btns(a)
         o.append(art(a, 'take', f'<div class="vf">{v}</div><div class="body">{b}</div>'))
