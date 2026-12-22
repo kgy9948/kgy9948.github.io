@@ -75,3 +75,9 @@
 .t-map .nw-ic{animation:nwDash 2.6s cubic-bezier(.7,0,.25,1) infinite}@keyframes nwDash{0%,28%{transform:none;opacity:1}50%{transform:translateX(56px) skewX(-12deg);opacity:0}51%{transform:translateX(-40px);opacity:0}72%,100%{transform:none;opacity:1}}
 .t-map .fx::before{width:100%;left:0;transform-origin:0 50%;animation:nwFill 1.3s cubic-bezier(.5,0,.2,1) infinite}@keyframes nwFill{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.t-map .nw-ic,.t-map .fx::before{animation:none}}
+/* PinbNow: 아이콘이 공처럼 떨어져 두 플리퍼에 맞고 튀어 오름. 맞는 순간 플리퍼가 들리고 등불빛이 번짐 */
+.t-pinb .nw-ic{animation:nwPin 2.2s infinite}@keyframes nwPin{0%,100%{transform:translateY(-16px);animation-timing-function:cubic-bezier(.55,0,.9,.55)}30%{transform:translateY(3px) scale(1.08,.9);filter:drop-shadow(0 0 20px color-mix(in srgb,var(--nc) 90%,transparent));animation-timing-function:cubic-bezier(.1,.5,.4,1)}62%{transform:translate(3px,-26px) rotate(14deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));animation-timing-function:ease-in-out}}
+.t-pinb .ico::before,.t-pinb .ico::after{content:"";position:absolute;bottom:-9px;width:46%;height:6px;border-radius:6px;background:var(--nc)}
+.t-pinb .ico::before{left:0;transform:rotate(16deg);transform-origin:0 50%;animation:nwPinL 2.2s infinite}.t-pinb .ico::after{right:0;transform:rotate(-16deg);transform-origin:100% 50%;animation:nwPinR 2.2s infinite}
+@keyframes nwPinL{0%,27%,46%,100%{transform:rotate(16deg)}32%{transform:rotate(-20deg)}}@keyframes nwPinR{0%,27%,46%,100%{transform:rotate(-16deg)}32%{transform:rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.t-pinb .nw-ic,.t-pinb .ico::before,.t-pinb .ico::after{animation:none}}
