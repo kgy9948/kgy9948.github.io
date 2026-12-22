@@ -845,20 +845,34 @@
   },
   {
    "name": "StackNow",
-   "color": "#2fb36d",
-   "soon": true,
+   "color": "#d9963e",
+   "repo": "StackNow",
+   "site": "https://kgy9948.github.io/StackNow/",
    "plat": [
-    "Windows",
-    "Windows"
+    "Windows + Android",
+    "Windows + Android"
    ],
+   "kdl": "StackNow-*-Setup.exe StackNow-*.apk",
    "one": [
     "결을 이어 녹이는 낙하 블록 퍼즐",
-    "A falling-block puzzle about joining grains"
+    "A falling-block puzzle about joining grain"
    ],
    "desc": [
-    "물결 · 나뭇결 · 돌결. 같은 결을 열두 칸 이어 덩이를 만들고 한 번에 녹입니다.",
-    "Water, wood and stone. Join twelve cells of one grain into a lump, then melt it in one go."
-   ]
+    "물결 · 나뭇결 · 돌결을 열두 칸 이으면 덩이가 되고, 줄 하나로 통째로 녹습니다. 4칸 조각만 · 5칸 조각만 · 네 칸 이어 지우기 · 대전까지 모드 열 가지. 폰에서는 손끝으로 칸을 문지르고, 흔들어 털고, 두 손가락으로 판을 가릅니다.",
+    "Connect twelve cells of wave, wood or stone into a bond, then melt it all with one line. Ten modes, including four-cell pieces, five-cell pieces, four wide and versus. On the phone, rub cells with your fingertip, shake them loose, or split the board with two fingers."
+   ],
+   "shots": [
+    {
+     "src": "img/now/stacknow.png",
+     "alt": [
+      "StackNow 물결 · 돌결 덩이가 이어진 판",
+      "StackNow board with wave and stone bonds"
+     ],
+     "w": 1322,
+     "h": 872
+    }
+   ],
+   "fx": "t-stack"
   },
   {
    "name": "PinbNow",

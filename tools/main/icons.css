@@ -81,3 +81,9 @@
 .t-pinb .ico::before{left:0;transform:rotate(16deg);transform-origin:0 50%;animation:nwPinL 2.2s infinite}.t-pinb .ico::after{right:0;transform:rotate(-16deg);transform-origin:100% 50%;animation:nwPinR 2.2s infinite}
 @keyframes nwPinL{0%,27%,46%,100%{transform:rotate(16deg)}32%{transform:rotate(-20deg)}}@keyframes nwPinR{0%,27%,46%,100%{transform:rotate(-16deg)}32%{transform:rotate(20deg)}}
 @media (prefers-reduced-motion:reduce){.t-pinb .nw-ic,.t-pinb .ico::before,.t-pinb .ico::after{animation:none}}
+/* StackNow: 아이콘 조각이 한 칸씩 떨어져 물결 두 줄 위에 앉으면, 줄이 번쩍이고 녹아내리며 아이콘이 그 자리로 내려앉음 */
+.t-stack .nw-ic{animation:nwStk 3s infinite}@keyframes nwStk{0%{transform:translateY(-58px);opacity:0;animation-timing-function:steps(5)}5%{opacity:1}38%{transform:translateY(-14px);opacity:1}52%{transform:translateY(-14px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}62%{transform:none}66%{transform:scale(1.07,.93)}71%,93%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.t-stack .ico::before,.t-stack .ico::after{content:"";position:absolute;left:-7px;right:-7px;height:7px;border-radius:2px;transform-origin:50% 100%;background:repeating-linear-gradient(90deg,#3ba7d9 0 9px,#2b86b3 9px 10px)}
+.t-stack .ico::before{bottom:-1px;animation:nwMelt 3s infinite}.t-stack .ico::after{bottom:-9px;animation:nwMelt 3s .06s infinite}
+@keyframes nwMelt{0%,4%{opacity:0;transform:none;filter:none}9%,39%{opacity:1;transform:none;filter:none}42%{opacity:1;filter:brightness(2.4)}47%{opacity:1;filter:none;transform:none}60%,100%{opacity:0;transform:translateY(9px) scale(.82,.15)}}
+@media (prefers-reduced-motion:reduce){.t-stack .nw-ic,.t-stack .ico::before,.t-stack .ico::after{animation:none}}
