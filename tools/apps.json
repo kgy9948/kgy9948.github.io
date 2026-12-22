@@ -862,20 +862,34 @@
   },
   {
    "name": "PinbNow",
-   "color": "#ffa63a",
-   "soon": true,
+   "color": "#ff8a3c",
+   "repo": "PinbNow",
+   "site": "https://kgy9948.github.io/PinbNow/",
    "plat": [
     "Windows",
     "Windows"
    ],
+   "kdl": "PinbNow-*-Setup.exe",
    "one": [
     "야시장에서 치는 핀볼",
     "Pinball at a night market"
    ],
    "desc": [
-    "불 켜진 노점 사이로 공을 굴리는 핀볼 게임입니다.",
-    "A pinball table set among lit-up market stalls."
-   ]
+    "테이블 전체가 한 화면에 보이고 키 몇 개로 바로 치는 핀볼. 가게 다섯 곳을 돌고, 불꽃놀이로 공을 셋으로 늘리고, 큰잔치를 여세요. 제한 시간 · 번갈아 하기 · 연습도 있습니다.",
+    "The whole table on one screen and just a few keys. Visit five market stalls, light the fireworks for three balls, then open the grand feast. Timed, turn-taking and practice modes included."
+   ],
+   "shots": [
+    {
+     "src": "img/now/pinbnow.png",
+     "alt": [
+      "PinbNow 등불 장터 테이블과 점수판",
+      "PinbNow Lantern Market table and scoreboard"
+     ],
+     "w": 1152,
+     "h": 900
+    }
+   ],
+   "fx": "t-pinb"
   },
   {
    "name": "RhythmNow",
