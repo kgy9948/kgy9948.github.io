@@ -1,0 +1,77 @@
+/* 앱별 아이콘 애니메이션 (아이콘 자체 + ::before/::after 장식) */
+.a-nw .nw-ic::before,.a-nw .nw-ic::after{content:"";position:absolute;pointer-events:none}
+/* LauncherNow: 로켓이 떠오르며 불꽃 */
+.t-launch .nw-ic{animation:nwLaunch 2.6s ease-in-out infinite}@keyframes nwLaunch{0%,100%{transform:none}35%{transform:translateY(-7px)}42%{transform:translate(-1px,-7px)}48%{transform:translate(1px,-7px)}60%{transform:translateY(-2px)}}
+.t-launch .nw-ic::after{left:50%;top:100%;width:12px;height:14px;margin-left:-6px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(ellipse at 50% 20%,#fff,#ffd166 35%,#ff7a3d 65%,transparent 72%);transform-origin:50% 0;animation:nwFlame 2.6s ease-in-out infinite}
+@keyframes nwFlame{0%,15%,75%,100%{opacity:0;transform:scaleY(.3)}35%,55%{opacity:1;transform:scaleY(1.15)}45%{opacity:.85;transform:scaleY(.8)}}
+/* StoraNow: 드라이브를 쓸고 가는 반짝임 (정리) */
+.t-stora .nw-ic{overflow:hidden;border-radius:12px}
+.t-stora .nw-ic::after{inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);animation:nwSweep 3s ease-in-out infinite}
+@keyframes nwSweep{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+/* MemNow: 메모리 칩이 숨 쉬듯 · 바깥으로 퍼지는 신호 */
+.t-mem .nw-ic{animation:nwBeat 1.6s ease-in-out infinite}@keyframes nwBeat{0%,100%{transform:none}15%{transform:scale(1.07)}30%{transform:none}45%{transform:scale(1.04)}}
+.t-mem .nw-ic::after{inset:0;border-radius:13px;border:2px solid var(--nc);animation:nwPing 1.6s ease-out infinite}
+@keyframes nwPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
+/* QSetNow: 설정이 끝나면 체크 표시 */
+.t-qset .nw-ic{animation:nwTick 2.8s ease-in-out infinite}@keyframes nwTick{0%,45%,100%{transform:none}50%{transform:rotate(-6deg)}56%{transform:rotate(4deg)}62%{transform:none}}
+.t-qset .nw-ic::after{right:-7px;bottom:-7px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231DB3A0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 4px 10px rgba(0,0,0,.4);transform:scale(0);animation:nwPop 2.8s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes nwPop{0%,45%{transform:scale(0)}55%,88%{transform:scale(1)}100%{transform:scale(0)}}
+/* ZipNow: 꾹 눌러 압축했다가 풀기 */
+.t-zip .nw-ic{animation:nwZip 2.2s cubic-bezier(.5,0,.3,1.4) infinite;transform-origin:50% 100%}@keyframes nwZip{0%,55%,100%{transform:none}20%,35%{transform:scale(1.1,.72)}}
+.t-zip .nw-ic::after{left:-4px;right:-4px;top:-9px;height:3px;border-radius:3px;background:var(--nc);opacity:0;animation:nwPress 2.2s cubic-bezier(.5,0,.3,1.4) infinite}
+@keyframes nwPress{0%,55%,100%{opacity:0;transform:translateY(-6px)}20%,35%{opacity:1;transform:translateY(14px)}}
+/* ServerNow: 서버 표시등 깜빡임 */
+.t-server .nw-ic::before,.t-server .nw-ic::after{left:30px;width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:nwLed 1.1s steps(1) infinite}
+.t-server .nw-ic::before{top:15.5px}.t-server .nw-ic::after{top:30.5px;animation-duration:.7s;animation-delay:.3s}
+@keyframes nwLed{0%,100%{opacity:1}50%{opacity:.15}}
+/* ClientNow: 내려받는 화살표가 떨어져 쌓임 */
+.t-client .nw-ic{animation:nwLand 1.8s ease-in infinite}@keyframes nwLand{0%,70%,100%{transform:none}78%{transform:translateY(2px) scale(1.03,.97)}86%{transform:none}}
+.t-client .nw-ic::after{left:50%;top:-14px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:#fff;box-shadow:0 0 8px var(--nc);animation:nwDrop 1.8s ease-in infinite}
+@keyframes nwDrop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}70%{opacity:1;transform:translateY(28px) scale(.7)}76%,100%{opacity:0;transform:translateY(30px) scale(.3)}}
+/* RemoteNow: 손가락으로 톡 (터치 물결) */
+.t-remote .nw-ic::before{right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.4);animation:nwTap 2s ease-in-out infinite}
+.t-remote .nw-ic::after{right:-14px;bottom:-14px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;animation:nwRip 2s ease-out infinite}
+@keyframes nwTap{0%,100%{transform:translate(6px,6px) scale(.9);opacity:0}25%{opacity:1;transform:none}35%{transform:scale(.8)}45%{transform:none}70%{opacity:1}85%{opacity:0}}
+@keyframes nwRip{0%,33%{opacity:0;transform:scale(.3)}36%{opacity:.9}70%,100%{opacity:0;transform:scale(1.3)}}
+/* AlarmNow: 시계가 울리며 흔들림 · 소리 물결 */
+.t-alarm .nw-ic{transform-origin:50% 15%;animation:nwRing 2.4s ease-in-out infinite}
+@keyframes nwRing{0%,50%,100%{rotate:0deg}54%{rotate:13deg}58%{rotate:-12deg}62%{rotate:10deg}66%{rotate:-8deg}70%{rotate:5deg}74%{rotate:0deg}}
+.t-alarm .nw-ic::before,.t-alarm .nw-ic::after{top:6px;width:14px;height:40px;border:3px solid var(--nc);border-radius:50%;opacity:0;animation:nwWave 2.4s ease-out infinite}
+.t-alarm .nw-ic::before{left:-14px;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.t-alarm .nw-ic::after{right:-14px;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+@keyframes nwWave{0%,50%{opacity:0;transform:scale(.6)}58%{opacity:1}78%,100%{opacity:0;transform:scale(1.25)}}
+/* NetNow: 방패 위를 훑는 검사선 */
+.t-net .nw-ic{overflow:hidden;border-radius:12px;animation:nwGuard 2.6s ease-in-out infinite}@keyframes nwGuard{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}50%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--nc) 80%,transparent))}}
+.t-net .nw-ic::after{left:0;right:0;top:0;height:3px;background:#eaffc2;box-shadow:0 0 10px 3px rgba(190,255,120,.7);animation:nwScan 2.6s ease-in-out infinite}
+@keyframes nwScan{0%{transform:translateY(-4px);opacity:0}10%{opacity:1}50%{transform:translateY(52px);opacity:1}55%,100%{transform:translateY(52px);opacity:0}}
+/* ControlNow: 버튼을 누르면 진동 */
+.t-pad .nw-ic{animation:nwRumble 2.4s linear infinite}
+@keyframes nwRumble{0%,55%,100%{transform:none}58%{transform:translate(-2px,1px) rotate(-2deg)}61%{transform:translate(2px,-1px) rotate(2deg)}64%{transform:translate(-2px,0) rotate(-1deg)}67%{transform:translate(2px,1px) rotate(1deg)}70%{transform:translate(-1px,-1px)}73%{transform:none}}
+.t-pad .nw-ic::after{inset:-6px;border-radius:16px;border:2px solid var(--nc);opacity:0;animation:nwBuzz 2.4s ease-out infinite}
+@keyframes nwBuzz{0%,55%{opacity:0;transform:scale(.9)}60%{opacity:.9}80%,100%{opacity:0;transform:scale(1.2)}}
+/* NoVRC: 켜지려다 바로 꺼짐 */
+.t-novrc .nw-ic{animation:nwNo 2.6s ease-in-out infinite}
+@keyframes nwNo{0%,30%,100%{transform:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}34%{transform:translateX(-5px)}40%{transform:translateX(5px)}46%{transform:translateX(-4px)}52%{transform:translateX(3px)}58%{transform:none}62%,80%{filter:grayscale(1) brightness(.6) drop-shadow(0 10px 18px rgba(0,0,0,.55))}}
+.t-novrc .nw-ic::after{left:-4px;right:-4px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#fff;box-shadow:0 0 8px #E03A4A;transform:rotate(-40deg) scaleX(0);animation:nwCut 2.6s ease-in-out infinite}
+@keyframes nwCut{0%,55%{transform:rotate(-40deg) scaleX(0)}62%,82%{transform:rotate(-40deg) scaleX(1)}90%,100%{transform:rotate(-40deg) scaleX(0);opacity:0}}
+/* TaskNow: 배터리가 차오르며 빛남 */
+.t-task .nw-ic{animation:nwCharge 2.4s ease-in-out infinite}@keyframes nwCharge{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}55%{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--nc) 85%,transparent))}}
+.t-task .nw-ic::after{left:39%;width:22%;bottom:25%;height:30%;border-radius:3px;background:#fff;transform-origin:50% 100%;transform:scaleY(0);opacity:0;animation:nwLevel 2.4s ease-in-out infinite}
+@keyframes nwLevel{0%{transform:scaleY(0);opacity:0}12%{opacity:.85}60%{transform:scaleY(1);opacity:.85}80%,100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.t-task .nw-ic,.t-task .nw-ic::after{animation:none}}
+/* GOptiNow: 엔진 회전수처럼 아이콘이 떨리며 빛나고, 아래 막대가 차올랐다 되돌아감 */
+.t-gopti .nw-ic{animation:nwRev 2.8s ease-in-out infinite}@keyframes nwRev{0%,100%{transform:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}40%{transform:rotate(-3deg) scale(1.04)}46%{transform:rotate(2deg) scale(1.05)}52%{transform:rotate(-1deg) scale(1.05);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--nc) 90%,transparent))}70%{transform:none}}
+.t-gopti .fx::before{width:0;left:0;animation:nwGo 2.8s ease-in-out infinite}@keyframes nwGo{0%{width:0}50%,62%{width:100%}100%{width:0}}
+@media (prefers-reduced-motion:reduce){.t-gopti .nw-ic,.t-gopti .fx::before{animation:none}}
+/* PlayNow: 콘솔 홈에서 포커스가 칸을 옮기듯 아이콘이 한 칸씩 톡 · 톡 이동하고, 아래 막대도 세 칸 단위로 끊어 이동 */
+.t-play .nw-ic{animation:nwHop 3.6s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes nwHop{0%,18%{transform:none}24%,42%{transform:translateX(12px) scale(1.08)}48%,66%{transform:translateX(24px)}74%,100%{transform:none}}
+.t-play .fx::before{width:33.4%;left:0;animation:nwStep 3.6s steps(1) infinite}@keyframes nwStep{0%{left:0}25%{left:33.3%}50%{left:66.6%}75%,100%{left:0}}
+@media (prefers-reduced-motion:reduce){.t-play .nw-ic,.t-play .fx::before{animation:none}}
+/* ShareNow: 아이콘이 주고받듯 좌우로 오가고, 아래 막대가 왼→오 · 오→왼 으로 번갈아 흐름 */
+.t-share .nw-ic{animation:nwSwap 3s cubic-bezier(.5,0,.3,1) infinite}@keyframes nwSwap{0%,100%{transform:none}25%{transform:translateX(10px) rotate(4deg)}50%{transform:none}75%{transform:translateX(-10px) rotate(-4deg)}}
+.t-share .fx::before{width:30%;left:0;animation:nwPing 3s cubic-bezier(.5,0,.3,1) infinite}@keyframes nwPing{0%,100%{left:0}50%{left:70%}}
+@media (prefers-reduced-motion:reduce){.t-share .nw-ic,.t-share .fx::before{animation:none}}
+/* MapNow: 아이콘이 오른쪽으로 '휙' 날아가 사라졌다가 왼쪽에서 다시 나타나고, 아래 막대가 빠르게 차오름 (여러 줄로 동시에 옮기듯 두 번) */
+.t-map .nw-ic{animation:nwDash 2.6s cubic-bezier(.7,0,.25,1) infinite}@keyframes nwDash{0%,28%{transform:none;opacity:1}50%{transform:translateX(56px) skewX(-12deg);opacity:0}51%{transform:translateX(-40px);opacity:0}72%,100%{transform:none;opacity:1}}
+.t-map .fx::before{width:100%;left:0;transform-origin:0 50%;animation:nwFill 1.3s cubic-bezier(.5,0,.2,1) infinite}@keyframes nwFill{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.t-map .nw-ic,.t-map .fx::before{animation:none}}
