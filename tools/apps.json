@@ -811,8 +811,8 @@
     "The cut is always now, right in the middle"
    ],
    "desc": [
-    "지금 선을 가운데에 두고 필름을 밀어 자르고 잇는 영상 편집기. 화질 손실 없이 내보내고, GPU 가속과 적은 메모리로 큰 영상도 다룹니다. 지금은 <b>Cuts</b> 판이 나와 있고 Edits · Acts 를 만들고 있습니다.",
-    "A video editor that keeps the Now line in the middle while you slide the film to cut and join. Exports without losing quality, uses the GPU and stays light on memory. The <b>Cuts</b> edition is out; Edits and Acts are in the works."
+    "지금 선을 가운데에 두고 필름을 밀어 자르고 잇는 영상 편집기. 화질 손실 없이 내보내고, GPU 가속과 적은 메모리로 큰 영상도 다룹니다. 가볍게 자르는 <b>Cuts</b> 와 여러 트랙 · 자막 · 부드러운 확대까지 되는 <b>Edits</b> 를 오가며 씁니다.",
+    "A video editor that keeps the Now line in the middle while you slide the film to cut and join. Exports without losing quality, uses the GPU and stays light on memory. Switch between <b>Cuts</b> for quick trims and <b>Edits</b> for tracks, captions and smooth zooms."
    ],
    "shots": [
     {
