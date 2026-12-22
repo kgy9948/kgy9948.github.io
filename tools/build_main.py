@@ -65,6 +65,7 @@ def rec(z):
         elif n == 'DeckNow': v = '<div class="tablet"><i class="tap" aria-hidden="true"></i>' + img(a['shots'][0]) + '</div>'
         elif n == 'RealCam': v = '<div class="phs">' + ''.join(f'<div class="ph">{img(s)}' + ('<i class="af" aria-hidden="true"></i><i class="flash" aria-hidden="true"></i>' if i == 1 else '') + '</div>' for i, s in enumerate(a['shots'])) + '</div>'
         elif n == 'EditNow' and not a.get('soon'): v = '<div class="cutv">' + img(a['shots'][0]) + '<span class="half" style="--s:url(' + a['shots'][0]['src'] + ')" aria-hidden="true"></span><i class="nl" aria-hidden="true"><b>✂</b></i></div>'
+        elif n == 'DNCNow' and not a.get('soon'): v = '<div class="dncv">' + img(a['shots'][0]) + '<span class="dn-o" aria-hidden="true"><svg viewBox="0 0 120 86"><g class="dn-a"><path d="M44 8v18"/><path class="h" d="M44 48L30 31h28z"/></g><path class="dn-r" pathLength="1" d="M16 42v14a12 12 0 0 0 12 12h72"/><path class="dn-t" d="M90 56l12 12-12 12"/></svg><b><i>MP4</i><i>MP3</i><i>WAV</i><i>OGG</i></b></span></div>'
         else: v = SCN[n] if a.get('soon') else img(a['shots'][0])
         b = f'<h3>{n}</h3>{text(a)}{plat(a)}<div>{SOON}</div>' if a.get('soon') else head(a) + text(a) + plat(a) + btns(a)
         o.append(art(a, 'take', f'<div class="vf">{v}</div><div class="body">{b}</div>'))

@@ -829,18 +829,31 @@
   {
    "name": "DNCNow",
    "color": "#c43aa6",
-   "soon": true,
+   "repo": "DNCNow",
+   "site": "https://kgy9948.github.io/DNCNow/",
    "plat": [
     "Windows",
     "Windows"
    ],
+   "kdl": "DNCNow-*-Setup.exe",
    "one": [
-    "미디어를 내려받고 원하는 형식으로 변환",
-    "Download media and convert it to the format you need"
+    "붙여 넣으면 받고, 고르면 바꾸고",
+    "Paste to download, pick to convert"
    ],
    "desc": [
-    "영상 · 소리를 받아 바로 쓸 수 있는 파일로 바꿉니다.",
-    "Fetches video and audio and turns them into files you can use right away."
+    "유튜브를 비롯해 yt-dlp 가 지원하는 사이트의 영상 · 음원을 받고, 가진 파일은 MP3 · MP4 · WAV · OGG 등 17가지 형식으로 바꿉니다. 받아도 되는 콘텐츠만 받으세요.",
+    "Gets video and audio from YouTube and other sites yt-dlp supports, and converts your files between 17 formats such as MP3, MP4, WAV and OGG. Only download what you are allowed to."
+   ],
+   "shots": [
+    {
+     "src": "img/now/dncnow.png",
+     "alt": [
+      "DNCNow 받기 화면",
+      "DNCNow download screen"
+     ],
+     "w": 1100,
+     "h": 771
+    }
    ]
   },
   {
