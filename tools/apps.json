@@ -558,18 +558,18 @@
     "Install, update and connect every Now app"
    ],
    "desc": [
-    "Now 앱을 설치 · 업데이트 · 재설치 · 제거하고, 함께 쓰는 앱끼리 설정을 대신 이어 줍니다.",
-    "Installs, updates, reinstalls and removes Now apps, wires up the ones that work together."
+    "설치한 앱은 아이콘으로 바로 실행하고, 새 앱은 네 구역에서 골라 설치합니다. 업데이트는 한 번에, 함께 쓰는 앱끼리의 설정은 대신 이어 줍니다.",
+    "Run installed apps from their icons and pick new ones from four zones. Update everything at once, and let it wire up the apps that work together."
    ],
    "shots": [
     {
      "src": "img/now/launchernow.png",
      "alt": [
-      "LauncherNow 앱 목록",
-      "LauncherNow app list"
+      "LauncherNow 내 앱",
+      "LauncherNow My apps"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1080,
+     "h": 751
     }
    ],
    "fx": "t-launch"
