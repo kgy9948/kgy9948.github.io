@@ -28,6 +28,7 @@
     "NoVRC",
     "StackNow",
     "PinbNow",
+    "TINP",
     "RhythmNow",
     "TinpNow",
     "HarborNow"
@@ -998,6 +999,44 @@
     }
    ],
    "fx": "t-harb"
+  },
+  {
+   "name": "TINP",
+   "color": "#1fa595",
+   "repo": "TINP",
+   "site": "https://kgy9948.github.io/TINP/",
+   "plat": [
+    "Minecraft Java 26.3 · 26.4",
+    "Minecraft Java 26.3 · 26.4"
+   ],
+   "kdl": "TINP-*-world.zip",
+   "go": [
+    [
+     "LauncherNow로 설치",
+     "Install with LauncherNow"
+    ],
+    "https://kgy9948.github.io/LauncherNow/"
+   ],
+   "one": [
+    "모드 없이 바닐라 마인크래프트에서 하는 FPS",
+    "A shooter that runs in vanilla Minecraft, no mods needed"
+   ],
+   "desc": [
+    "There Is No Player · Re:START. 무기 229종과 스킬 162종, 맵 59종으로 결투 · 데스매치 · 돌파전 · 점령전을 합니다. 혼자면 봇이 상대합니다. 쓰는 마인크래프트 런처를 고르면 세계까지 한 번에 설치됩니다.",
+    "There Is No Player · Re:START: 229 weapons, 162 skills and 59 maps for battle royale, deathmatch, bomb and conquest, with bots when you are alone. Pick your Minecraft launcher and the whole world is installed for you."
+   ],
+   "shots": [
+    {
+     "src": "img/now/tinp.jpg",
+     "alt": [
+      "TINP 사격장에서 소총을 든 화면",
+      "TINP shooting range with a rifle"
+     ],
+     "w": 1280,
+     "h": 642
+    }
+   ],
+   "fx": "t-tpack"
   }
  ]
 }
