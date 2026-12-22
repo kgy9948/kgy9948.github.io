@@ -25,12 +25,7 @@
 <a class="skiplink" href="#main">{{bi|본문으로 건너뛰기|Skip to content}}</a>
 <div id="intro" aria-hidden="true"><i class="z-rec" style="--i:0"></i><i class="z-arcade" style="--i:1"></i><i class="z-fix" style="--i:2"></i><i class="z-mix" style="--i:3"></i><b>NAMU.LABS</b></div>
 <script>/* 첫 그림 전에 셔터를 내린다 (세션에 한 번) */(()=>{let s;try{s=sessionStorage.getItem('kgyIntro')==='1'}catch(e){}if((!s||/[?&]intro/.test(location.search))&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('intro-on')})()</script>
-<nav class="top" aria-label="NAMU.LABS"><div class="wrap">
-  <a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9zM12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--leaf)"/></svg><span>NAMU<b>.LABS</b></span></a>
-  <div class="links">{{navlinks}}<a href="#support" style="--zc:var(--leaf)">{{bi|후원 · 문의|Support}}</a></div>
-  <a class="who" href="whoami/">{{bi|이 사람은 누구인가요?|WhoAmI}}</a>
-  {{KIT:CTL}}
-</div></nav>
+{{nav}}
 <main id="main">
 <div class="hero"><div class="wrap">
   <h1>{{bi|필요해서 직접 만든 앱,<br>네 구역에 모았습니다|Apps built from need,<br>gathered in four zones}}</h1>
@@ -63,11 +58,7 @@
   <p style="margin-top:12px;color:var(--tx2);max-width:68ch">{{bi|모든 프로젝트의 코드 · 문서 · 웹사이트는 Anthropic 의 AI 모델 Claude(Claude Code)로 만들었고, 작성자가 방향을 정하고 직접 써 보며 다듬었습니다.|The code, docs and websites of every project were created with Claude (Claude Code) by Anthropic; the author set the direction and refined them through daily use.}}</p>
 </div></section>
 </main>
-<footer><div class="wrap">
-  <nav class="map" data-en-aria="Every app" aria-label="모든 앱">{{map}}</nav>
-  <div class="fine"><span>© 2026 NAMU.LABS (kgy9948)</span><span>{{bi|MIT License (PlayNow Android 앱은 GPL-3.0)|MIT License (the PlayNow Android app is GPL-3.0)}}</span><a href="https://github.com/kgy9948">GitHub</a><a href="whoami/">{{bi|이 사람은 누구인가요?|WhoAmI}}</a><button type="button" id="replay">{{bi|셔터 다시 열기|Replay the opening}}</button>
-  <span>{{bi|Windows · macOS · Android · Xbox 등은 각 소유자의 상표입니다.|Windows, macOS, Android, Xbox and others are trademarks of their owners.}}</span></div>
-</div></footer>
+{{foot}}
 <script>window.KIT={{kit}};</script>
 <script>
 {{js}}

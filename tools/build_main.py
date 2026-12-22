@@ -1,5 +1,5 @@
-"""메인 페이지(index.html) 만들기:  python -X utf8 tools/build_main.py
-앱 · 구역은 tools/apps.json, 모양은 tools/main/{main.html,main.css,icons.css,main.js}.
+"""메인 페이지(index.html)와 소개 페이지(whoami/index.html) 만들기:  python -X utf8 tools/build_main.py
+앱 · 구역은 tools/apps.json, 모양은 tools/main/ (main.* = 메인, whoami.* = 소개, nav.html · foot.html = 두 페이지 공용).
 KIT 블록(테마 · 언어 · 메뉴 · 다운로드)은 지금 index.html 것을 그대로 이어받고, 앱 목록(APPS · KCATS)과 KDL(구워 둔 릴리스)만 새로 채운다.
 새 앱: zones 의 apps 에 이름을, apps 에 정보를 넣는다. 출시 전이면 "soon": true (받기 단추 없이 '준비 중' 으로만 나온다)."""
 import json, re, pathlib
@@ -126,8 +126,19 @@ fill = {'KIT:BOOT': kit('KIT:BOOT'), 'KIT:CSS': kit('KIT:CSS'), 'KIT:CTL': kit('
  'kit': js(dict(title=title, desc=desc, tc=dict(dark='#101113', light='#f7f7f8'))),
  'navlinks': ''.join(f'<a href="#{z["id"]}" style="--zc:{ZC[z["id"]]}">{z["name"]}</a>' for z in D['zones']),
  'map': ''.join(f'<div><b>{z["name"]}</b>' + ''.join(f'<a href="{a["site"]}">{a["name"]}</a>' for a in live(z)) + '</div>' for z in D['zones'])}
-t = rd('main.html')
-t = re.sub(r'\{\{bi\|(.*?)\|(.*?)\}\}', lambda m: bi([m.group(1), m.group(2)]), t, flags=re.S)
-t = re.sub(r'\{\{([\w:]+)\}\}', lambda m: fill[m.group(1)], t)
-(R / 'index.html').write_text(t, encoding='utf-8', newline='\n')
-print('ok', len(t), '앱', len(names), '준비 중', len(A) - len(names))
+fill['fonts'] = re.search(r'<link rel="preconnect".*?galmuri\.css">', rd('main.html'), re.S).group(0)
+fill['whocss'] = rd('whoami.css')
+fill['whokit'] = js(dict(title=['이 사람은 누구인가요? — NAMU.LABS', 'WhoAmI — NAMU.LABS'], desc=['NAMU.LABS를 만드는 kgy9948 소개와 버그 리포트 연락처 (이메일 · X · Discord).', 'Who makes NAMU.LABS, and where to send bug reports (email, X, Discord).'], tc=dict(dark='#101113', light='#f7f7f8')))
+
+def page(tpl, out, **own):
+    """틀을 채워 쓴다. up = 메인 페이지까지의 경로 ('' 또는 '../')"""
+    f = {**fill, **own}; up = f['up']
+    if up: f['doors'] = f['doors'].replace('href="#', f'href="{up}#').replace('src="img/', f'src="{up}img/'); f['navlinks'] = f['navlinks'].replace('href="#', f'href="{up}#')
+    t = rd(tpl).replace('{{nav}}', rd('nav.html').strip()).replace('{{foot}}', rd('foot.html').strip())
+    t = re.sub(r'\{\{bi\|(.*?)\|(.*?)\}\}', lambda m: bi([m.group(1), m.group(2)]), t, flags=re.S)
+    t = re.sub(r'\{\{([\w:]+)\}\}', lambda m: f[m.group(1)], t)
+    (R / out).write_text(t, encoding='utf-8', newline='\n'); print('ok', out, len(t))
+
+page('main.html', 'index.html', up='', home='#', who='whoami/', whocur='', kmenu='', replay='<button type="button" id="replay">' + bi(['셔터 다시 열기', 'Replay the opening']) + '</button>')
+page('whoami.html', 'whoami/index.html', up='../', home='../', who='./', whocur=' aria-current="page"', kmenu=' data-kmenu', replay='')
+print('앱', len(names), '준비 중', len(A) - len(names))

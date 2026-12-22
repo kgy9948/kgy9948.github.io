@@ -7,129 +7,320 @@
 <meta name="description" content="NAMU.LABS를 만드는 kgy9948 소개와 버그 리포트 연락처 (이메일 · X · Discord).">
 <meta property="og:title" content="WhoAmI — NAMU.LABS">
 <meta property="og:description" content="Who makes NAMU.LABS, and where to send bug reports.">
-<meta name="theme-color" content="#06100b">
+<meta name="theme-color" content="#101113">
 <!--KIT:BOOT--><script>/* theme + language before first paint */(()=>{const d=document.documentElement,g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const th=g('kgy.theme')||'auto',lg=g('kgy.lang')||'auto',q=new URLSearchParams(location.search).get('lang');
 d.dataset.themePref=th;d.dataset.theme=(th==='dark'||(th==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';
-d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.language||'']).some(l=>/^ko/i.test(l))?'ko':'en');})();</script><!--/KIT:BOOT-->
+d.lang=(q==='ko'||q==='en')?q:lg!=='auto'?lg:((navigator.languages||[navigator.language||'']).some(l=>/^ko/i.test(l))?'ko':'en');
+/* releases.json (site, refreshed every 30 min by Actions) first: no GitHub API limit (60/hour per IP) */let RP;const REL=()=>RP||(RP=fetch('https://kgy9948.github.io/releases.json?t='+Math.floor(Date.now()/3e5)).then(x=>x.ok?x.json():null).catch(()=>null));const M={},raw=r=>{r=String(r).replace(/^kgy9948\//,'');if(M[r])return M[r];const k='kgy.rel.'+r;
+try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&Date.now()-c.t<18e5)return M[r]=Promise.resolve(c.j)}catch(e){}
+return M[r]=REL().then(m=>{const l=m&&m.repos&&Date.now()/1e3-(m.generated||0)<108e2&&m.repos[r],j=l&&l.find(x=>!x.prerelease);return j||fetch('https://api.github.com/repos/kgy9948/'+r+'/releases/latest').then(x=>x.ok?x.json():null)}).then(j=>{if(!j||!j.tag_name)return null;
+j={tag_name:j.tag_name,html_url:j.html_url,assets:(j.assets||[]).map(a=>({name:a.name,size:a.size,browser_download_url:a.browser_download_url}))};
+try{localStorage.setItem(k,JSON.stringify({t:Date.now(),j}))}catch(e){}return j}).catch(()=>null)};const vn=t=>(String(t||'').match(/\d+/g)||[]).map(Number),gt=(a,b)=>{a=vn(a);b=vn(b);for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false};const dom=()=>new Promise(f=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f,{once:true}):f());/* newest of the page's baked KDL and the (cached) API answer, so every device shows the same release */window.kgyRel=r=>{r=String(r).replace(/^kgy9948\//,'');return Promise.all([raw(r),dom()]).then(([j])=>{const s=(window.KDL||{})[r];return s&&s.tag_name&&(!j||!gt(j.tag_name,s.tag_name))?s:j})};})();</script><!--/KIT:BOOT-->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306100b'/%3E%3Cpath d='M16 27V15' stroke='%23a0805a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M16 17C9 17 7 11 8 6c6 0 9 4 8 11zM16 15c1-6 4-9 9-9 1 5-2 10-9 9z' fill='%233ddc84'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Press+Start+2P&family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans+KR:wght@500&family=Jua&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
-/* WhoAmI: the NAMU.LABS forest, with a terminal that answers `whoami` */
-:root{
-  --bg:#06100b; --bg2:#0a1711; --card:#0e1c15; --line:rgba(170,255,210,.08); --line2:rgba(170,255,210,.16); --hov:rgba(170,255,210,.07);
-  --tx:#e7f4ec; --tx2:#9fb9aa; --tx3:#66806f;
-  --leaf:#3ddc84; --moss:#a3e635; --mint:#5eead4; --sap:#d9f99d; --bark:#a0805a; --onleaf:#04210f;
-  --navbg:rgba(6,16,11,.78); --ga:rgba(61,220,132,.18); --gb:rgba(163,230,53,.11); --gc:rgba(94,234,212,.12);
-  --ibg1:#0d2218; --ibg2:#06100b; --shadow:rgba(0,0,0,.7);
-  --renow:#ff3b3b; --deck:#8b7bff; --deck2:#12a594; --cam:#ff5f1f; --iron:#36e0ff;
-  --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
-  --disp:"Space Grotesk",var(--font); --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-}
-html[data-theme=light]{
-  --bg:#f2f7f1; --bg2:#e7efe5; --card:#ffffff; --line:rgba(20,70,40,.09); --line2:rgba(20,70,40,.17); --hov:rgba(20,110,60,.07);
-  --tx:#0e2116; --tx2:#47604f; --tx3:#7d9384;
-  --leaf:#16a34a; --moss:#65a30d; --mint:#0d9488; --sap:#3f6212; --bark:#7a5a3a; --onleaf:#fff;
-  --navbg:rgba(242,247,241,.84); --ga:rgba(22,163,74,.14); --gb:rgba(101,163,13,.12); --gc:rgba(13,148,136,.1);
-  --ibg1:#ffffff; --ibg2:#e4efe1; --shadow:rgba(20,60,30,.28);
-}
+/* 기본 화면은 심플 다크 / 심플 라이트. 구역 안에서만 구역 테마를 쓴다 (.z-rec · .z-arcade · .z-fix · .z-mix) */
+:root{--bg:#101113;--card:#191a1d;--line:rgba(255,255,255,.13);--tx:#eef0f2;--tx2:#a9adb5;--leaf:#3ddc84;--bark:#a98a63;
+ --font:Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;--pix:"Press Start 2P",Galmuri11,monospace;
+ --kf-bg:#16181b;--kf-tx:#b9bec8;--kf-hi:#fff;--kf-line:rgba(255,255,255,.14);--kf-hov:rgba(255,255,255,.08);--kf-act:rgba(255,255,255,.12)}
+html[data-theme=light]{--bg:#f7f7f8;--card:#fff;--line:rgba(0,0,0,.14);--tx:#17181b;--tx2:#555962;--leaf:#148a41;--bark:#7a5a3a;
+ --kf-bg:#fff;--kf-tx:#50535b;--kf-hi:#16171a;--kf-line:rgba(0,0,0,.13);--kf-hov:rgba(0,0,0,.05);--kf-act:rgba(0,0,0,.08)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--font);letter-spacing:-.005em;overflow-x:hidden;word-break:keep-all;min-height:100vh;display:flex;flex-direction:column}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.top{position:sticky;top:0;z-index:30;background:var(--navbg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--sp,0) * 100%);background:linear-gradient(90deg,var(--leaf),var(--moss),var(--mint));border-radius:0 2px 2px 0}
-.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 18px var(--disp);letter-spacing:-.02em;flex:none}
-.logo svg{width:24px;height:24px}
-.logo .sprout{transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.logo .dot{color:var(--leaf)}
-.top nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
-.top nav::-webkit-scrollbar{display:none}
-.top nav a{text-decoration:none;color:var(--tx2);font-size:14px;padding:7px 10px;border-radius:8px;white-space:nowrap;display:flex;align-items:center;gap:7px}
-.top nav a:hover{color:var(--tx);background:var(--hov)}
-.top nav a i{width:7px;height:7px;border-radius:50%}
-.top nav a.who{color:var(--leaf);border:1px solid var(--line2);border-radius:99px;margin-left:6px;font-weight:600}
-.top nav a.who:hover,.top nav a.who[aria-current]{border-color:var(--leaf);background:var(--hov)}
-.top nav a.who svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-/* switches = two seed pods */
-.kctl button{height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);background:var(--card);color:var(--tx2);font:700 12px var(--disp);transition:border-color .2s,color .2s,transform .15s}
-.kctl button:hover{border-color:var(--leaf);color:var(--tx);transform:translateY(-1px)}
-.kctl .ti{color:var(--leaf)}
-html[lang=ko] .kctl .lg .lk,html[lang=en] .kctl .lg .le{color:var(--leaf)}
-@media(max-width:720px){.top nav a.t{display:none}}
-@media(max-width:460px){.kctl .tl{display:none}.logo .lb{display:none}}
-@media(max-width:600px){.top nav[data-kmenu]{display:none}.top .kctl{margin-left:auto}}
-@media(min-width:601px){html.kgy-menu .top .kctl .mn{display:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--font);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+a{color:inherit}img{max-width:100%;height:auto;display:block}h1,h2,h3,h4,p,figure{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--foc,var(--leaf));outline-offset:3px;border-radius:6px}
+.skiplink{position:fixed;left:12px;top:-60px;z-index:200;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700}.skiplink:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.off *,.off *::before,.off *::after,.off::before,.off::after{animation-play-state:paused!important}
 
-.kick{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:8px}
-.kick::before{content:"";width:12px;height:8px;border-radius:0 80% 0 80%;background:var(--leaf);flex:none;animation:sway 3s ease-in-out infinite}
+/* 머리말 */
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .wrap{height:60px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}.logo svg{width:26px;height:26px}.logo b{color:var(--leaf)}
+nav.top .links{display:flex;gap:2px;margin:0 auto}
+nav.top .links a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;color:var(--tx2);white-space:nowrap}nav.top .links a:hover,nav.top .links a.kon{color:var(--tx)}
+nav.top .links a.kon{box-shadow:inset 0 -3px 0 var(--zc)}
+.who{text-decoration:none;font-size:14px;font-weight:600;color:var(--tx2);white-space:nowrap}.who:hover{color:var(--tx)}
+.kctl button{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--tx);font-size:13px;font-weight:600}.kctl button:hover{background:var(--kf-hov)}
+@media(max-width:1100px){.who{display:none}}@media(max-width:1000px){nav.top .links a{padding-inline:7px;font-size:13px}}@media(max-width:900px){nav.top .links{display:none}.kctl{margin-left:auto}}
+@media(max-width:420px){nav.top .wrap{padding:0 12px;gap:6px}.kctl{gap:4px}.logo{font-size:17px}.kctl .tl{display:none}}
 
-main{flex:1;position:relative;overflow:hidden}
-main::before{content:"";position:absolute;inset:-10% -10% auto;height:620px;pointer-events:none;background:radial-gradient(440px 260px at 15% 20%,var(--ga),transparent 70%),radial-gradient(420px 260px at 85% 10%,var(--gc),transparent 70%)}
-.who-in{position:relative;max-width:820px;padding-top:clamp(48px,8vw,90px);padding-bottom:70px}
-h1{font:700 clamp(34px,6.4vw,64px)/1.1 var(--disp);letter-spacing:-.04em;margin:14px 0 26px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--leaf),var(--moss),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 첫 화면: 네 구역의 문 */
+.hero{padding:56px 0 64px}
+.hero h1{font-size:clamp(34px,5.4vw,68px);line-height:1.12;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.hero .lead{margin:16px 0 34px;font-size:clamp(16px,1.6vw,19px);color:var(--tx2);max-width:46em}
+.doors{display:flex;gap:10px;height:clamp(420px,56vh,540px)}
+.door{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.door:hover,.door:focus-within{flex-grow:1.55}
+.door>svg.sc{position:absolute;inset:0;width:100%;height:62%;pointer-events:none}
+.door h2{font-size:clamp(20px,2vw,28px);line-height:1.15;position:relative}.door h2 a{text-decoration:none}.door h2 a::after{content:"";position:absolute;inset:-600px}
+.door p{position:relative;margin-top:8px;font-size:15px;line-height:1.45;min-height:2.9em;pointer-events:none}
+.door ul{position:relative;list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px;height:75px;align-content:flex-start}
+.door li a{display:block;width:34px;height:34px;transition:transform .15s}.door li a:hover{transform:translateY(-3px)}.door li img{width:34px;height:34px}
+@media(max-width:900px){.doors{display:grid;grid-template-columns:1fr 1fr;height:auto}.door{min-height:400px}.door>svg.sc{top:12px;height:46%}.door ul{height:auto}}
+@media(max-width:560px){.hero{padding:34px 0 44px}.doors{grid-template-columns:1fr}.door{min-height:0;padding:20px 20px 20px 42%}.door>svg.sc{top:0;width:40%;height:100%}.btn{padding-inline:12px}.btn.g{padding-inline:5px}.door p{min-height:0}}
 
-/* terminal: `$ whoami` types itself */
-.term{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#07120d;box-shadow:0 30px 60px -34px var(--shadow);color:#d8efe2;font:500 14px/1.7 var(--mono)}
-.term-h{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0c1a13;border-bottom:1px solid rgba(170,255,210,.1)}
-.term-h i{width:11px;height:11px;border-radius:50%;background:#2a3a31}
-.term-h i:nth-child(1){background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
-.term-h span{margin-left:8px;font-size:12px;color:#6f8a7b}
-.term-b{padding:16px 18px 18px}
-.pr{color:#3ddc84}
-.cmd{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:6ch;animation:type .7s .35s steps(6) both}
-@keyframes type{from{width:0}}
-.out{color:#fff;font-weight:700;animation:appear .01s 1.15s both}
-.caret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:#3ddc84;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-@keyframes appear{from{opacity:0}}
+/* 구역 공통 뼈대 */
+.z{--foc:var(--zc);position:relative;background:var(--zbg);color:var(--ztx);padding:92px 0 100px;isolation:isolate}
+.door.z{padding:22px}@media(max-width:560px){.door.z{padding:20px 20px 20px 42%}}
+.z .wrap{position:relative}
+.zh h2{font-size:clamp(40px,7.4vw,100px);line-height:1;overflow-wrap:normal}.zh p{margin-top:16px;font-size:clamp(18px,2.1vw,26px);line-height:1.4}
+.app{scroll-margin-top:84px;position:relative;min-width:0}
+.app h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:23px;line-height:1.2;font-weight:800}.app h3 a{text-decoration:none}.app h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.ver{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--ztx2);font-variant-numeric:tabular-nums}
+.one{font-weight:700;font-size:17px;line-height:1.4}.desc{color:var(--ztx2);font-size:15px;margin-top:6px}.plat{font-size:13px;font-weight:600;color:var(--ztx2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none;border:1.5px solid var(--zl);border-radius:var(--zr,8px);transition:transform .12s,background .15s}
+.btn:hover{background:var(--zhov)}.btn.p{background:var(--zc);border-color:var(--zc);color:var(--zon)}.btn.p:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn.g{border-color:transparent;padding-inline:8px}
+.soon-b{display:inline-block;font-size:13px;font-weight:700;padding:5px 10px;border:1.5px dashed currentColor;border-radius:var(--zr,8px)}
+/* 앱 아이콘 자리: 앱별 움직임(icons.css)이 여기에 붙는다 */
+.nw-ic{position:relative;display:block;flex:none;width:52px;height:52px}.nw-ic img{width:100%;height:100%}
+.nw-ic::before,.nw-ic::after{content:"";position:absolute;pointer-events:none}
+.fx{position:relative;display:block;width:52px;height:3px;margin-top:9px;border-radius:3px;overflow:hidden;background:var(--zl)}.fx::before{content:"";position:absolute;top:0;height:100%;border-radius:3px;background:var(--nc)}
 
-.note{margin:22px 0 0;padding:24px 26px;border-radius:18px;background:var(--card);border:1px solid var(--line2);font-size:clamp(16px,2.2vw,18px);line-height:1.9;white-space:pre-line;animation:up .6s 1.3s both}
-.note em{font-style:italic;color:var(--leaf);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.note b{color:var(--leaf);letter-spacing:.02em}
-@keyframes up{from{opacity:0;transform:translateY(12px)}}
+/* ── 1. Recording LABS: 다크 = 암실, 라이트 = 라이트 테이블 ── */
+.z-rec{--zbg:#170b0b;--ztx:#f6e9e4;--ztx2:#c9aaa3;--zc:#ff5a4a;--zon:#210504;--zl:rgba(255,160,145,.32);--zhov:rgba(255,120,100,.13);--zcard:#241211;--film:#060303;--hole:#4a2521;--zr:3px}
+html[data-theme=light] .z-rec{--zbg:#e6e9e8;--ztx:#161817;--ztx2:#4d5452;--zc:#c3271b;--zon:#fff;--zl:rgba(0,0,0,.28);--zhov:rgba(0,0,0,.06);--zcard:#fafbfa;--film:#151716;--hole:#e6e9e8}
+.z-rec h2,.z-rec .zh p{font-family:"Nanum Myeongjo",serif;font-weight:800;letter-spacing:-.03em}
+section.z-rec{padding:0}
+section.z-rec>.wrap{padding-top:84px;padding-bottom:92px}
+.film{height:38px;background:repeating-linear-gradient(90deg,transparent 0 14px,var(--hole) 14px 30px,transparent 30px 44px) 0 50%/44px 16px repeat-x var(--film);animation:film 2.4s linear infinite}
+@keyframes film{to{background-position:-44px 50%}}
+.tc{display:flex;align-items:center;gap:10px;font:700 15px/1 ui-monospace,"JetBrains Mono",Consolas,monospace;font-variant-numeric:tabular-nums;margin-bottom:22px}.tc i{width:12px;height:12px;border-radius:50%;background:var(--zc);animation:tally 1.2s steps(1) infinite}
+@keyframes tally{50%{opacity:.15}}
+.studio{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 28px;margin-top:52px}
+.studio .app{grid-column:span 5}.studio .app:nth-child(1){grid-column:span 7}.studio .app:nth-child(n+4){grid-column:span 4}.studio .app:nth-child(3){grid-column:span 4}
+.vf{position:relative;height:340px;overflow:hidden;background:var(--film);padding:22px;display:grid;place-items:center}
+.vf::after{content:"";position:absolute;inset:12px;pointer-events:none;--k:#fff;opacity:.85;background:linear-gradient(var(--k),var(--k)) 0 0/22px 2px,linear-gradient(var(--k),var(--k)) 0 0/2px 22px,linear-gradient(var(--k),var(--k)) 100% 0/22px 2px,linear-gradient(var(--k),var(--k)) 100% 0/2px 22px,linear-gradient(var(--k),var(--k)) 0 100%/22px 2px,linear-gradient(var(--k),var(--k)) 0 100%/2px 22px,linear-gradient(var(--k),var(--k)) 100% 100%/22px 2px,linear-gradient(var(--k),var(--k)) 100% 100%/2px 22px;background-repeat:no-repeat}
+.vf>img{max-height:100%;width:auto}
+.studio .body{padding-top:16px;display:grid;gap:10px}.studio .desc{margin:0}
+.vf>.buf{position:absolute;left:0;right:0;bottom:0;padding:18px 46px 26px;background:var(--film);display:flex;gap:3px}.buf i{flex:1;height:7px;background:#3a3535;animation:bufc 3s linear infinite;animation-delay:calc(var(--i)*.1s)}
+@keyframes bufc{0%{background:#3a3535}5%,70%{background:#ff3b3b}100%{background:#3a3535}}
+.tablet{position:relative;transform:rotate(-2deg)}.tablet img{max-height:270px;width:auto;border-radius:8px}
+.tap{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;animation:tapmove 6s steps(1) infinite}.tap::before,.tap::after{content:"";position:absolute;inset:0;border-radius:50%}
+.tap::before{background:rgba(255,255,255,.7);animation:tapdot 2s ease-out infinite}.tap::after{border:2px solid #8b7bff;animation:tapring 2s ease-out infinite}
+@keyframes tapmove{0%{left:24%;top:36%}33.33%{left:52%;top:64%}66.66%{left:78%;top:36%}}
+@keyframes tapdot{0%{transform:scale(.3);opacity:0}10%{transform:scale(.6);opacity:1}35%,100%{transform:scale(.5);opacity:0}}
+@keyframes tapring{0%,8%{transform:scale(.5);opacity:0}12%{opacity:1}50%,100%{transform:scale(2.3);opacity:0}}
+.phs{display:flex;align-items:center}.ph{position:relative;height:268px;flex:none;margin:0 -9px}.ph:nth-child(2){z-index:1;scale:1.07}.ph:nth-child(1){rotate:-5deg}.ph:nth-child(3){rotate:5deg}.ph img{height:100%;width:auto;border-radius:12px}
+.af{position:absolute;left:50%;top:32%;width:52%;aspect-ratio:1;translate:-50% -50%;border:2px solid #ffd23f;animation:af 4s infinite}
+@keyframes af{0%{opacity:0;transform:scale(1.5)}12%{opacity:1;transform:scale(1.5)}32%{transform:scale(1);border-color:#ffd23f}36%,62%{opacity:1;transform:scale(1);border-color:#3ddc84}72%,100%{opacity:0}}
+/* EditNow: 지금 선이 내려와 가위로 화면을 가르고, 벌어진 두 조각이 다시 붙는다 */
+.cutv{position:relative;width:min(100%,449px);aspect-ratio:1322/872}.cutv>img{display:block;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0 round 8px 0 0 8px);animation:cutl 6s cubic-bezier(.4,0,.2,1) infinite}.half{position:absolute;inset:0;background:var(--s) center/cover;clip-path:inset(0 0 0 50% round 0 8px 8px 0);animation:cutr 6s cubic-bezier(.4,0,.2,1) infinite}
+.nl{position:absolute;left:50%;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:3px;background:#e4577a;transform-origin:top;animation:nldrop 6s ease-in-out infinite}.nl b{position:absolute;left:50%;top:70%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;display:grid;place-items:center;background:#e4577a;color:#fff;font:16px/1 var(--font);animation:snip 6s infinite}
+@keyframes cutl{0%,34%,66%,100%{transform:none}42%,56%{transform:translateX(-14px) rotate(-1deg)}}@keyframes cutr{0%,34%,66%,100%{transform:none}42%,56%{transform:translateX(14px) rotate(1deg)}}@keyframes nldrop{0%{transform:scaleY(0)}14%,90%{transform:none;opacity:1}100%{opacity:0}}@keyframes snip{0%,22%,28%,34%,100%{transform:none}25%,31%{transform:scale(1.3) rotate(-20deg)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;border-radius:12px;animation:flash 4s infinite}@keyframes flash{0%,44%,58%,100%{opacity:0}46%{opacity:.8}}
+.vf svg{width:100%;height:100%}
+.e-head{animation:eh 5s linear infinite}@keyframes eh{to{transform:translateX(250px)}}
+.e-r{animation:er 5s cubic-bezier(.6,0,.2,1) infinite}@keyframes er{0%,45%{transform:none}55%,92%{transform:translateX(16px)}100%{transform:none}}
+.d-arr{animation:da 1.8s ease-in infinite}@keyframes da{0%{transform:translateY(-34px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.d-bar{transform-origin:70px 0;animation:db 3.6s ease-in-out infinite}@keyframes db{0%{transform:scaleX(0)}75%,100%{transform:scaleX(1)}}
+.d-f{animation:df 3.6s steps(1) infinite}@keyframes df{0%{opacity:0}75%,100%{opacity:1}}
+@media(max-width:980px){.studio .app:nth-child(n){grid-column:span 6}.studio .app:nth-child(1){grid-column:1/-1}}
+@media(max-width:680px){.studio .app:nth-child(n){grid-column:1/-1}.vf{height:250px}.ph{height:205px}.tablet img{max-height:200px}}
 
-.bug{margin-top:38px;animation:up .6s 1.45s both}
-.bug h2{font:700 clamp(20px,3vw,26px)/1.3 var(--disp);letter-spacing:-.02em;margin:8px 0 16px;display:flex;align-items:center;gap:10px}
-.bug h2 svg{width:22px;height:22px;fill:none;stroke:var(--leaf);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ct{display:grid;gap:12px}
-.c{--c:var(--leaf);position:relative;display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line2);text-decoration:none;overflow:hidden;transition:border-color .2s,transform .2s,box-shadow .2s}
-.c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
-.c:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 18px 40px -26px var(--c)}
-.c .ic{width:48px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--c);color:var(--on,#fff)}
-.c .ic svg{width:24px;height:24px}
-.c .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.c .tx{min-width:0;flex:1}
-.c .lb{display:block;font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
-.c .v{display:block;text-decoration:none;font:700 clamp(16px,2.4vw,19px)/1.35 var(--mono);color:var(--tx);overflow-wrap:anywhere}
-.c .v mark{background:none;color:var(--c)}
-.c small{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--tx2);background:var(--hov);border:1px solid var(--line);padding:2px 8px;border-radius:99px}
-.c .go,.c button{flex:none;font:700 13px var(--font);color:var(--tx2);display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:color .15s,border-color .15s}
-.c button svg{width:15px;height:15px}
-.c:hover .go,.c button:hover{color:var(--tx);border-color:var(--c)}
-.c-mail{--c:var(--leaf);--on:var(--onleaf)}
-.c-x{--c:var(--tx);--on:var(--bg)}
-.c-dc{--c:#5865f2}
-.c-dc .v mark{color:#7f8cff}
-html[data-theme=light] .c-dc .v mark{color:#4752c4}
-.toast{position:fixed;left:50%;bottom:26px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--tx);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:99px;transition:opacity .2s,transform .2s}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:560px){.c{flex-wrap:wrap}.c .tx{flex-basis:calc(100% - 64px)}.c .go,.c button{margin-left:64px}}
+/* ── 2. ARCADE ZONE: 다크 = 밤의 오락실, 라이트 = 한낮의 오락실 ── */
+.z-arcade{--zbg:#0c0f33;--ztx:#fff;--ztx2:#b9bfec;--zc:#ffd60a;--zon:#14142b;--zl:#5660b8;--zhov:#232a6b;--zcard:#181d52;--ink:#04061c;--pop:#ff4fa3;--zr:0px}
+html[data-theme=light] .z-arcade{--zbg:#ffd93b;--ztx:#1a1433;--ztx2:#4b4163;--zc:#d6196f;--zon:#fff;--zl:#1a1433;--zhov:#fff1a8;--zcard:#fffbea;--ink:#1a1433;--pop:#0d8f9c}
+.z-arcade h2,.z-arcade h3{font-family:var(--pix);font-weight:400}.z-arcade .zh p{font-family:Galmuri11,var(--font);font-weight:700}.door.z-arcade p{font-family:Galmuri11,var(--font)}
+section.z-arcade{background:radial-gradient(var(--dot) 2px,transparent 2.5px) 0 0/28px 28px var(--zbg);--dot:#1c2256}html[data-theme=light] section.z-arcade{--dot:#f2c200}
+section.z-arcade .zh h2{font-size:clamp(28px,6vw,76px);line-height:1.15;color:var(--zc);text-shadow:4px 4px 0 var(--ink)}html[data-theme=light] section.z-arcade .zh h2{text-shadow:4px 4px 0 #fff}
+.coin{font:400 14px/1.4 var(--pix);margin-bottom:22px;color:var(--ztx);animation:tally 1.4s steps(1) infinite}
+.cabs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 26px;margin-top:54px}
+.cab{display:flex;flex-direction:column;background:var(--zcard);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.cab .mq{background:var(--nc);color:#fff;padding:14px 16px;border-bottom:4px solid var(--ink);text-shadow:2px 2px 0 #0008}.cab h3{font-size:16px;justify-content:space-between}.cab .mq .ver{color:#fff;text-shadow:none;background:#0009;padding:5px 7px}
+.crt{position:relative;margin:16px 16px 0;height:220px;overflow:hidden;background:#05060f;border:4px solid var(--ink);border-radius:16px/12px}
+.crt>img{width:100%;height:100%;object-fit:cover;object-position:0 0}.crt>svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.2) 2px 4px)}
+.crt .ico{position:absolute;right:44px;bottom:14px;z-index:1}
+.deck{display:flex;align-items:center;gap:12px;margin:0 16px;padding:12px 14px;background:var(--ink)}
+.stick{position:relative;width:36px;height:10px;margin-top:22px;background:#4b5080}.stick::after{content:"";position:absolute;left:11px;bottom:24px;width:14px;height:14px;background:var(--pop);transform-origin:50% 30px;animation:stick 2.4s steps(1) infinite}.stick::before{content:"";position:absolute;left:16px;bottom:8px;width:4px;height:20px;background:#c9cde6;transform-origin:50% 100%;animation:stick 2.4s steps(1) infinite}
+@keyframes stick{0%,50%{transform:none}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+.deck b{width:16px;height:16px;border-radius:50%;background:var(--c)}.deck b:nth-of-type(1){margin-left:auto}.cab:hover .deck b{animation:press .5s steps(1) infinite;animation-delay:var(--w)}@keyframes press{50%{transform:translateY(3px);filter:brightness(1.6)}}
+.cab .body{padding:18px 16px 20px;display:flex;flex-direction:column;gap:9px;flex:1}.cab .btns{margin-top:auto;padding-top:8px}.cab .desc{margin:0}
+.cab.soon .mq{background:var(--ink)}.cab.soon .soon-b{align-self:flex-start;margin-top:auto;font-family:Galmuri11,var(--font)}
+.g-fall{animation:gfall 3s steps(9) infinite}@keyframes gfall{from{transform:translateY(-70px)}to{transform:none}}
+.g-melt{animation:gmelt 3s steps(1) infinite}@keyframes gmelt{88%{opacity:.1}92%{opacity:1}96%{opacity:.1}}
+.g-ball{animation:gball 4s linear infinite}@keyframes gball{0%{transform:translate(0,0)}14%{transform:translate(-44px,-50px)}28%{transform:translate(14px,-66px)}42%{transform:translate(48px,-34px)}56%{transform:translate(-14px,-28px)}72%{transform:translate(28px,-70px)}100%{transform:translate(0,0)}}
+.g-fl{transform-box:fill-box;transform-origin:0 50%;animation:gfl 2s steps(1) infinite}.g-fr{transform-box:fill-box;transform-origin:100% 50%;animation:gfr 2s steps(1) infinite}@keyframes gfl{0%,90%{transform:rotate(22deg)}92%{transform:rotate(-18deg)}}@keyframes gfr{0%,90%{transform:rotate(-22deg)}92%{transform:rotate(18deg)}}
+.g-lamp{animation:tally 1s steps(1) infinite}.g-n{animation:gn 1.6s linear infinite;animation-delay:var(--w)}@keyframes gn{from{transform:translateY(-20px)}to{transform:translateY(124px)}}
+@media(max-width:1000px){.cabs{grid-template-columns:1fr 1fr}}@media(max-width:660px){.cabs{grid-template-columns:1fr}}
 
-footer{padding:34px 0 44px;color:var(--tx3);font-size:13.5px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{color:var(--tx2)}
-.sitemap{display:flex;flex-wrap:wrap;gap:6px 18px}.sitemap a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600}.sitemap i{width:7px;height:7px;border-radius:50%}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+/* ── 3. PC FIX BUILDING: 다크 = 청사진, 라이트 = 제도지 ── */
+.z-fix{--zbg:#0f2f5c;--ztx:#eef6ff;--ztx2:#b0cbec;--zc:#ff9f43;--zon:#2a1400;--zl:rgba(190,220,255,.45);--zhov:rgba(190,220,255,.12);--zcard:#123768;--grid:rgba(170,210,255,.09);--zr:0px}
+html[data-theme=light] .z-fix{--zbg:#f2f6fa;--ztx:#10386e;--ztx2:#47648a;--zc:#b84c00;--zon:#fff;--zl:rgba(16,56,110,.42);--zhov:rgba(16,56,110,.07);--zcard:#fff;--grid:rgba(16,56,110,.08)}
+.z-fix h2,.z-fix h3,.z-fix .no{font-family:"Barlow Condensed","IBM Plex Sans KR",var(--font);font-weight:700;letter-spacing:0}.z-fix .zh p,.door.z-fix p{font-family:"IBM Plex Sans KR",var(--font)}
+.z-fix{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--zbg)}
+.roof{display:block;width:100%;height:112px;margin-top:34px;overflow:visible}.roof *{fill:none;stroke:var(--ztx);stroke-width:2;vector-effect:non-scaling-stroke}.roof .cr{animation:crane 7s ease-in-out infinite}@keyframes crane{0%,100%{transform:none}50%{transform:translateX(-130px)}}
+.bldg{position:relative;border:2px solid var(--ztx);border-bottom:0;padding-left:84px;background:var(--zcard)}
+.shaft{position:absolute;left:0;top:0;bottom:0;width:84px;border-right:2px solid var(--ztx);background:linear-gradient(90deg,transparent 41px,var(--zl) 41px 43px,transparent 43px)}
+.car{position:absolute;left:16px;top:0;width:52px;height:64px;background:var(--zc);color:var(--zon);display:grid;place-items:center;font:700 24px/1 "Barlow Condensed",var(--font);transform:translateY(var(--y,30px));transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.flr{display:grid;grid-template-columns:48px 1fr 236px 172px;gap:26px;align-items:center;padding:26px 26px 26px 22px;border-bottom:2px solid var(--ztx)}
+.flr .no{font-size:40px;line-height:1}.flr h3{font-size:30px}.flr .one{margin-top:3px}
+.flr .shot{border:2px solid var(--zl);height:158px;overflow:hidden}.flr .shot img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.flr .btns{flex-direction:column}.flr .btn{justify-content:center}.flr .t{display:flex;gap:18px;align-items:flex-start}.flr .plat{display:block;margin-top:8px}
+.haz{height:20px;background:repeating-linear-gradient(-45deg,var(--zc) 0 16px,#1c1c1c 16px 32px)}
+@media(max-width:1080px){.flr{grid-template-columns:56px 1fr 180px;gap:18px}.flr .btns{grid-column:2/-1;flex-direction:row}}
+@media(max-width:680px){.bldg{padding-left:34px}.shaft{width:34px;background:linear-gradient(90deg,transparent 15px,var(--zl) 15px 17px,transparent 17px)}.car{left:4px;width:24px;height:34px;font-size:15px}.flr{grid-template-columns:1fr;padding:22px 16px;gap:14px}.flr .no{font-size:26px}.flr .btns{grid-column:auto}.flr .t{gap:14px}.roof{height:80px}}
+
+/* ── 4. Connect mix: 두 색이 섞이고, 카드 사이로 신호가 흐른다 ── */
+.z-mix{--zbg:#0a2526;--ztx:#effbf6;--ztx2:#a9cfc6;--zc:#5ff0c0;--zon:#04261c;--zl:rgba(150,240,215,.34);--zhov:rgba(150,240,215,.12);--zcard:#123536;--m1:#0f7f78;--m2:#a8432f;--zr:99px}
+html[data-theme=light] .z-mix{--zbg:#dff5ec;--ztx:#0b3331;--ztx2:#3a635e;--zc:#0a7466;--zon:#fff;--zl:rgba(11,51,49,.28);--zhov:rgba(11,51,49,.07);--zcard:#fff;--m1:#8be3cf;--m2:#ffb39c}
+.z-mix h2,.z-mix .zh p{font-family:Jua,var(--font);font-weight:400}
+section.z-mix{overflow:clip}
+.blob{position:absolute;z-index:-1;width:min(720px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--b),transparent 66%);opacity:.75}
+.b1{--b:var(--m1);left:-8%;top:-6%;animation:mixa 16s ease-in-out infinite alternate}.b2{--b:var(--m2);right:-8%;top:4%;animation:mixb 16s ease-in-out infinite alternate}@keyframes mixa{to{transform:translate(28vw,120px)}}@keyframes mixb{to{transform:translate(-28vw,260px)}}
+.patch{margin-top:38px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.patch p{flex-basis:100%;font-weight:700}
+.patch button{font:700 15px/1 var(--font);min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--zl);background:var(--zcard);color:var(--ztx);cursor:pointer}.patch button:hover{border-color:var(--zc)}.patch button[aria-pressed=true]{background:var(--zc);border-color:var(--zc);color:var(--zon)}
+.patch output{flex-basis:100%;min-height:1.6em;color:var(--ztx2);font-weight:600}
+.net{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:26px}
+.net>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.net path{fill:none;stroke:var(--zl);stroke-width:4;stroke-linecap:round}.net path.s{stroke:var(--zc);stroke-width:5;stroke-dasharray:2 22;animation:sig 1.1s linear infinite}@keyframes sig{to{stroke-dashoffset:-24}}
+.node{background:var(--zcard);border-radius:30px;padding:24px;display:flex;flex-direction:column;gap:11px;transition:opacity .25s}.node.dim{opacity:.38}.node.dim:focus-within,.node.dim:hover{opacity:1}
+.node .hd{display:flex;gap:14px;align-items:center;min-height:62px}.node h3{font-size:22px}.node .shot{border-radius:18px;overflow:hidden;height:168px}.node .shot img{width:100%;height:100%;object-fit:cover;object-position:0 0}.node .shot.fit img{object-fit:contain;object-position:50%}.node .shot.fit{background:#0b110e;padding:10px}
+.node .desc{margin:0}.node .btns{margin-top:auto;padding-top:6px}
+.t-clano .nw-ic{animation:ringshake 3s ease-in-out infinite;transform-origin:50% 10%}@keyframes ringshake{0%,60%,100%{rotate:0deg}64%{rotate:14deg}68%{rotate:-12deg}72%{rotate:9deg}76%{rotate:-6deg}80%{rotate:0deg}}
+.t-clano .nw-ic::after{inset:0;border-radius:12px;border:2px solid var(--nc);animation:nwPing2 3s ease-out infinite}@keyframes nwPing2{0%,60%{opacity:0;transform:scale(1)}64%{opacity:.9}90%,100%{opacity:0;transform:scale(1.5)}}
+@media(max-width:1080px){.net{grid-template-columns:1fr 1fr;gap:44px}}@media(max-width:680px){.net{grid-template-columns:1fr;gap:38px}}
+
+/* 문 안의 장면 */
+.sc .ap{transform-box:fill-box;transform-origin:center;animation:apr 9s linear infinite}@keyframes apr{to{transform:rotate(360deg)}}
+.sc .hop{animation:hop 1.2s steps(4) infinite}@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-26px)}}
+.sc .cn{animation:cn 1.2s steps(1) infinite;animation-delay:var(--w)}@keyframes cn{50%{opacity:0}}
+.sc .win{animation:win 5s steps(1) infinite;animation-delay:var(--w)}@keyframes win{0%,100%{opacity:.18}40%{opacity:1}}
+.sc .ma{animation:ma 5s ease-in-out infinite alternate}.sc .mb{animation:mb 5s ease-in-out infinite alternate}@keyframes ma{to{transform:translateX(26px)}}@keyframes mb{to{transform:translateX(-26px)}}
+
+/* 아래쪽 (기본 화면 색) */
+.plain{padding:84px 0 0}.plain .wrap>h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.02em}
+.pairs{margin-top:26px;border-top:1px solid var(--line)}.pairs>div{display:grid;grid-template-columns:96px 260px 1fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.pairs .ic{display:flex}.pairs .ic img{width:44px;height:44px}.pairs .ic img+img{margin-left:-8px}.pairs h3{font-size:18px}.pairs p{color:var(--tx2);max-width:62ch}
+@media(max-width:760px){.pairs>div{grid-template-columns:1fr;gap:8px}}
+.help{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:26px}.help h3{font-size:18px;margin-bottom:6px}.help p{color:var(--tx2);font-size:15px}@media(max-width:820px){.help{grid-template-columns:1fr;gap:24px}}
+footer{margin-top:84px;border-top:1px solid var(--line);padding:44px 0 56px;font-size:14px;color:var(--tx2)}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:34px}.map b{display:block;color:var(--tx);margin-bottom:8px}.map a{display:block;text-decoration:none;padding:4px 0}.map a:hover{color:var(--tx);text-decoration:underline}@media(max-width:760px){.map{grid-template-columns:1fr 1fr}}
+.fine{display:flex;flex-wrap:wrap;gap:8px 24px}.fine button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+
+/* 들어올 때: 네 구역의 셔터가 엇갈려 열린다 */
+#intro{position:fixed;inset:0;z-index:100;display:none;cursor:pointer}.intro-on #intro{display:flex}.intro-on{overflow:hidden}
+#intro i{flex:1;background:var(--zbg);animation:sh .7s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(.85s + var(--i)*.09s)}#intro i:nth-child(even){--to:100%}@keyframes sh{to{transform:translateY(var(--to,-100%))}}
+#intro b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(34px,8vw,96px);font-weight:800;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 18px #0006;animation:io .3s .85s forwards}@keyframes io{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none!important}.fx{display:none}.d-f,.g-fall{opacity:1}}
+/* 앱별 아이콘 애니메이션 (아이콘 자체 + ::before/::after 장식) */
+.a-nw .nw-ic::before,.a-nw .nw-ic::after{content:"";position:absolute;pointer-events:none}
+/* LauncherNow: 로켓이 떠오르며 불꽃 */
+.t-launch .nw-ic{animation:nwLaunch 2.6s ease-in-out infinite}@keyframes nwLaunch{0%,100%{transform:none}35%{transform:translateY(-7px)}42%{transform:translate(-1px,-7px)}48%{transform:translate(1px,-7px)}60%{transform:translateY(-2px)}}
+.t-launch .nw-ic::after{left:50%;top:100%;width:12px;height:14px;margin-left:-6px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:radial-gradient(ellipse at 50% 20%,#fff,#ffd166 35%,#ff7a3d 65%,transparent 72%);transform-origin:50% 0;animation:nwFlame 2.6s ease-in-out infinite}
+@keyframes nwFlame{0%,15%,75%,100%{opacity:0;transform:scaleY(.3)}35%,55%{opacity:1;transform:scaleY(1.15)}45%{opacity:.85;transform:scaleY(.8)}}
+/* StoraNow: 드라이브를 쓸고 가는 반짝임 (정리) */
+.t-stora .nw-ic{overflow:hidden;border-radius:12px}
+.t-stora .nw-ic::after{inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);animation:nwSweep 3s ease-in-out infinite}
+@keyframes nwSweep{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+/* MemNow: 메모리 칩이 숨 쉬듯 · 바깥으로 퍼지는 신호 */
+.t-mem .nw-ic{animation:nwBeat 1.6s ease-in-out infinite}@keyframes nwBeat{0%,100%{transform:none}15%{transform:scale(1.07)}30%{transform:none}45%{transform:scale(1.04)}}
+.t-mem .nw-ic::after{inset:0;border-radius:13px;border:2px solid var(--nc);animation:nwPing 1.6s ease-out infinite}
+@keyframes nwPing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45)}}
+/* QSetNow: 설정이 끝나면 체크 표시 */
+.t-qset .nw-ic{animation:nwTick 2.8s ease-in-out infinite}@keyframes nwTick{0%,45%,100%{transform:none}50%{transform:rotate(-6deg)}56%{transform:rotate(4deg)}62%{transform:none}}
+.t-qset .nw-ic::after{right:-7px;bottom:-7px;width:22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231DB3A0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 4px 10px rgba(0,0,0,.4);transform:scale(0);animation:nwPop 2.8s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes nwPop{0%,45%{transform:scale(0)}55%,88%{transform:scale(1)}100%{transform:scale(0)}}
+/* ZipNow: 꾹 눌러 압축했다가 풀기 */
+.t-zip .nw-ic{animation:nwZip 2.2s cubic-bezier(.5,0,.3,1.4) infinite;transform-origin:50% 100%}@keyframes nwZip{0%,55%,100%{transform:none}20%,35%{transform:scale(1.1,.72)}}
+.t-zip .nw-ic::after{left:-4px;right:-4px;top:-9px;height:3px;border-radius:3px;background:var(--nc);opacity:0;animation:nwPress 2.2s cubic-bezier(.5,0,.3,1.4) infinite}
+@keyframes nwPress{0%,55%,100%{opacity:0;transform:translateY(-6px)}20%,35%{opacity:1;transform:translateY(14px)}}
+/* ServerNow: 서버 표시등 깜빡임 */
+.t-server .nw-ic::before,.t-server .nw-ic::after{left:30px;width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:nwLed 1.1s steps(1) infinite}
+.t-server .nw-ic::before{top:15.5px}.t-server .nw-ic::after{top:30.5px;animation-duration:.7s;animation-delay:.3s}
+@keyframes nwLed{0%,100%{opacity:1}50%{opacity:.15}}
+/* ClientNow: 내려받는 화살표가 떨어져 쌓임 */
+.t-client .nw-ic{animation:nwLand 1.8s ease-in infinite}@keyframes nwLand{0%,70%,100%{transform:none}78%{transform:translateY(2px) scale(1.03,.97)}86%{transform:none}}
+.t-client .nw-ic::after{left:50%;top:-14px;width:8px;height:8px;margin-left:-4px;border-radius:2px;background:#fff;box-shadow:0 0 8px var(--nc);animation:nwDrop 1.8s ease-in infinite}
+@keyframes nwDrop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}70%{opacity:1;transform:translateY(28px) scale(.7)}76%,100%{opacity:0;transform:translateY(30px) scale(.3)}}
+/* RemoteNow: 손가락으로 톡 (터치 물결) */
+.t-remote .nw-ic::before{right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.4);animation:nwTap 2s ease-in-out infinite}
+.t-remote .nw-ic::after{right:-14px;bottom:-14px;width:36px;height:36px;border-radius:50%;border:2px solid #fff;animation:nwRip 2s ease-out infinite}
+@keyframes nwTap{0%,100%{transform:translate(6px,6px) scale(.9);opacity:0}25%{opacity:1;transform:none}35%{transform:scale(.8)}45%{transform:none}70%{opacity:1}85%{opacity:0}}
+@keyframes nwRip{0%,33%{opacity:0;transform:scale(.3)}36%{opacity:.9}70%,100%{opacity:0;transform:scale(1.3)}}
+/* AlarmNow: 시계가 울리며 흔들림 · 소리 물결 */
+.t-alarm .nw-ic{transform-origin:50% 15%;animation:nwRing 2.4s ease-in-out infinite}
+@keyframes nwRing{0%,50%,100%{rotate:0deg}54%{rotate:13deg}58%{rotate:-12deg}62%{rotate:10deg}66%{rotate:-8deg}70%{rotate:5deg}74%{rotate:0deg}}
+.t-alarm .nw-ic::before,.t-alarm .nw-ic::after{top:6px;width:14px;height:40px;border:3px solid var(--nc);border-radius:50%;opacity:0;animation:nwWave 2.4s ease-out infinite}
+.t-alarm .nw-ic::before{left:-14px;border-right-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+.t-alarm .nw-ic::after{right:-14px;border-left-color:transparent;border-top-color:transparent;border-bottom-color:transparent}
+@keyframes nwWave{0%,50%{opacity:0;transform:scale(.6)}58%{opacity:1}78%,100%{opacity:0;transform:scale(1.25)}}
+/* NetNow: 방패 위를 훑는 검사선 */
+.t-net .nw-ic{overflow:hidden;border-radius:12px;animation:nwGuard 2.6s ease-in-out infinite}@keyframes nwGuard{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}50%{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--nc) 80%,transparent))}}
+.t-net .nw-ic::after{left:0;right:0;top:0;height:3px;background:#eaffc2;box-shadow:0 0 10px 3px rgba(190,255,120,.7);animation:nwScan 2.6s ease-in-out infinite}
+@keyframes nwScan{0%{transform:translateY(-4px);opacity:0}10%{opacity:1}50%{transform:translateY(52px);opacity:1}55%,100%{transform:translateY(52px);opacity:0}}
+/* ControlNow: 버튼을 누르면 진동 */
+.t-pad .nw-ic{animation:nwRumble 2.4s linear infinite}
+@keyframes nwRumble{0%,55%,100%{transform:none}58%{transform:translate(-2px,1px) rotate(-2deg)}61%{transform:translate(2px,-1px) rotate(2deg)}64%{transform:translate(-2px,0) rotate(-1deg)}67%{transform:translate(2px,1px) rotate(1deg)}70%{transform:translate(-1px,-1px)}73%{transform:none}}
+.t-pad .nw-ic::after{inset:-6px;border-radius:16px;border:2px solid var(--nc);opacity:0;animation:nwBuzz 2.4s ease-out infinite}
+@keyframes nwBuzz{0%,55%{opacity:0;transform:scale(.9)}60%{opacity:.9}80%,100%{opacity:0;transform:scale(1.2)}}
+/* NoVRC: 켜지려다 바로 꺼짐 */
+.t-novrc .nw-ic{animation:nwNo 2.6s ease-in-out infinite}
+@keyframes nwNo{0%,30%,100%{transform:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}34%{transform:translateX(-5px)}40%{transform:translateX(5px)}46%{transform:translateX(-4px)}52%{transform:translateX(3px)}58%{transform:none}62%,80%{filter:grayscale(1) brightness(.6) drop-shadow(0 10px 18px rgba(0,0,0,.55))}}
+.t-novrc .nw-ic::after{left:-4px;right:-4px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#fff;box-shadow:0 0 8px #E03A4A;transform:rotate(-40deg) scaleX(0);animation:nwCut 2.6s ease-in-out infinite}
+@keyframes nwCut{0%,55%{transform:rotate(-40deg) scaleX(0)}62%,82%{transform:rotate(-40deg) scaleX(1)}90%,100%{transform:rotate(-40deg) scaleX(0);opacity:0}}
+/* TaskNow: 배터리가 차오르며 빛남 */
+.t-task .nw-ic{animation:nwCharge 2.4s ease-in-out infinite}@keyframes nwCharge{0%,100%{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}55%{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--nc) 85%,transparent))}}
+.t-task .nw-ic::after{left:39%;width:22%;bottom:25%;height:30%;border-radius:3px;background:#fff;transform-origin:50% 100%;transform:scaleY(0);opacity:0;animation:nwLevel 2.4s ease-in-out infinite}
+@keyframes nwLevel{0%{transform:scaleY(0);opacity:0}12%{opacity:.85}60%{transform:scaleY(1);opacity:.85}80%,100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.t-task .nw-ic,.t-task .nw-ic::after{animation:none}}
+/* GOptiNow: 엔진 회전수처럼 아이콘이 떨리며 빛나고, 아래 막대가 차올랐다 되돌아감 */
+.t-gopti .nw-ic{animation:nwRev 2.8s ease-in-out infinite}@keyframes nwRev{0%,100%{transform:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}40%{transform:rotate(-3deg) scale(1.04)}46%{transform:rotate(2deg) scale(1.05)}52%{transform:rotate(-1deg) scale(1.05);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--nc) 90%,transparent))}70%{transform:none}}
+.t-gopti .fx::before{width:0;left:0;animation:nwGo 2.8s ease-in-out infinite}@keyframes nwGo{0%{width:0}50%,62%{width:100%}100%{width:0}}
+@media (prefers-reduced-motion:reduce){.t-gopti .nw-ic,.t-gopti .fx::before{animation:none}}
+/* PlayNow: 콘솔 홈에서 포커스가 칸을 옮기듯 아이콘이 한 칸씩 톡 · 톡 이동하고, 아래 막대도 세 칸 단위로 끊어 이동 */
+.t-play .nw-ic{animation:nwHop 3.6s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes nwHop{0%,18%{transform:none}24%,42%{transform:translateX(12px) scale(1.08)}48%,66%{transform:translateX(24px)}74%,100%{transform:none}}
+.t-play .fx::before{width:33.4%;left:0;animation:nwStep 3.6s steps(1) infinite}@keyframes nwStep{0%{left:0}25%{left:33.3%}50%{left:66.6%}75%,100%{left:0}}
+@media (prefers-reduced-motion:reduce){.t-play .nw-ic,.t-play .fx::before{animation:none}}
+/* ShareNow: 아이콘이 주고받듯 좌우로 오가고, 아래 막대가 왼→오 · 오→왼 으로 번갈아 흐름 */
+.t-share .nw-ic{animation:nwSwap 3s cubic-bezier(.5,0,.3,1) infinite}@keyframes nwSwap{0%,100%{transform:none}25%{transform:translateX(10px) rotate(4deg)}50%{transform:none}75%{transform:translateX(-10px) rotate(-4deg)}}
+.t-share .fx::before{width:30%;left:0;animation:nwPing 3s cubic-bezier(.5,0,.3,1) infinite}@keyframes nwPing{0%,100%{left:0}50%{left:70%}}
+@media (prefers-reduced-motion:reduce){.t-share .nw-ic,.t-share .fx::before{animation:none}}
+/* MapNow: 아이콘이 오른쪽으로 '휙' 날아가 사라졌다가 왼쪽에서 다시 나타나고, 아래 막대가 빠르게 차오름 (여러 줄로 동시에 옮기듯 두 번) */
+.t-map .nw-ic{animation:nwDash 2.6s cubic-bezier(.7,0,.25,1) infinite}@keyframes nwDash{0%,28%{transform:none;opacity:1}50%{transform:translateX(56px) skewX(-12deg);opacity:0}51%{transform:translateX(-40px);opacity:0}72%,100%{transform:none;opacity:1}}
+.t-map .fx::before{width:100%;left:0;transform-origin:0 50%;animation:nwFill 1.3s cubic-bezier(.5,0,.2,1) infinite}@keyframes nwFill{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.t-map .nw-ic,.t-map .fx::before{animation:none}}
+/* PinbNow: 아이콘이 공처럼 떨어져 두 플리퍼에 맞고 튀어 오름. 맞는 순간 플리퍼가 들리고 등불빛이 번짐 */
+.t-pinb .nw-ic{animation:nwPin 2.2s infinite}@keyframes nwPin{0%,100%{transform:translateY(-16px);animation-timing-function:cubic-bezier(.55,0,.9,.55)}30%{transform:translateY(3px) scale(1.08,.9);filter:drop-shadow(0 0 20px color-mix(in srgb,var(--nc) 90%,transparent));animation-timing-function:cubic-bezier(.1,.5,.4,1)}62%{transform:translate(3px,-26px) rotate(14deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));animation-timing-function:ease-in-out}}
+.t-pinb .ico::before,.t-pinb .ico::after{content:"";position:absolute;bottom:-9px;width:46%;height:6px;border-radius:6px;background:var(--nc)}
+.t-pinb .ico::before{left:0;transform:rotate(16deg);transform-origin:0 50%;animation:nwPinL 2.2s infinite}.t-pinb .ico::after{right:0;transform:rotate(-16deg);transform-origin:100% 50%;animation:nwPinR 2.2s infinite}
+@keyframes nwPinL{0%,27%,46%,100%{transform:rotate(16deg)}32%{transform:rotate(-20deg)}}@keyframes nwPinR{0%,27%,46%,100%{transform:rotate(-16deg)}32%{transform:rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.t-pinb .nw-ic,.t-pinb .ico::before,.t-pinb .ico::after{animation:none}}
+
+/* 소개 페이지: 기본 화면(심플 다크 / 라이트) 그대로, 구역 테마는 문에서만 */
+.me{--zl:var(--line);--zhov:var(--kf-hov);--zr:8px}
+.me>.wrap{padding-top:64px}.me h1{font-size:clamp(46px,9vw,124px);line-height:1.04;font-weight:800;letter-spacing:-.04em}
+.who-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;margin-top:52px}
+.term{background:#0b0d0c;color:#e9efeb;border-radius:14px;padding:30px 32px;font:700 clamp(18px,2vw,24px)/1.7 ui-monospace,"JetBrains Mono",Consolas,monospace}
+.term b{color:#3ddc84}.term .ans{font-size:clamp(34px,4.6vw,60px);line-height:1.25;letter-spacing:-.03em;color:#3ddc84;animation:ans .01s 1.1s both}@keyframes ans{from{visibility:hidden}}
+.ty{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:6ch;animation:ty .6s steps(6) .3s both}@keyframes ty{from{width:0}}
+.caret{display:inline-block;width:.6em;height:1.1em;background:#e9efeb;vertical-align:-.2em;animation:tally 1.1s steps(1) infinite}
+.note{white-space:pre-line;font-size:clamp(20px,2.2vw,28px);line-height:1.6;font-weight:600;letter-spacing:-.01em}.note em{font-style:normal;color:var(--leaf)}
+.ways{margin-top:26px;border-top:1px solid var(--line)}.ways>div{display:grid;grid-template-columns:32px 110px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ways svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}.ways h3{font-size:18px}.ways .v{font-size:clamp(18px,2vw,24px);font-weight:700;text-decoration:none;overflow-wrap:anywhere}.ways a.v:hover{text-decoration:underline;text-underline-offset:5px}
+.ways small{display:block;color:var(--tx2);font-size:14px}.ways .btn{background:none;color:inherit;font-family:inherit;cursor:pointer}.ways .btn:hover{background:var(--zhov)}
+.me .doors{margin-top:26px}.who[aria-current]{color:var(--tx);box-shadow:0 3px 0 var(--leaf)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:11px 18px;border-radius:9px;font-weight:700;font-size:14px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:90}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:820px){.who-g{grid-template-columns:1fr;gap:34px;margin-top:36px}}
+@media(max-width:560px){.me>.wrap{padding-top:40px}.ways>div{grid-template-columns:28px 1fr auto;gap:6px 14px}.ways p{grid-column:2/3;grid-row:2}.ways .btn{grid-row:1/3;grid-column:3}}
+
 /*KIT:CSS*/
-/* ── shared kit: language, app bar, switches, viewer ── */
+/* ── shared kit: language, app bar, switches, viewer, download menu ── */
+a.kdl-m::after{content:"▾";margin-left:6px;font-size:.8em;opacity:.75}
+.kdlm{position:fixed;z-index:300;min-width:250px;max-width:calc(100vw - 16px);padding:6px;border-radius:12px;background:var(--kf-bg,#14161b);color:var(--kf-tx,#b9bec8);border:1px solid var(--kf-line,rgba(255,255,255,.14));box-shadow:0 16px 44px rgba(0,0,0,.38);font:500 14px/1.3 Pretendard,"Pretendard Variable",system-ui,sans-serif;text-align:left;animation:kdlin .14s ease-out}
+.kdlm a{display:block;padding:9px 12px;border-radius:8px;color:inherit;text-decoration:none}
+.kdlm a:hover,.kdlm a:focus-visible{background:var(--kf-hov,rgba(255,255,255,.08));outline:none}
+.kdlm b{display:block;color:var(--kf-hi,#fff);font-weight:650}
+.kdlm small{display:block;margin-top:3px;opacity:.7;font-size:12px;word-break:break-all}
+.kdlm a.all{margin-top:4px;border-top:1px solid var(--kf-line,rgba(255,255,255,.14));border-radius:0 0 8px 8px;font-size:12.5px;opacity:.85}
+@keyframes kdlin{from{opacity:0;transform:translateY(-4px)}}
 html[lang=en] body [lang=ko],html[lang=ko] body [lang=en]{display:none!important}
 html.kgy-tt,html.kgy-tt *,html.kgy-tt *:before,html.kgy-tt *:after{transition:background-color .35s,color .35s,border-color .35s,fill .35s!important}
 .kfam{position:relative;z-index:40;background:var(--kf-bg);color:var(--kf-tx);border-bottom:1px solid var(--kf-line);font:var(--kf-font,500 12.5px/1 Pretendard,"Pretendard Variable",system-ui,sans-serif)}
@@ -143,6 +334,10 @@ html.kgy-tt,html.kgy-tt *,html.kgy-tt *:before,html.kgy-tt *:after{transition:ba
 .kfam i{width:7px;height:7px;border-radius:50%;flex:none}
 .kfam .sep{width:1px;height:14px;background:var(--kf-line);margin:0 6px;flex:none}
 .kfam .ghl{margin-left:auto;opacity:.7}
+.kfam a.kwho{margin-left:auto;color:var(--kf-hi);border:1px solid var(--kf-line);border-radius:99px;padding:5px 11px}
+.kfam a.kwho:hover{background:var(--kf-hov)}
+.kfam a.kwho svg{width:13px;height:13px}
+.kfam a.kwho+.ghl{margin-left:4px}
 .kctl{display:inline-flex;align-items:center;gap:6px;flex:none}
 .kctl button{cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
 .kctl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -195,91 +390,66 @@ nav.top .links a.kon{box-shadow:inset 0 -2px 0 currentColor}
 .kmc .n em{margin-left:auto;font-style:normal;opacity:.5;transition:transform .2s,opacity .2s}
 .kmc:hover .n em{transform:translateX(3px);opacity:1}
 .kmc p{margin:6px 0 0;font-size:13px;line-height:1.45}
+.kfam .kcat{font-size:10.5px;letter-spacing:.06em;opacity:.5;padding:0 2px 0 6px;flex:none}.kmore-c{margin:18px 2px 8px;font-size:12px;letter-spacing:.08em;opacity:.65;font-weight:600}.kmore-h+.kmore-c{margin-top:4px}.kmenu-c{margin:12px 8px 4px;font-size:11px;letter-spacing:.06em;opacity:.5}
 /*/KIT:CSS*/
 </style>
 </head>
-<body data-app="">
-
-<header class="top" id="top"><div class="wrap">
-  <a class="logo" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><g class="sprout"><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9z" fill="var(--leaf)"/><path d="M12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--moss)"/></g></svg><span>NAMU<span class="dot">.</span><span class="lb">LABS</span></span></a>
-  <nav aria-label="Projects" data-kmenu>
-    <a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a>
-    <a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a>
-    <a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a>
-    <a class="who" href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
-    <a class="t" href="https://github.com/kgy9948">GitHub</a>
-  </nav>
+<body>
+<!-- 이 파일은 tools/build_main.py 가 만듭니다. 내용은 tools/main/whoami.html 을 고치고 다시 만드세요. -->
+<a class="skiplink" href="#main"><span lang="ko">본문으로 건너뛰기</span><span lang="en">Skip to content</span></a>
+<nav class="top" aria-label="NAMU.LABS"><div class="wrap">
+  <a class="logo" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" stroke="var(--bark)" stroke-width="2.4" stroke-linecap="round"/><path d="M12 13.5C6.5 13.5 4.5 9 5.2 4.5c4.8 0 7.4 3.4 6.8 9zM12 12c.7-4.8 3.4-7.4 7.4-7.4.8 4.2-1.6 8.2-7.4 7.4z" fill="var(--leaf)"/></svg><span>NAMU<b>.LABS</b></span></a>
+  <div class="links" data-kmenu><a href="../#rec" style="--zc:#ff5a4a">Recording LABS</a><a href="../#arcade" style="--zc:#e8b900">ARCADE ZONE</a><a href="../#fix" style="--zc:#4d8fdd">PC FIX BUILDING</a><a href="../#mix" style="--zc:#1fb596">Connect mix</a><a href="../#support" style="--zc:var(--leaf)"><span lang="ko">후원 · 문의</span><span lang="en">Support</span></a></div>
+  <a class="who" href="./" aria-current="page"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
   <!--KIT:CTL--><div class="kctl"><button type="button" class="th" data-kctl="theme" aria-label="Theme"><svg class="ti ti-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg><svg class="ti ti-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span class="tl"></span></button><button type="button" class="lg" data-kctl="lang" aria-label="Language"><b class="lk">KO</b><b class="le">EN</b></button><button type="button" class="mn" data-kctl="menu" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><!--/KIT:CTL-->
-</div></header>
-
-<main><div class="wrap who-in">
-  <div class="kick">WhoAmI</div>
-  <h1><span lang="ko">이 사람은<br><em>누구인가요?</em></span><span lang="en">Who<em>AmI</em></span></h1>
-
-  <div class="term" aria-label="whoami: kgy9948">
-    <div class="term-h"><i></i><i></i><i></i><span>~/namu.labs</span></div>
-    <div class="term-b"><span class="pr">$</span> <span class="cmd">whoami</span><br><span class="out">kgy9948</span> <span class="pr">$</span> <span class="caret"></span></div>
-  </div>
-
-  <p class="note" lang="ko">내가 만들고 싶은게 있다면 아이디어를 짜서 AI한테 던집니다.
-그게 끝이에요. 제 아이디어는 언제든지 생각나면 바로 노-뜨에 적습미다.
+</div></nav>
+<main id="main" class="me">
+<div class="wrap">
+  <h1><span lang="ko">이 사람은<br>누구인가요?</span><span lang="en">WhoAmI</span></h1>
+  <div class="who-g">
+    <div class="term" role="img" aria-label="whoami: kgy9948"><p><b>$</b> <span class="ty">whoami</span></p><p class="ans">kgy9948</p><p><b>$</b> <i class="caret"></i></p></div>
+    <p class="note" lang="ko">내가 만들고 싶은게 있다면 아이디어를 짜서 AI한테 던집니다.
+그게 끝이에요. 제 아이디어는 언제든지 생각나면 바로 <span style="white-space:nowrap">노-뜨에</span> 적습미다.
 감자합니다..</p>
-  <p class="note" lang="en">i make apps when i got <em>some</em> ideas with AI.
+    <p class="note" lang="en">i make apps when i got <em>some</em> ideas with AI.
 that's all. when i got some ideas, i wrote <b>EVERYTHING</b>.
 TH4NKS.</p>
-
-  <section class="bug" aria-labelledby="bug-h">
-    <div class="kick">Bug report</div>
-    <h2 id="bug-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z"/><path d="M12 9v9M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2M9.5 5.5 8 4M14.5 5.5 16 4"/></svg><span lang="ko">버그 리포트는 다음을 이용해주세요.</span><span lang="en">Bug reports to here.</span></h2>
-    <div class="ct">
-      <div class="c c-mail">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
-        <span class="tx"><span class="lb">Email</span><a class="v" href="mailto:kgy9948@naver.com"><mark>kgy9948</mark>@naver.com</a><small><span lang="ko">잘 안봄 ㅅㄱ</span><span lang="en">not use... maybe?</span></small></span>
-        <button type="button" data-copy="kgy9948@naver.com"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span lang="ko">복사</span><span lang="en">Copy</span></button>
-      </div>
-      <a class="c c-x" href="https://x.com/daenamu_Labs" target="_blank" rel="noopener">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
-        <span class="tx"><span class="lb">X</span><span class="v"><mark>@</mark>daenamu_Labs</span></span>
-        <span class="go"><span lang="ko">열기</span><span lang="en">Open</span> ↗</span>
-      </a>
-      <div class="c c-dc">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg></span>
-        <span class="tx"><span class="lb">Discord</span><span class="v"><mark>alter_gate</mark></span></span>
-        <button type="button" data-copy="alter_gate"><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span lang="ko">아이디 복사</span><span lang="en">Copy ID</span></button>
-      </div>
-    </div>
-  </section>
-</div></main>
-
+  </div>
+</div>
+<section class="plain" aria-labelledby="bug-h"><div class="wrap">
+  <h2 id="bug-h"><span lang="ko">버그 리포트는 다음을 이용해주세요.</span><span lang="en">Bug reports to here.</span></h2>
+  <div class="ways">
+    <div><svg viewBox="0 0 24 24" aria-hidden="true" class="ln"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><h3>Email</h3><p><a class="v" href="mailto:kgy9948@naver.com">kgy9948@naver.com</a><small><span lang="ko">잘 안봄 ㅅㄱ</span><span lang="en">not use... maybe?</span></small></p><button type="button" class="btn" data-copy="kgy9948@naver.com"><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><h3>X</h3><p><a class="v" href="https://x.com/daenamu_Labs" target="_blank" rel="noopener">@daenamu_Labs</a></p><a class="btn" href="https://x.com/daenamu_Labs" target="_blank" rel="noopener"><span class="sr">X </span><span lang="ko">열기</span><span lang="en">Open</span></a></div>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg><h3>Discord</h3><p><span class="v">alter_gate</span></p><button type="button" class="btn" data-copy="alter_gate"><span lang="ko">아이디 복사</span><span lang="en">Copy ID</span></button></div>
+  </div>
+</div></section>
+<section class="plain" aria-labelledby="made-h"><div class="wrap">
+  <h2 id="made-h"><span lang="ko">이 사람이 만든 앱들</span><span lang="en">Apps by this person</span></h2>
+  <div class="doors">
+<div class="door z z-rec"><svg class="sc" viewBox="0 0 240 220" aria-hidden="true"><circle cx="120" cy="110" r="92" fill="var(--film)"/><circle cx="120" cy="110" r="82" fill="none" stroke="var(--zc)" stroke-width="3"/><g class="ap" fill="none" stroke="var(--zc)" stroke-width="3"><path d="M150.0 110.0L171.0 174.2"/><path d="M135.0 136.0L89.9 186.3"/><path d="M105.0 136.0L38.9 122.0"/><path d="M90.0 110.0L69.0 45.8"/><path d="M105.0 84.0L150.1 33.7"/><path d="M135.0 84.0L201.1 98.0"/><circle cx="120" cy="110" r="30" fill="var(--zc)" fill-opacity=".9"/></g></svg><h2><a href="../#rec">Recording LABS</a></h2><p><span lang="ko">당신의 모든 순간을 담아내고 편집하는 곳</span><span lang="en">Where every moment of yours is captured and edited</span></p><ul><li><a href="../#app-renow" title="ReNow"><img src="../img/icons/renow.svg" alt="ReNow" width="34" height="34"></a></li><li><a href="../#app-decknow" title="DeckNow"><img src="../img/icons/decknow.svg" alt="DeckNow" width="34" height="34"></a></li><li><a href="../#app-realcam" title="RealCam"><img src="../img/icons/realcam.svg" alt="RealCam" width="34" height="34"></a></li><li><a href="../#app-editnow" title="EditNow"><img src="../img/icons/editnow.svg" alt="EditNow" width="34" height="34"></a></li></ul></div>
+<div class="door z z-arcade"><svg class="sc" viewBox="0 0 240 220" aria-hidden="true"><g shape-rendering="crispEdges"><g class="hop"><rect x="95" y="74" width="10" height="10" fill="#2fbf62"/><rect x="105" y="74" width="10" height="10" fill="#2fbf62"/><rect x="125" y="74" width="10" height="10" fill="#2fbf62"/><rect x="135" y="74" width="10" height="10" fill="#2fbf62"/><rect x="85" y="84" width="10" height="10" fill="#2fbf62"/><rect x="95" y="84" width="10" height="10" fill="#2fbf62"/><rect x="105" y="84" width="10" height="10" fill="#2fbf62"/><rect x="115" y="84" width="10" height="10" fill="#2fbf62"/><rect x="125" y="84" width="10" height="10" fill="#2fbf62"/><rect x="135" y="84" width="10" height="10" fill="#2fbf62"/><rect x="145" y="84" width="10" height="10" fill="#2fbf62"/><rect x="95" y="94" width="10" height="10" fill="#2fbf62"/><rect x="105" y="94" width="10" height="10" fill="#2fbf62"/><rect x="115" y="94" width="10" height="10" fill="#2fbf62"/><rect x="125" y="94" width="10" height="10" fill="#2fbf62"/><rect x="135" y="94" width="10" height="10" fill="#2fbf62"/><rect x="115" y="104" width="10" height="10" fill="#c98a4b"/><rect x="85" y="114" width="10" height="10" fill="#ffb35c"/><rect x="95" y="114" width="10" height="10" fill="#ffb35c"/><rect x="105" y="114" width="10" height="10" fill="#ffb35c"/><rect x="115" y="114" width="10" height="10" fill="#ffb35c"/><rect x="125" y="114" width="10" height="10" fill="#ffb35c"/><rect x="135" y="114" width="10" height="10" fill="#ffb35c"/><rect x="145" y="114" width="10" height="10" fill="#ffb35c"/><rect x="85" y="124" width="10" height="10" fill="#ffb35c"/><rect x="95" y="124" width="10" height="10" fill="#ffb35c"/><rect x="105" y="124" width="10" height="10" fill="#14142b"/><rect x="115" y="124" width="10" height="10" fill="#ffb35c"/><rect x="125" y="124" width="10" height="10" fill="#14142b"/><rect x="135" y="124" width="10" height="10" fill="#ffb35c"/><rect x="145" y="124" width="10" height="10" fill="#ffb35c"/><rect x="85" y="134" width="10" height="10" fill="#ffb35c"/><rect x="95" y="134" width="10" height="10" fill="#ffb35c"/><rect x="105" y="134" width="10" height="10" fill="#ffb35c"/><rect x="115" y="134" width="10" height="10" fill="#ffb35c"/><rect x="125" y="134" width="10" height="10" fill="#ffb35c"/><rect x="135" y="134" width="10" height="10" fill="#ffb35c"/><rect x="145" y="134" width="10" height="10" fill="#ffb35c"/><rect x="95" y="144" width="10" height="10" fill="#ffb35c"/><rect x="105" y="144" width="10" height="10" fill="#ffb35c"/><rect x="125" y="144" width="10" height="10" fill="#ffb35c"/><rect x="135" y="144" width="10" height="10" fill="#ffb35c"/></g><rect x="0" y="162" width="240" height="8" fill="var(--ink)"/><g class="cn" style="--w:-0.0s"><rect x="24" y="96" width="14" height="20" fill="var(--zc)"/></g><g class="cn" style="--w:-0.3s"><rect x="46" y="96" width="14" height="20" fill="var(--zc)"/></g><g class="cn" style="--w:-0.6s"><rect x="184" y="96" width="14" height="20" fill="var(--zc)"/></g><g class="cn" style="--w:-0.8999999999999999s"><rect x="206" y="96" width="14" height="20" fill="var(--zc)"/></g></g></svg><h2><a href="../#arcade">ARCADE ZONE</a></h2><p><span lang="ko">심심한 당신을 채워줄 오락실</span><span lang="en">An arcade to fill your idle hours</span></p><ul><li><a href="../#app-playnow" title="PlayNow"><img src="../img/icons/playnow.svg" alt="PlayNow" width="34" height="34"></a></li><li><a href="../#app-controlnow" title="ControlNow"><img src="../img/icons/controlnow.svg" alt="ControlNow" width="34" height="34"></a></li><li><a href="../#app-novrc" title="NoVRC"><img src="../img/icons/novrc.svg" alt="NoVRC" width="34" height="34"></a></li><li><a href="../#app-pinbnow" title="PinbNow"><img src="../img/icons/pinbnow.svg" alt="PinbNow" width="34" height="34"></a></li></ul></div>
+<div class="door z z-fix"><svg class="sc" viewBox="0 0 240 220" aria-hidden="true"><g fill="none" stroke="var(--ztx)" stroke-width="2"><path d="M60 200V40H180V200M40 200H200M74 40V24h34v16M150 40V10M150 12h34M150 26l12-14M178 12v12"/></g><rect class="win" style="--w:0.00s" x="76" y="58" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-2.94s" x="110" y="58" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-0.84s" x="144" y="58" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-3.78s" x="76" y="92" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-1.68s" x="110" y="92" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-4.62s" x="144" y="92" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-2.52s" x="76" y="126" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-0.42s" x="110" y="126" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-3.36s" x="144" y="126" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-1.26s" x="76" y="160" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-4.20s" x="110" y="160" width="20" height="20" fill="var(--zc)"/><rect class="win" style="--w:-2.10s" x="144" y="160" width="20" height="20" fill="var(--zc)"/></svg><h2><a href="../#fix">PC FIX BUILDING</a></h2><p><span lang="ko">컴퓨터를 고치고, 만들어내다</span><span lang="en">Fixing computers, and building them</span></p><ul><li><a href="../#app-storanow" title="StoraNow"><img src="../img/icons/storanow.svg" alt="StoraNow" width="34" height="34"></a></li><li><a href="../#app-memnow" title="MemNow"><img src="../img/icons/memnow.svg" alt="MemNow" width="34" height="34"></a></li><li><a href="../#app-netnow" title="NetNow"><img src="../img/icons/netnow.svg" alt="NetNow" width="34" height="34"></a></li><li><a href="../#app-mapnow" title="MapNow"><img src="../img/icons/mapnow.svg" alt="MapNow" width="34" height="34"></a></li><li><a href="../#app-qsetnow" title="QSetNow"><img src="../img/icons/qsetnow.svg" alt="QSetNow" width="34" height="34"></a></li><li><a href="../#app-tasknow" title="TaskNow"><img src="../img/icons/tasknow.svg" alt="TaskNow" width="34" height="34"></a></li><li><a href="../#app-goptinow" title="GOptiNow"><img src="../img/icons/goptinow.svg" alt="GOptiNow" width="34" height="34"></a></li><li><a href="../#app-zipnow" title="ZipNow"><img src="../img/icons/zipnow.svg" alt="ZipNow" width="34" height="34"></a></li><li><a href="../#app-launchernow" title="LauncherNow"><img src="../img/icons/launchernow.svg" alt="LauncherNow" width="34" height="34"></a></li></ul></div>
+<div class="door z z-mix"><svg class="sc" viewBox="0 0 240 220" aria-hidden="true"><circle class="ma" cx="86" cy="110" r="62" fill="var(--m1)"/><circle class="mb" cx="154" cy="110" r="62" fill="var(--m2)" fill-opacity=".75"/><g fill="none" stroke="var(--ztx)" stroke-width="4" stroke-linecap="round"><path d="M86 110C100 70 140 150 154 110"/></g><circle cx="86" cy="110" r="9" fill="var(--ztx)"/><circle cx="154" cy="110" r="9" fill="var(--ztx)"/></svg><h2><a href="../#mix">Connect mix</a></h2><p><span lang="ko">무한한 연결성을 섞은 앱</span><span lang="en">Apps mixed with endless connectivity</span></p><ul><li><a href="../#app-servernow" title="ServerNow"><img src="../img/icons/servernow.svg" alt="ServerNow" width="34" height="34"></a></li><li><a href="../#app-clientnow" title="ClientNow"><img src="../img/icons/clientnow.svg" alt="ClientNow" width="34" height="34"></a></li><li><a href="../#app-sharenow" title="ShareNow"><img src="../img/icons/sharenow.svg" alt="ShareNow" width="34" height="34"></a></li><li><a href="../#app-remotenow" title="RemoteNow"><img src="../img/icons/remotenow.svg" alt="RemoteNow" width="34" height="34"></a></li><li><a href="../#app-clanotinow" title="ClaNotiNow"><img src="../img/icons/clanotinow.svg" alt="ClaNotiNow" width="34" height="34"></a></li><li><a href="../#app-alarmnow" title="AlarmNow"><img src="../img/icons/alarmnow.svg" alt="AlarmNow" width="34" height="34"></a></li></ul></div>
+  </div>
+</div></section>
+</main>
 <footer><div class="wrap">
-  <nav class="sitemap" aria-label="Sites"><a href="https://kgy9948.github.io/ReNow/"><i style="background:var(--renow)"></i>ReNow</a><a href="https://kgy9948.github.io/DeckNow/"><i style="background:var(--deck)"></i>DeckNow</a><a href="https://kgy9948.github.io/RealCam/"><i style="background:var(--cam)"></i>RealCam</a><a href="https://kgy9948.github.io/whoami/"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a><a href="https://github.com/kgy9948">GitHub</a></nav>
-  <div>© 2026 NAMU.LABS (kgy9948)</div>
+  <nav class="map" data-en-aria="Every app" aria-label="모든 앱"><div><b>Recording LABS</b><a href="https://kgy9948.github.io/ReNow/">ReNow</a><a href="https://kgy9948.github.io/DeckNow/">DeckNow</a><a href="https://kgy9948.github.io/RealCam/">RealCam</a><a href="https://kgy9948.github.io/EditNow/">EditNow</a></div><div><b>ARCADE ZONE</b><a href="https://kgy9948.github.io/PlayNow/">PlayNow</a><a href="https://kgy9948.github.io/ControlNow/">ControlNow</a><a href="https://kgy9948.github.io/NoVRC/">NoVRC</a><a href="https://kgy9948.github.io/PinbNow/">PinbNow</a></div><div><b>PC FIX BUILDING</b><a href="https://kgy9948.github.io/StoraNow/">StoraNow</a><a href="https://kgy9948.github.io/MemNow/">MemNow</a><a href="https://kgy9948.github.io/NetNow/">NetNow</a><a href="https://kgy9948.github.io/MapNow/">MapNow</a><a href="https://kgy9948.github.io/QSetNow/">QSetNow</a><a href="https://kgy9948.github.io/TaskNow/">TaskNow</a><a href="https://kgy9948.github.io/GOptiNow/">GOptiNow</a><a href="https://kgy9948.github.io/ZipNow/">ZipNow</a><a href="https://kgy9948.github.io/LauncherNow/">LauncherNow</a></div><div><b>Connect mix</b><a href="https://kgy9948.github.io/ServerNow/">ServerNow</a><a href="https://kgy9948.github.io/ServerNow/client/">ClientNow</a><a href="https://kgy9948.github.io/ShareNow/">ShareNow</a><a href="https://kgy9948.github.io/RemoteNow/">RemoteNow</a><a href="https://kgy9948.github.io/ClaNotiNow/">ClaNotiNow</a><a href="https://kgy9948.github.io/AlarmNow/">AlarmNow</a></div></nav>
+  <div class="fine"><span>© 2026 NAMU.LABS (kgy9948)</span><span><span lang="ko">MIT License (PlayNow Android 앱은 GPL-3.0)</span><span lang="en">MIT License (the PlayNow Android app is GPL-3.0)</span></span><a href="https://github.com/kgy9948">GitHub</a><a href="./"><span lang="ko">이 사람은 누구인가요?</span><span lang="en">WhoAmI</span></a>
+  <span><span lang="ko">Windows · macOS · Android · Xbox 등은 각 소유자의 상표입니다.</span><span lang="en">Windows, macOS, Android, Xbox and others are trademarks of their owners.</span></span></div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<script>window.KIT={"title": ["이 사람은 누구인가요? — NAMU.LABS", "WhoAmI — NAMU.LABS"], "desc": ["NAMU.LABS를 만드는 kgy9948 소개와 버그 리포트 연락처 (이메일 · X · Discord).", "Who makes NAMU.LABS, and where to send bug reports (email, X, Discord)."], "tc": {"dark": "#101113", "light": "#f7f7f8"}};</script>
 <script>
-window.KIT = {
-  title: ['이 사람은 누구인가요? — NAMU.LABS', 'WhoAmI — NAMU.LABS'],
-  desc: ['NAMU.LABS를 만드는 kgy9948 소개와 버그 리포트 연락처 (이메일 · X · Discord).', 'Who makes NAMU.LABS, and where to send bug reports (email, X, Discord).'],
-  tc: { dark: '#06100b', light: '#f2f7f1' }
-};
 (() => {
-  // copy buttons (email, Discord ID)
-  const toast = document.getElementById('toast'); let tt = 0;
+  const d = document, toast = d.getElementById('toast'); let tt = 0;
   const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); };
-  const fallback = v => { const t = document.createElement('textarea'); t.value = v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); return ok; };
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-copy]'); if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    const v = b.dataset.copy, en = document.documentElement.lang === 'en';
-    const done = ok => say(ok ? (en ? 'Copied: ' : '복사됨: ') + v : (en ? 'Copy failed — ' : '복사 실패 — ') + v);
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(() => done(true), () => done(fallback(v)));
-    else done(fallback(v));
-  });
-  // scroll progress along the header, like the main page
-  const top = document.getElementById('top');
-  const sp = () => { const h = document.documentElement.scrollHeight - innerHeight; top.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); };
-  addEventListener('scroll', sp, { passive: true }); sp();
+  const fallback = v => { const t = d.createElement('textarea'); t.value = v; t.style.cssText = 'position:fixed;opacity:0'; d.body.appendChild(t); t.select(); let ok = false; try { ok = d.execCommand('copy'); } catch (e) {} t.remove(); return ok; };
+  d.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (!b) return;
+    const v = b.dataset.copy, en = d.documentElement.lang === 'en', done = ok => { say((ok ? (en ? 'Copied: ' : '복사됨: ') : (en ? 'Copy failed: ' : '복사 실패: ')) + v); b.focus(); };
+    if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(v).then(() => done(true), () => done(fallback(v))); else done(fallback(v)); });
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '80px' }); d.querySelectorAll('.z').forEach(z => io.observe(z));
 })();
 </script>
 <!--KIT:JS--><div class="lbx" id="lbx" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><img alt=""><div class="cap"></div></div>
@@ -320,7 +490,8 @@ window.KIT = {
   const close=()=>{box.classList.remove('open'); d.style.overflow='';};
   box.addEventListener('click',close); addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();</script><script>/* shared kit: mobile menu (site sections + apps), section highlight */(()=>{
-  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]]], cur=(document.body.dataset.app||'');
+  const d=document.documentElement, APPS=[["ReNow", "https://kgy9948.github.io/ReNow/", "#ff3b3b", ["Windows", "Windows"]], ["DeckNow", "https://kgy9948.github.io/DeckNow/", "#8b7bff", ["Windows + Android", "Windows + Android"]], ["RealCam", "https://kgy9948.github.io/RealCam/", "#ff5f1f", ["Android", "Android"]], ["EditNow", "https://kgy9948.github.io/EditNow/", "#e4577a", ["Windows", "Windows"]], ["PlayNow", "https://kgy9948.github.io/PlayNow/", "#E84A9A", ["Windows + Android", "Windows + Android"]], ["ControlNow", "https://kgy9948.github.io/ControlNow/", "#9B4DFF", ["Windows", "Windows"]], ["NoVRC", "https://kgy9948.github.io/NoVRC/", "#E03A4A", ["Windows", "Windows"]], ["PinbNow", "https://kgy9948.github.io/PinbNow/", "#ff8a3c", ["Windows", "Windows"]], ["StoraNow", "https://kgy9948.github.io/StoraNow/", "#F59A12", ["Windows", "Windows"]], ["MemNow", "https://kgy9948.github.io/MemNow/", "#C548D0", ["Windows", "Windows"]], ["NetNow", "https://kgy9948.github.io/NetNow/", "#6CA81C", ["Windows", "Windows"]], ["MapNow", "https://kgy9948.github.io/MapNow/", "#3E6FF2", ["Windows", "Windows"]], ["QSetNow", "https://kgy9948.github.io/QSetNow/", "#1DB3A0", ["Windows", "Windows"]], ["TaskNow", "https://kgy9948.github.io/TaskNow/", "#0FB5D0", ["Android", "Android"]], ["GOptiNow", "https://kgy9948.github.io/GOptiNow/", "#3B4FF0", ["Windows", "Windows"]], ["ZipNow", "https://kgy9948.github.io/ZipNow/", "#E83E74", ["Windows + Android", "Windows + Android"]], ["LauncherNow", "https://kgy9948.github.io/LauncherNow/", "#4F6BFF", ["Windows + Android", "Windows + Android"]], ["ServerNow", "https://kgy9948.github.io/ServerNow/", "#6F83B8", ["Windows + Android", "Windows + Android"]], ["ClientNow", "https://kgy9948.github.io/ServerNow/client/", "#38BBFF", ["Windows + Android", "Windows + Android"]], ["ShareNow", "https://kgy9948.github.io/ShareNow/", "#2F7FEA", ["PC · Android · 웹 · Linux", "PC · Android · Web · Linux"]], ["RemoteNow", "https://kgy9948.github.io/RemoteNow/", "#2E8BFF", ["Windows + Android + 웹", "Windows + Android + Web"]], ["ClaNotiNow", "https://kgy9948.github.io/ClaNotiNow/", "#3cb371", ["Windows + Android", "Windows + Android"]], ["AlarmNow", "https://kgy9948.github.io/AlarmNow/", "#F2A505", ["Windows + Android + 워치", "Windows + Android + watch"]]], KCATS=[["Recording LABS", "Recording LABS", ["ReNow", "DeckNow", "RealCam", "EditNow"]], ["ARCADE ZONE", "ARCADE ZONE", ["PlayNow", "ControlNow", "NoVRC", "PinbNow"]], ["PC FIX BUILDING", "PC FIX BUILDING", ["StoraNow", "MemNow", "NetNow", "MapNow", "QSetNow", "TaskNow", "GOptiNow", "ZipNow", "LauncherNow"]], ["Connect mix", "Connect mix", ["ServerNow", "ClientNow", "ShareNow", "RemoteNow", "ClaNotiNow", "AlarmNow"]]], cur=(document.body.dataset.app||'');
+  (()=>{const me=APPS.find(a=>a[0]===cur); if(!me) return; document.querySelectorAll('.kfam a[href="'+me[1]+'"]').forEach(a=>{a.classList.add('cur');a.setAttribute('aria-current','page');}); document.querySelectorAll('.kmc[href="'+me[1]+'"]').forEach(a=>a.remove()); document.querySelectorAll('.kmore-g').forEach(g=>{if(!g.children.length){g.previousElementSibling&&g.previousElementSibling.remove();g.remove();}});})();
   const links=[...document.querySelectorAll('nav.top .links a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
   if(links.length||document.querySelector('[data-kmenu]')) d.classList.add('kgy-menu');
   const m=document.createElement('div'); m.className='kmenu'; m.id='kmenu';
@@ -329,7 +500,7 @@ window.KIT = {
     +(links.length?'<div class="kmenu-t">'+bi('이 페이지','On this page')+'</div><nav class="kmenu-s">'+links.map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('')+'</nav>':'')
     +'<div class="kmenu-t">NAMU.LABS</div><nav><a href="https://kgy9948.github.io/"><i style="background:currentColor;opacity:.5"></i>'+bi('전체 보기','See everything')+'</a>'
     +'<a href="https://kgy9948.github.io/whoami/"'+(/\/whoami\//.test(location.pathname)?' class="cur" aria-current="page"':'')+'><i style="background:currentColor;opacity:.5"></i>'+bi('이 사람은 누구인가요?','WhoAmI')+'</a>'
-    +APPS.map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')
+    +KCATS.map(([k,e,ns])=>'<div class="kmenu-c">'+bi(k,e)+'</div>'+ns.map(x=>APPS.find(a=>a[0]===x)).filter(Boolean).map(([n,u,c,p])=>`<a href="${u}"${n===cur?' class="cur" aria-current="page"':''}><i style="background:${c}"></i>${n}<small>${bi(p[0],p[1])}</small></a>`).join('')).join('')
     +'<a href="https://github.com/kgy9948'+(cur?'/'+cur:'')+'"><i style="background:currentColor;opacity:.5"></i>GitHub</a></nav></div>';
   document.body.appendChild(m);
   const open=()=>{m.classList.add('open'); d.style.overflow='hidden'; m.querySelector('.kmenu-h button').focus();};
@@ -345,6 +516,37 @@ window.KIT = {
     if(innerHeight+scrollY>=d.scrollHeight-4) on=secs[secs.length-1].id;
     if(on===last) return; last=on; all.forEach(a=>a.classList.toggle('kon',a.getAttribute('href')==='#'+on));};
   addEventListener('scroll',()=>{if(!tk) tk=setTimeout(spy,80);},{passive:true}); spy();
+})();</script><script>window.KDL={"AlarmNow": {"tag_name": "v1.5.0", "html_url": "https://github.com/kgy9948/AlarmNow/releases/tag/v1.5.0", "assets": [{"name": "AlarmNow-1.4.0.apk", "size": 1708356, "browser_download_url": "https://github.com/kgy9948/AlarmNow/releases/download/v1.5.0/AlarmNow-1.4.0.apk"}, {"name": "AlarmNow-1.5.0-Portable.zip", "size": 265469, "browser_download_url": "https://github.com/kgy9948/AlarmNow/releases/download/v1.5.0/AlarmNow-1.5.0-Portable.zip"}, {"name": "AlarmNow-1.5.0-Setup.exe", "size": 461619, "browser_download_url": "https://github.com/kgy9948/AlarmNow/releases/download/v1.5.0/AlarmNow-1.5.0-Setup.exe"}]}, "ClaNotiNow": {"tag_name": "v1.6.0", "html_url": "https://github.com/kgy9948/ClaNotiNow/releases/tag/v1.6.0", "assets": [{"name": "ClaNotiNow-1.6.0.apk", "size": 1805612, "browser_download_url": "https://github.com/kgy9948/ClaNotiNow/releases/download/v1.6.0/ClaNotiNow-1.6.0.apk"}, {"name": "ClaNotiNow.exe", "size": 49608539, "browser_download_url": "https://github.com/kgy9948/ClaNotiNow/releases/download/v1.6.0/ClaNotiNow.exe"}]}, "ControlNow": {"tag_name": "v1.4.0", "html_url": "https://github.com/kgy9948/ControlNow/releases/tag/v1.4.0", "assets": [{"name": "ControlNow-1.4.0-Portable.zip", "size": 205364, "browser_download_url": "https://github.com/kgy9948/ControlNow/releases/download/v1.4.0/ControlNow-1.4.0-Portable.zip"}, {"name": "ControlNow-1.4.0-Setup.exe", "size": 389990, "browser_download_url": "https://github.com/kgy9948/ControlNow/releases/download/v1.4.0/ControlNow-1.4.0-Setup.exe"}]}, "DeckNow": {"tag_name": "v1.5.0", "html_url": "https://github.com/kgy9948/DeckNow/releases/tag/v1.5.0", "assets": [{"name": "DeckNow-1.5.0-Portable.zip", "size": 68334638, "browser_download_url": "https://github.com/kgy9948/DeckNow/releases/download/v1.5.0/DeckNow-1.5.0-Portable.zip"}, {"name": "DeckNow-1.5.0-Setup.exe", "size": 68984420, "browser_download_url": "https://github.com/kgy9948/DeckNow/releases/download/v1.5.0/DeckNow-1.5.0-Setup.exe"}, {"name": "DeckNow-1.5.0.apk", "size": 3145556, "browser_download_url": "https://github.com/kgy9948/DeckNow/releases/download/v1.5.0/DeckNow-1.5.0.apk"}, {"name": "DeckNow-Band-1.5.0.rpk", "size": 55687, "browser_download_url": "https://github.com/kgy9948/DeckNow/releases/download/v1.5.0/DeckNow-Band-1.5.0.rpk"}, {"name": "DeckNow-Watch-1.5.0.rpk", "size": 44206, "browser_download_url": "https://github.com/kgy9948/DeckNow/releases/download/v1.5.0/DeckNow-Watch-1.5.0.rpk"}, {"name": "DeckNow-Wear-1.5.0.zip", "size": 1246847, "browser_download_url": "https://github.com/kgy9948/DeckNow/releases/download/v1.5.0/DeckNow-Wear-1.5.0.zip"}]}, "EditNow": {"tag_name": "v1.0.0", "html_url": "https://github.com/kgy9948/EditNow/releases/tag/v1.0.0", "assets": [{"name": "EditNow-1.0.0-Portable.zip", "size": 22139264, "browser_download_url": "https://github.com/kgy9948/EditNow/releases/download/v1.0.0/EditNow-1.0.0-Portable.zip"}, {"name": "EditNow-1.0.0-Setup.exe", "size": 22189867, "browser_download_url": "https://github.com/kgy9948/EditNow/releases/download/v1.0.0/EditNow-1.0.0-Setup.exe"}, {"name": "EditNow-ffmpeg-8.1.4-sources.tar.xz", "size": 36858864, "browser_download_url": "https://github.com/kgy9948/EditNow/releases/download/v1.0.0/EditNow-ffmpeg-8.1.4-sources.tar.xz"}]}, "GOptiNow": {"tag_name": "v1.4.0", "html_url": "https://github.com/kgy9948/GOptiNow/releases/tag/v1.4.0", "assets": [{"name": "GOptiNow-1.4.0-Portable.zip", "size": 254923, "browser_download_url": "https://github.com/kgy9948/GOptiNow/releases/download/v1.4.0/GOptiNow-1.4.0-Portable.zip"}, {"name": "GOptiNow-1.4.0-Setup.exe", "size": 435394, "browser_download_url": "https://github.com/kgy9948/GOptiNow/releases/download/v1.4.0/GOptiNow-1.4.0-Setup.exe"}]}, "LauncherNow": {"tag_name": "v1.4.0", "html_url": "https://github.com/kgy9948/LauncherNow/releases/tag/v1.4.0", "assets": [{"name": "LauncherNow-1.4.0-Portable.zip", "size": 359254, "browser_download_url": "https://github.com/kgy9948/LauncherNow/releases/download/v1.4.0/LauncherNow-1.4.0-Portable.zip"}, {"name": "LauncherNow-1.4.0-Setup.exe", "size": 540227, "browser_download_url": "https://github.com/kgy9948/LauncherNow/releases/download/v1.4.0/LauncherNow-1.4.0-Setup.exe"}, {"name": "LauncherNow-1.4.1.apk", "size": 1177119, "browser_download_url": "https://github.com/kgy9948/LauncherNow/releases/download/v1.4.0/LauncherNow-1.4.1.apk"}]}, "MapNow": {"tag_name": "v1.3.0", "html_url": "https://github.com/kgy9948/MapNow/releases/tag/v1.3.0", "assets": [{"name": "MapNow-1.3.0-Portable.zip", "size": 392301, "browser_download_url": "https://github.com/kgy9948/MapNow/releases/download/v1.3.0/MapNow-1.3.0-Portable.zip"}, {"name": "MapNow-1.3.0-Setup.exe", "size": 573299, "browser_download_url": "https://github.com/kgy9948/MapNow/releases/download/v1.3.0/MapNow-1.3.0-Setup.exe"}]}, "MemNow": {"tag_name": "v1.4.0", "html_url": "https://github.com/kgy9948/MemNow/releases/tag/v1.4.0", "assets": [{"name": "MemNow-1.4.0-Portable.zip", "size": 201134, "browser_download_url": "https://github.com/kgy9948/MemNow/releases/download/v1.4.0/MemNow-1.4.0-Portable.zip"}, {"name": "MemNow-1.4.0-Setup.exe", "size": 369516, "browser_download_url": "https://github.com/kgy9948/MemNow/releases/download/v1.4.0/MemNow-1.4.0-Setup.exe"}]}, "NetNow": {"tag_name": "v1.4.0", "html_url": "https://github.com/kgy9948/NetNow/releases/tag/v1.4.0", "assets": [{"name": "NetNow-1.4.0-Portable.zip", "size": 215202, "browser_download_url": "https://github.com/kgy9948/NetNow/releases/download/v1.4.0/NetNow-1.4.0-Portable.zip"}, {"name": "NetNow-1.4.0-Setup.exe", "size": 401809, "browser_download_url": "https://github.com/kgy9948/NetNow/releases/download/v1.4.0/NetNow-1.4.0-Setup.exe"}]}, "NoVRC": {"tag_name": "v1.5.0", "html_url": "https://github.com/kgy9948/NoVRC/releases/tag/v1.5.0", "assets": [{"name": "NoVRC-1.5.0-Portable.zip", "size": 222798, "browser_download_url": "https://github.com/kgy9948/NoVRC/releases/download/v1.5.0/NoVRC-1.5.0-Portable.zip"}, {"name": "NoVRC-1.5.0-Setup.exe", "size": 399692, "browser_download_url": "https://github.com/kgy9948/NoVRC/releases/download/v1.5.0/NoVRC-1.5.0-Setup.exe"}]}, "PinbNow": {"tag_name": "v1.0.0", "html_url": "https://github.com/kgy9948/PinbNow/releases/tag/v1.0.0", "assets": [{"name": "PinbNow-1.0.0-Portable.zip", "size": 277619, "browser_download_url": "https://github.com/kgy9948/PinbNow/releases/download/v1.0.0/PinbNow-1.0.0-Portable.zip"}, {"name": "PinbNow-1.0.0-Setup.exe", "size": 475950, "browser_download_url": "https://github.com/kgy9948/PinbNow/releases/download/v1.0.0/PinbNow-1.0.0-Setup.exe"}]}, "PlayNow": {"tag_name": "v1.14.0", "html_url": "https://github.com/kgy9948/PlayNow/releases/tag/v1.14.0", "assets": [{"name": "PlayNow-1.14.0-Portable.zip", "size": 5487104, "browser_download_url": "https://github.com/kgy9948/PlayNow/releases/download/v1.14.0/PlayNow-1.14.0-Portable.zip"}, {"name": "PlayNow-1.14.0-Setup.exe", "size": 5653008, "browser_download_url": "https://github.com/kgy9948/PlayNow/releases/download/v1.14.0/PlayNow-1.14.0-Setup.exe"}]}, "PlayNowAndroid": {"tag_name": "v0.9.0", "html_url": "https://github.com/kgy9948/PlayNowAndroid/releases/tag/v0.9.0", "assets": [{"name": "PlayNow-0.9.0-arm64-v8a.apk", "size": 45526741, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-0.9.0-arm64-v8a.apk"}, {"name": "PlayNow-0.9.0-armeabi-v7a.apk", "size": 43388639, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-0.9.0-armeabi-v7a.apk"}, {"name": "PlayNow-0.9.0-x86.apk", "size": 53857975, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-0.9.0-x86.apk"}, {"name": "PlayNow-0.9.0-x86_64.apk", "size": 60243654, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-0.9.0-x86_64.apk"}, {"name": "PlayNow-AllTimes-0.9.0-arm64-v8a.apk", "size": 45506261, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-AllTimes-0.9.0-arm64-v8a.apk"}, {"name": "PlayNow-AllTimes-0.9.0-armeabi-v7a.apk", "size": 43372255, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-AllTimes-0.9.0-armeabi-v7a.apk"}, {"name": "PlayNow-AllTimes-0.9.0-x86.apk", "size": 53837495, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-AllTimes-0.9.0-x86.apk"}, {"name": "PlayNow-AllTimes-0.9.0-x86_64.apk", "size": 60227270, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-AllTimes-0.9.0-x86_64.apk"}, {"name": "PlayNow-Compact-0.9.0-arm64-v8a.apk", "size": 45489877, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Compact-0.9.0-arm64-v8a.apk"}, {"name": "PlayNow-Compact-0.9.0-armeabi-v7a.apk", "size": 43351775, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Compact-0.9.0-armeabi-v7a.apk"}, {"name": "PlayNow-Compact-0.9.0-x86.apk", "size": 53821111, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Compact-0.9.0-x86.apk"}, {"name": "PlayNow-Compact-0.9.0-x86_64.apk", "size": 60206790, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Compact-0.9.0-x86_64.apk"}, {"name": "PlayNow-Duo-0.9.0-arm64-v8a.apk", "size": 45526741, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Duo-0.9.0-arm64-v8a.apk"}, {"name": "PlayNow-Duo-0.9.0-armeabi-v7a.apk", "size": 43388639, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Duo-0.9.0-armeabi-v7a.apk"}, {"name": "PlayNow-Duo-0.9.0-x86.apk", "size": 53857975, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Duo-0.9.0-x86.apk"}, {"name": "PlayNow-Duo-0.9.0-x86_64.apk", "size": 60243654, "browser_download_url": "https://github.com/kgy9948/PlayNowAndroid/releases/download/v0.9.0/PlayNow-Duo-0.9.0-x86_64.apk"}]}, "QSetNow": {"tag_name": "v1.6.0", "html_url": "https://github.com/kgy9948/QSetNow/releases/tag/v1.6.0", "assets": [{"name": "QSetNow-1.6.0-Portable.zip", "size": 274347, "browser_download_url": "https://github.com/kgy9948/QSetNow/releases/download/v1.6.0/QSetNow-1.6.0-Portable.zip"}, {"name": "QSetNow-1.6.0-Setup.exe", "size": 448907, "browser_download_url": "https://github.com/kgy9948/QSetNow/releases/download/v1.6.0/QSetNow-1.6.0-Setup.exe"}]}, "ReNow": {"tag_name": "v1.6.0", "html_url": "https://github.com/kgy9948/ReNow/releases/tag/v1.6.0", "assets": [{"name": "ReNow-1.6.0-Portable.zip", "size": 528653, "browser_download_url": "https://github.com/kgy9948/ReNow/releases/download/v1.6.0/ReNow-1.6.0-Portable.zip"}, {"name": "ReNow-1.6.0-Setup.exe", "size": 709746, "browser_download_url": "https://github.com/kgy9948/ReNow/releases/download/v1.6.0/ReNow-1.6.0-Setup.exe"}]}, "RealCam": {"tag_name": "v1.3.0", "html_url": "https://github.com/kgy9948/RealCam/releases/tag/v1.3.0", "assets": [{"name": "RealCam-1.3.0.apk", "size": 4831150, "browser_download_url": "https://github.com/kgy9948/RealCam/releases/download/v1.3.0/RealCam-1.3.0.apk"}]}, "RemoteNow": {"tag_name": "v1.5.0", "html_url": "https://github.com/kgy9948/RemoteNow/releases/tag/v1.5.0", "assets": [{"name": "RemoteNow-1.5.0-Portable.zip", "size": 69357557, "browser_download_url": "https://github.com/kgy9948/RemoteNow/releases/download/v1.5.0/RemoteNow-1.5.0-Portable.zip"}, {"name": "RemoteNow-1.5.0-Setup.exe", "size": 69484570, "browser_download_url": "https://github.com/kgy9948/RemoteNow/releases/download/v1.5.0/RemoteNow-1.5.0-Setup.exe"}, {"name": "RemoteNow-1.5.0.apk", "size": 170838, "browser_download_url": "https://github.com/kgy9948/RemoteNow/releases/download/v1.5.0/RemoteNow-1.5.0.apk"}]}, "ServerNow": {"tag_name": "v1.6.0", "html_url": "https://github.com/kgy9948/ServerNow/releases/tag/v1.6.0", "assets": [{"name": "ClientNow-1.5.0.apk", "size": 3161633, "browser_download_url": "https://github.com/kgy9948/ServerNow/releases/download/v1.6.0/ClientNow-1.5.0.apk"}, {"name": "ClientNow-1.6.0-Portable.zip", "size": 247878, "browser_download_url": "https://github.com/kgy9948/ServerNow/releases/download/v1.6.0/ClientNow-1.6.0-Portable.zip"}, {"name": "ClientNow-1.6.0-Setup.exe", "size": 412872, "browser_download_url": "https://github.com/kgy9948/ServerNow/releases/download/v1.6.0/ClientNow-1.6.0-Setup.exe"}, {"name": "ServerNow-1.5.0.apk", "size": 1217923, "browser_download_url": "https://github.com/kgy9948/ServerNow/releases/download/v1.6.0/ServerNow-1.5.0.apk"}, {"name": "ServerNow-1.6.0-Portable.zip", "size": 325195, "browser_download_url": "https://github.com/kgy9948/ServerNow/releases/download/v1.6.0/ServerNow-1.6.0-Portable.zip"}, {"name": "ServerNow-1.6.0-Setup.exe", "size": 504112, "browser_download_url": "https://github.com/kgy9948/ServerNow/releases/download/v1.6.0/ServerNow-1.6.0-Setup.exe"}]}, "ShareNow": {"tag_name": "v1.8.0", "html_url": "https://github.com/kgy9948/ShareNow/releases/tag/v1.8.0", "assets": [{"name": "sharenow-1.8.0-linux-arm64", "size": 13952520, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/sharenow-1.8.0-linux-arm64"}, {"name": "sharenow-1.8.0-linux-x64", "size": 14622709, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/sharenow-1.8.0-linux-x64"}, {"name": "sharenow-1.8.0-osx-arm64", "size": 13147993, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/sharenow-1.8.0-osx-arm64"}, {"name": "ShareNow-1.8.0-Portable.zip", "size": 57215384, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/ShareNow-1.8.0-Portable.zip"}, {"name": "ShareNow-1.8.0-Setup.exe", "size": 57319003, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/ShareNow-1.8.0-Setup.exe"}, {"name": "sharenow-1.8.0-win-x64.exe", "size": 12514892, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/sharenow-1.8.0-win-x64.exe"}, {"name": "ShareNow-1.8.0.apk", "size": 2971625, "browser_download_url": "https://github.com/kgy9948/ShareNow/releases/download/v1.8.0/ShareNow-1.8.0.apk"}]}, "StoraNow": {"tag_name": "v1.5.0", "html_url": "https://github.com/kgy9948/StoraNow/releases/tag/v1.5.0", "assets": [{"name": "StoraNow-1.5.0-Portable.zip", "size": 237490, "browser_download_url": "https://github.com/kgy9948/StoraNow/releases/download/v1.5.0/StoraNow-1.5.0-Portable.zip"}, {"name": "StoraNow-1.5.0-Setup.exe", "size": 419096, "browser_download_url": "https://github.com/kgy9948/StoraNow/releases/download/v1.5.0/StoraNow-1.5.0-Setup.exe"}]}, "TaskNow": {"tag_name": "v1.5.0", "html_url": "https://github.com/kgy9948/TaskNow/releases/tag/v1.5.0", "assets": [{"name": "TaskNow-1.5.0.apk", "size": 1423355, "browser_download_url": "https://github.com/kgy9948/TaskNow/releases/download/v1.5.0/TaskNow-1.5.0.apk"}]}, "ZipNow": {"tag_name": "v1.7.0", "html_url": "https://github.com/kgy9948/ZipNow/releases/tag/v1.7.0", "assets": [{"name": "ZipNow-1.6.0.apk", "size": 1768786, "browser_download_url": "https://github.com/kgy9948/ZipNow/releases/download/v1.7.0/ZipNow-1.6.0.apk"}, {"name": "ZipNow-1.7.0-Portable.zip", "size": 305341, "browser_download_url": "https://github.com/kgy9948/ZipNow/releases/download/v1.7.0/ZipNow-1.7.0-Portable.zip"}, {"name": "ZipNow-1.7.0-Setup.exe", "size": 477340, "browser_download_url": "https://github.com/kgy9948/ZipNow/releases/download/v1.7.0/ZipNow-1.7.0-Setup.exe"}]}};</script><script>/* shared kit: download buttons. links a[data-kdl="App-*-Setup.exe App-*.apk"] whose href names the repo (github.com/kgy9948/Repo/...); * is the version.
+   One file: the link is the file itself (baked by site-kit.py, updated from the latest release). Several: a menu of the files. */(()=>{
+  const K=window.KDL||{}, bi=(k,e)=>`<span lang="ko">${k}</span><span lang="en">${e}</span>`;
+  const rx=p=>new RegExp('^'+p.split('*').map(x=>x.replace(/[.+?^${}()|[\]\\-]/g,'\\$&')).join('[0-9][\\w.-]*?')+'$','i');
+  const btns=[...document.querySelectorAll('a[data-kdl]')]; if(!btns.length) return;
+  /* Android: the APK is the main button, and of per-CPU APKs the one for this phone */
+  const UA=navigator.userAgent, KAND=/Android/i.test(UA), KABI=/x86_64|x64/i.test(UA)?'x86_64':/i[3-6]86|x86/i.test(UA)?'x86':/armv7|armv8l/i.test(UA)?'armeabi-v7a':'arm64-v8a';
+  if(KAND) document.querySelectorAll('.btns').forEach(b=>{const k=b.querySelector('a[data-kdl*=".apk"]'); if(!k) return; b.querySelectorAll('.btn.p').forEach(x=>x.classList.remove('p')); k.classList.add('p'); b.prepend(k);});
+  const LB=[[/Setup\.exe$/i,'설치 파일','Installer'],[/Portable\.zip$/i,'포터블 (zip)','Portable (zip)'],[/arm64-v8a\.apk$/i,'Android 앱 · 대부분의 폰 (arm64)','Android app · most phones (arm64)'],[/armeabi-v7a\.apk$/i,'Android 앱 · 오래된 32비트 폰','Android app · older 32-bit phones'],[/x86_64\.apk$/i,'Android 앱 · x86_64 (에뮬레이터 등)','Android app · x86_64 (emulators)'],[/x86\.apk$/i,'Android 앱 · x86 (32비트)','Android app · x86 (32-bit)'],[/\.apk$/i,'안드로이드 앱 (APK)','Android app (APK)'],
+    [/datapack/i,'데이터팩','Data pack'],[/resourcepack/i,'리소스팩','Resource pack'],[/\.exe$/i,'PC 앱 (exe)','PC app (exe)']];
+  const mb=n=>(n/1048576).toFixed(1)+' MB';
+  const apply=(a,rel)=>{let fs=a.dataset.kdl.trim().split(/\s+/).map(p=>(rel.assets||[]).find(x=>rx(p).test(x.name))).filter(Boolean);
+    if(!fs.length) return; if(KAND&&fs.length>1&&fs.every(f=>/\.apk$/i.test(f.name))) fs=[fs.find(f=>f.name.endsWith('-'+KABI+'.apk'))||fs[0]]; a._kdl=fs; a.href=fs[0].browser_download_url;
+    if(fs.length>1) a.classList.add('kdl-m'); else a.title=fs[0].name+' · '+mb(fs[0].size);};
+  btns.forEach(a=>{a._repo=a.dataset.repo||(a.getAttribute('href').match(/github\.com\/kgy9948\/([^/?#"]+)/)||[])[1]; if(K[a._repo]) apply(a,K[a._repo]);});
+  [...new Set(btns.map(a=>a._repo).filter(Boolean))].forEach(r=>window.kgyRel&&kgyRel(r).then(j=>{if(j&&j.assets) btns.filter(a=>a._repo===r).forEach(a=>apply(a,j));}));
+  let menu=null; const close=()=>{if(menu){menu.remove();menu=null;}};
+  document.addEventListener('click',e=>{
+    if(menu&&e.target.closest('.kdlm')){ if(e.target.closest('a')) setTimeout(close,0); return; }
+    const a=e.target.closest('a[data-kdl]'), was=menu&&menu._a; close();
+    if(!a||!a._kdl||a._kdl.length<2||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    e.preventDefault(); if(was===a) return;
+    menu=document.createElement('div'); menu.className='kdlm'; menu.setAttribute('role','menu'); menu._a=a;
+    menu.innerHTML=a._kdl.map(f=>{const l=LB.find(x=>x[0].test(f.name))||[0,f.name,f.name];
+      return `<a role="menuitem" href="${f.browser_download_url}"><b>⬇ ${bi(l[1],l[2])}</b><small>${f.name} · ${mb(f.size)}</small></a>`;}).join('')
+      +`<a class="all" role="menuitem" href="https://github.com/kgy9948/${a._repo}/releases/latest">${bi('릴리스 노트 · 모든 파일 →','Release notes · all files →')}</a>`;
+    document.body.appendChild(menu);
+    const r=a.getBoundingClientRect(), w=menu.offsetWidth, h=menu.offsetHeight; let y=r.bottom+6; if(y+h>innerHeight-8) y=Math.max(8,r.top-h-6);
+    menu.style.left=Math.round(Math.min(Math.max(8,r.left),innerWidth-w-8))+'px'; menu.style.top=Math.round(y)+'px';
+  });
+  addEventListener('keydown',e=>{if(e.key==='Escape') close();}); addEventListener('resize',close); addEventListener('scroll',close,{passive:true});
 })();</script><!--/KIT:JS-->
 </body>
 </html>
