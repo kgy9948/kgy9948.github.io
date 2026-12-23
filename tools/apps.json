@@ -62,8 +62,7 @@
     "Apps mixed with endless connectivity"
    ],
    "apps": [
-    "ServerNow",
-    "ClientNow",
+    "SNCNow",
     "ShareNow",
     "RemoteNow",
     "ClaNotiNow",
@@ -579,76 +578,6 @@
    "fx": "t-launch"
   },
   {
-   "name": "ServerNow",
-   "color": "#6F83B8",
-   "repo": "ServerNow",
-   "site": "https://kgy9948.github.io/ServerNow/",
-   "plat": [
-    "Windows + Android",
-    "Windows + Android"
-   ],
-   "kdl": "ServerNow-*-Setup.exe ServerNow-*.apk",
-   "one": [
-    "이 PC 를 파일 서버로",
-    "This PC as a file server"
-   ],
-   "desc": [
-    "사용자 목록 하나로 SFTP · SCP · FTP · FTPS · WebDAV 와 ClientNow 고속 연결을 한꺼번에 켭니다. 사용자마다 보이는 폴더와 쓰기 권한, Windows 공유(SMB)도 여기서. 알림 영역에서 조용히.",
-    "One user list turns on SFTP, SCP, FTP, FTPS, WebDAV and the fast ClientNow link. Choose folders and write access per user and create Windows (SMB) shares here too. Runs quietly in the tray."
-   ],
-   "shots": [
-    {
-     "src": "img/now/servernow.png",
-     "alt": [
-      "ServerNow Windows 공유",
-      "ServerNow Windows shares"
-     ],
-     "w": 1100,
-     "h": 770
-    }
-   ],
-   "fx": "t-server",
-   "links": [
-    "pc",
-    "phone"
-   ]
-  },
-  {
-   "name": "ClientNow",
-   "color": "#38BBFF",
-   "repo": "ServerNow",
-   "site": "https://kgy9948.github.io/ServerNow/client/",
-   "plat": [
-    "Windows + Android",
-    "Windows + Android"
-   ],
-   "kdl": "ClientNow-*-Setup.exe ClientNow-*.apk",
-   "one": [
-    "두 창 파일 전송",
-    "Dual-pane file transfer"
-   ],
-   "desc": [
-    "내 PC 와 서버를 나란히 띄우고 SFTP · FTP · FTPS · WebDAV · Windows 공유에 접속합니다. ServerNow 와는 큰 파일을 여러 연결로 나눠 동시에 보내는 전용 연결. 끊겨도 이어서. 여러 서버를 탭으로 동시에, 탐색기처럼 한 창으로도.",
-    "Your PC and a server side by side, over SFTP, FTP, FTPS, WebDAV and Windows shares. To ServerNow it uses a dedicated link that splits big files across several connections. Interrupted transfers resume. Several servers at once in tabs, or a single Explorer-style pane."
-   ],
-   "shots": [
-    {
-     "src": "img/now/clientnow.png",
-     "alt": [
-      "ClientNow 두 창 파일 전송",
-      "ClientNow dual-pane transfer"
-     ],
-     "w": 1100,
-     "h": 770
-    }
-   ],
-   "fx": "t-client",
-   "links": [
-    "pc",
-    "phone"
-   ]
-  },
-  {
    "name": "ShareNow",
    "color": "#2F7FEA",
    "repo": "ShareNow",
@@ -1092,6 +1021,41 @@
      "repo": "PlayNowAndroid",
      "kdl": "PlayNow-Stream-*-arm64-v8a.apk PlayNow-Stream-*-armeabi-v7a.apk PlayNow-Stream-*-x86_64.apk PlayNow-Stream-*-x86.apk"
     }
+   ]
+  },
+  {
+   "name": "SNCNow",
+   "color": "#4A97E6",
+   "repo": "SNCNow",
+   "site": "https://kgy9948.github.io/SNCNow/",
+   "plat": [
+    "Windows + Android",
+    "Windows + Android"
+   ],
+   "kdl": "SNCNow-*-Setup.exe SNCNow-*.apk",
+   "one": [
+    "파일 서버와 파일 전송을 한 앱으로",
+    "File server and file transfer in one app"
+   ],
+   "desc": [
+    "ServerNow 와 ClientNow 를 하나로 합쳤습니다. 이 PC 의 폴더를 SFTP · FTP · WebDAV · Windows 공유로 내주고, 다른 서버와는 두 창으로 파일을 주고받습니다. 둘 중 하나만 써도 되고, 예전 두 앱의 설정도 가져옵니다.",
+    "ServerNow and ClientNow in one. Share this PC's folders over SFTP, FTP, WebDAV and Windows shares, and move files to and from other servers in two panes. Use either part alone; settings from the two older apps can be imported."
+   ],
+   "shots": [
+    {
+     "src": "img/now/sncnow.png",
+     "alt": [
+      "SNCNow 두 창 파일 전송",
+      "SNCNow dual-pane transfer"
+     ],
+     "w": 1220,
+     "h": 831
+    }
+   ],
+   "fx": "t-snc",
+   "links": [
+    "pc",
+    "phone"
    ]
   }
  ]
