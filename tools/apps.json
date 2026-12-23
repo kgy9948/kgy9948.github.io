@@ -967,15 +967,15 @@
     "When one player was still left"
    ],
    "desc": [
-    "TINP 시리즈의 프리퀄 1인칭 슈팅. 웨이브마다 바닥이 솟고 꺼지며 전장이 바뀌고, 마지막에는 당신의 전투 습관을 복제한 봇 메아리와 맞섭니다. 싱글 스토리 · 싱글 무한, 2~4명이 함께하는 멀티 플레이.",
-    "A first-person prequel to the TINP series. The arena rebuilds itself every wave, and at the end you meet ECHO, a bot that copies your own habits. Single story, single endless and co-op multiplayer for two to four."
+    "TINP 시리즈의 프리퀄 1인칭 슈팅. 웨이브마다 바닥이 솟고 꺼지며 전장이 바뀌고, 마지막에는 당신의 전투 습관을 복제한 봇 메아리와 맞섭니다. 스토리 · 무한 · 디펜스 · 데스매치 · 팀 매치 · 훈련장, 스킬 92종과 증강 144종, 2~4명 멀티 플레이.",
+    "A first-person prequel to the TINP series. The arena rebuilds itself every wave, and at the end you meet ECHO, a bot that copies your own habits. Story, endless, defense, deathmatch, team match and a range, with 92 skills, 144 augments and multiplayer for two to four."
    ],
    "shots": [
     {
      "src": "img/now/shootnow.png",
      "alt": [
-      "ShootNow 멀티 플레이 화면",
-      "ShootNow multiplayer fight"
+      "ShootNow 메인 화면",
+      "ShootNow main screen"
      ],
      "w": 1152,
      "h": 900
