@@ -963,12 +963,12 @@
    ],
    "kdl": "ShootNow-*-Setup.exe",
    "one": [
-    "플레이어가 단 한 명 남아 있던 때",
-    "When one player was still left"
+    "하늘 도시 테세라를 되찾아라",
+    "Take back the sky city of Tessera"
    ],
    "desc": [
-    "TINP 시리즈의 프리퀄 1인칭 슈팅. 웨이브마다 바닥이 솟고 꺼지며 전장이 바뀌고, 마지막에는 당신의 전투 습관을 복제한 봇 메아리와 맞섭니다. 스토리 · 무한 · 디펜스 · 데스매치 · 팀 매치 · 훈련장, 스킬 92종과 증강 144종, 2~4명 멀티 플레이.",
-    "A first-person prequel to the TINP series. The arena rebuilds itself every wave, and at the end you meet ECHO, a bot that copies your own habits. Story, endless, defense, deathmatch, team match and a range, with 92 skills, 144 augments and multiplayer for two to four."
+    "빼앗긴 하늘 도시를 되찾는 1인칭 슈팅. 총 40종과 근접 무기 20종에 부착물과 퍼크를 달고, 마지막에는 당신의 전투 습관을 복제한 미라주와 맞섭니다. 스토리 · 무한 · 디펜스 · 데스매치 · 팀 매치 · 훈련장, 스킬 92종과 증강 180종, 2~4명 멀티 플레이.",
+    "A first-person shooter about taking back a stolen sky city. Fit attachments and perks to 40 guns, pick from 20 melee weapons, and at the end face MIRAGE, a machine that copies your own habits. Story, endless, defense, deathmatch, team match and a range, with 92 skills, 180 augments and multiplayer for two to four."
    ],
    "shots": [
     {
