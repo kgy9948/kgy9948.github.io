@@ -924,19 +924,33 @@
   {
    "name": "RhythmNow",
    "color": "#8dbb1e",
-   "soon": true,
+   "repo": "RhythmNow",
+   "site": "https://github.com/kgy9948/RhythmNow",
    "plat": [
     "Windows",
     "Windows"
    ],
+   "kdl": "RhythmNow-*-Setup.exe",
    "one": [
-    "한 곡 안에서 화면이 여덟 가지로 바뀌는 4키 리듬게임",
-    "A four-key rhythm game whose view changes through eight forms within one song"
+    "한 곡 안에서 화면이 열두 가지로 바뀌는 4키 리듬게임",
+    "A four-key rhythm game with twelve views in one song"
    ],
    "desc": [
-    "보여 주는 방법만 바뀌고, 누르는 법은 끝까지 그대로입니다.",
-    "Only the view changes. How you play stays the same."
-   ]
+    "낙하, 도로, 링, 길. 보여 주는 방법만 바뀌고 누르는 법은 끝까지 그대로입니다. 직접 쓴 곡 10개에 난이도 4단계, 코스와 오늘의 도전이 있고, 내 음악을 넣어 악보를 만들 수 있습니다.",
+    "Falling lanes, a highway, a ring, a winding path: only the view changes, never how you play. Ten original songs at four levels, courses and a daily challenge, plus an editor for your own music."
+   ],
+   "shots": [
+    {
+     "src": "img/now/rhythmnow.png",
+     "alt": [
+      "RhythmNow 굽이치는 네 갈래 길을 따라 음이 다가오는 화면",
+      "RhythmNow notes approaching along four winding paths"
+     ],
+     "w": 1152,
+     "h": 900
+    }
+   ],
+   "fx": "t-rhy"
   },
   {
    "name": "TinpNow",

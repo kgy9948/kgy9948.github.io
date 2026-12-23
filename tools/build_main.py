@@ -41,6 +41,7 @@ def btns(a):
     n = f'<span class="sr">{a["name"]} </span>'
     o = [f'<a class="btn p" data-repo="{a["repo"]}" data-kdl="{a["kdl"]}" href="{first(a["repo"], a["kdl"])}">{n}{bi(["다운로드", "Download"])}</a>',
          f'<a class="btn" href="{a["site"]}">{n}{bi(["자세히 보기", "Learn more"])}</a>']
+    if a['site'].startswith('https://github.com/'): o.pop()  # 소개 사이트가 아직 없는 앱: 아래 GitHub 단추와 같은 곳이라 뺌
     if a.get('go'): o[0] = f'<a class="btn p" href="{a["go"][1]}">{n}{bi(a["go"][0])}</a>'  # 받기 대신 다른 곳으로 보내는 앱 (TINP: LauncherNow 로 설치)
     for m in a.get('more', []):
         o.append(f'<a class="btn" href="{m["href"]}">{bi(m["label"])}</a>' if 'href' in m else f'<a class="btn" data-repo="{m["repo"]}" data-kdl="{m["kdl"]}" href="{first(m["repo"], m["kdl"])}">{bi(m["label"])}</a>')
