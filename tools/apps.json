@@ -1059,8 +1059,8 @@
    "repo": "PlayNowStream",
    "site": "https://kgy9948.github.io/PlayNowStream/",
    "plat": [
-    "Windows",
-    "Windows"
+    "Windows + Android",
+    "Windows + Android"
    ],
    "kdl": "PlayNowStream-*-Setup.exe",
    "one": [
@@ -1082,7 +1082,17 @@
      "h": 772
     }
    ],
-   "fx": "t-pstream"
+   "fx": "t-pstream",
+   "more": [
+    {
+     "label": [
+      "Android",
+      "Android"
+     ],
+     "repo": "PlayNowAndroid",
+     "kdl": "PlayNow-Stream-*-arm64-v8a.apk PlayNow-Stream-*-armeabi-v7a.apk PlayNow-Stream-*-x86_64.apk PlayNow-Stream-*-x86.apk"
+    }
+   ]
   }
  ]
 }
