@@ -30,7 +30,7 @@
     "PinbNow",
     "TINP",
     "RhythmNow",
-    "TinpNow",
+    "ShootNow",
     "HarborNow"
    ]
   },
@@ -953,29 +953,29 @@
    "fx": "t-rhy"
   },
   {
-   "name": "TinpNow",
+   "name": "ShootNow",
    "color": "#2fb8c6",
-   "repo": "TinpNow",
-   "site": "https://kgy9948.github.io/TinpNow/",
+   "repo": "ShootNow",
+   "site": "https://kgy9948.github.io/ShootNow/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "TinpNow-*-Setup.exe",
+   "kdl": "ShootNow-*-Setup.exe",
    "one": [
-    "플레이어가 아직 한 명 남아 있던 때",
+    "플레이어가 단 한 명 남아 있던 때",
     "When one player was still left"
    ],
    "desc": [
-    "TINP 시리즈의 프리퀄 1인칭 슈팅. 파도마다 바닥이 솟고 꺼지며 전투장이 바뀌고, 마지막에는 당신의 버릇을 그대로 따라 하는 봇 메아리를 만납니다. 다섯 이야기와 끝없는 시험.",
-    "A first-person prequel to the TINP series. The arena rebuilds itself every wave, and at the end you meet ECHO, a bot that copies your own habits. Five records and an endless trial."
+    "TINP 시리즈의 프리퀄 1인칭 슈팅. 웨이브마다 바닥이 솟고 꺼지며 전장이 바뀌고, 마지막에는 당신의 전투 습관을 복제한 봇 메아리와 맞섭니다. 싱글 스토리 · 싱글 무한, 2~4명이 함께하는 멀티 플레이.",
+    "A first-person prequel to the TINP series. The arena rebuilds itself every wave, and at the end you meet ECHO, a bot that copies your own habits. Single story, single endless and co-op multiplayer for two to four."
    ],
    "shots": [
     {
-     "src": "img/now/tinpnow.png",
+     "src": "img/now/shootnow.png",
      "alt": [
-      "TinpNow 자기장 전투 화면",
-      "TinpNow fight inside the zone"
+      "ShootNow 멀티 플레이 화면",
+      "ShootNow multiplayer fight"
      ],
      "w": 1152,
      "h": 900
