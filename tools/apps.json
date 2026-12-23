@@ -402,22 +402,22 @@
    ],
    "kdl": "MapNow-*-Setup.exe",
    "one": [
-    "탐색기보다 빠른 복사 · 이동, 기다리지 않고",
-    "Copy and move faster than Explorer, no waiting"
+    "빠른 복사 · 이동과 두 창 파일 관리자",
+    "Fast copying and a two-pane file manager"
    ],
    "desc": [
-    "훑는 동안 바로 복사를 시작하고, SSD · HDD · USB · 휴대폰에 맞는 방식을 알아서 고릅니다. 작은 파일 3만 개를 탐색기보다 17배 빠르게. 검증 · 대기열 · 실패한 것만 다시 · 탐색기 메뉴까지.",
-    "Starts copying while still scanning and picks the right method for SSDs, HDDs, USB drives and phones. 30,000 small files copied 17× faster than Explorer. Verification, a queue, retry-failed-only and Explorer menus."
+    "훑는 동안 바로 복사를 시작하고, SSD · HDD · USB · 휴대폰에 맞는 방식을 알아서 고릅니다. 작은 파일 3만 개를 탐색기보다 17배 빠르게. 검증 · 대기열, 그리고 압축 파일 · 서버 · 휴대폰까지 폴더처럼 여는 두 창 파일 관리자.",
+    "Starts copying while still scanning and picks the right method for SSDs, HDDs, USB drives and phones. 30,000 small files copied 17× faster than Explorer. Verification, a queue, and a two-pane file manager that opens archives, servers and phones like folders."
    ],
    "shots": [
     {
      "src": "img/now/mapnow.png",
      "alt": [
-      "MapNow 작업 · 속도 그래프",
-      "MapNow jobs and speed graph"
+      "MapNow 두 창 파일 관리자",
+      "MapNow two-pane file manager"
      ],
-     "w": 1082,
-     "h": 772
+     "w": 1240,
+     "h": 811
     }
    ],
    "fx": "t-map"
