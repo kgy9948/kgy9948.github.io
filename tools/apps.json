@@ -24,6 +24,7 @@
    ],
    "apps": [
     "PlayNow",
+    "PlayNowStream",
     "ControlNow",
     "NoVRC",
     "StackNow",
@@ -1051,6 +1052,37 @@
     }
    ],
    "fx": "t-tpack"
+  },
+  {
+   "name": "PlayNowStream",
+   "color": "#C64BC8",
+   "repo": "PlayNowStream",
+   "site": "https://kgy9948.github.io/PlayNowStream/",
+   "plat": [
+    "Windows",
+    "Windows"
+   ],
+   "kdl": "PlayNowStream-*-Setup.exe",
+   "one": [
+    "런처 없이, 게임 스트리밍만",
+    "Just the game streaming, no launcher"
+   ],
+   "desc": [
+    "이 PC 의 게임을 휴대폰 · 태블릿 · 다른 PC 에서 하거나, 다른 PC 의 게임을 여기서 합니다. PIN 으로 한 번 연결하면 다음부터 바로 접속하고, 연결 코드로 집 밖에서도 이어집니다. Sunshine · Apollo · Moonlight 와도 함께 씁니다.",
+    "Play this PC's games on a phone, tablet or another PC, or play another PC's games here. Pair once with a PIN, then connect right away, also from outside with a connection code. Works with Sunshine, Apollo and Moonlight."
+   ],
+   "shots": [
+    {
+     "src": "img/now/playnowstream.png",
+     "alt": [
+      "PlayNow Stream 접속 화면",
+      "PlayNow Stream connect page"
+     ],
+     "w": 1082,
+     "h": 772
+    }
+   ],
+   "fx": "t-pstream"
   }
  ]
 }
