@@ -32,7 +32,7 @@ def main():
                 'tag_name': r['tag_name'], 'name': r.get('name') or '', 'html_url': r['html_url'],
                 'published_at': r.get('published_at'), 'prerelease': bool(r.get('prerelease')),
                 'body': (r.get('body') or '')[:4000] if not keep else '',
-                'assets': [{'name': a['name'], 'size': a['size'], 'browser_download_url': a['browser_download_url']} for a in r.get('assets', [])],
+                'assets': [{'name': a['name'], 'size': a['size'], 'browser_download_url': a['browser_download_url'], **({'digest': a['digest']} if a.get('digest') else {})} for a in r.get('assets', [])],
             })
             if len(keep) >= PER_REPO: break
         if keep: out[name] = keep
