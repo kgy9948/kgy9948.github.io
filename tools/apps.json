@@ -925,7 +925,7 @@
    "name": "RhythmNow",
    "color": "#8dbb1e",
    "repo": "RhythmNow",
-   "site": "https://github.com/kgy9948/RhythmNow",
+   "site": "https://kgy9948.github.io/RhythmNow/",
    "plat": [
     "Windows",
     "Windows"
@@ -936,8 +936,8 @@
     "A four-key rhythm game with twelve views in one song"
    ],
    "desc": [
-    "낙하, 도로, 링, 길. 보여 주는 방법만 바뀌고 누르는 법은 끝까지 그대로입니다. 직접 쓴 곡 10개에 난이도 4단계, 코스와 오늘의 도전이 있고, 내 음악을 넣어 악보를 만들 수 있습니다.",
-    "Falling lanes, a highway, a ring, a winding path: only the view changes, never how you play. Ten original songs at four levels, courses and a daily challenge, plus an editor for your own music."
+    "낙하, 도로, 링, 길. 보여 주는 방법만 바뀌고 누르는 법은 끝까지 그대로입니다. 직접 쓴 곡 20개에 난이도 4단계, 코스와 오늘의 도전이 있고, 내 음악을 넣어 악보를 만들 수 있습니다.",
+    "Falling lanes, a highway, a ring, a winding path: only the view changes, never how you play. Twenty original songs at four levels, courses and a daily challenge, plus an editor for your own music."
    ],
    "shots": [
     {
