@@ -1,6 +1,6 @@
 # releases.json: kgy9948 의 모든 공개 저장소 최근 릴리스 목록을 한 파일로 (GitHub Pages 로 내보냄 — API 시간당 60회 한도 없이 읽도록)
 # 앱 · 사이트는 이 파일을 먼저 읽고, 없거나 오래되면 GitHub API 로.  사용: GITHUB_TOKEN=... python tools/releases.py
-import json, os, sys, urllib.request
+import re, json, os, sys, urllib.request
 
 OWNER = 'kgy9948'
 PER_REPO = 6          # 저장소마다 최근 릴리스 몇 개 (PC 앱만 새로 낸 릴리스 뒤의 APK 도 찾을 수 있게)
@@ -25,6 +25,8 @@ def main():
     out = {}
     for name in sorted(repos, key=str.lower):
         rels = get(f'https://api.github.com/repos/{OWNER}/{name}/releases?per_page={PER_REPO + 4}')
+        # 앱은 앞에서부터 첫 정식 릴리스를 최신으로 봄: 날짜가 아니라 버전순 (늦게 올린 폰 전용 옛 번호가 PC 최신을 가리지 않게)
+        rels = sorted(rels, key=lambda r: tuple(int(x) for x in (re.findall(r'\d+', re.split(r'[-+ ]', r['tag_name'])[0]) + ['0'] * 4)[:4]), reverse=True)
         keep = []
         for r in rels:
             if r.get('draft'): continue
