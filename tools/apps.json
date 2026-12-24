@@ -51,6 +51,7 @@
     "TapCare",
     "GameSup",
     "PackRat",
+    "RackUp",
     "NowDock"
    ]
   },
@@ -66,7 +67,9 @@
     "PassOver",
     "FarHand",
     "PingMen",
-    "WakeMesh"
+    "WakeMesh",
+    "ConNet",
+    "Midias"
    ]
   }
  ],
@@ -1061,6 +1064,105 @@
     "phone"
    ],
    "was": "SNCNow"
+  },
+  {
+   "name": "ConNet",
+   "color": "#1F5BD8",
+   "repo": "ConNet",
+   "site": "https://kgy9948.github.io/ConNet/",
+   "plat": [
+    "Windows + Android",
+    "Windows + Android"
+   ],
+   "kdl": "ConNet-*-Setup.exe ConNet-*.apk",
+   "one": [
+    "막대 하나로 웹 전부",
+    "The whole web, one bar"
+   ],
+   "desc": [
+    "탭과 주소를 네 가장자리 어디에나 두는 웹 브라우저. 광고와 추적을 막고, 안 보는 탭은 재우고, 골라 둔 가격이나 공지가 바뀌면 알려 줍니다.",
+    "A web browser whose tabs and address go on any edge. It blocks ads and trackers, rests unused tabs, and tells you when a price or notice you picked has changed."
+   ],
+   "shots": [
+    {
+     "src": "img/now/connet.png",
+     "alt": [
+      "ConNet 한눈에 보기",
+      "ConNet tab overview"
+     ],
+     "w": 1100,
+     "h": 717
+    }
+   ],
+   "links": [
+    "pc",
+    "phone",
+    "web"
+   ]
+  },
+  {
+   "name": "Midias",
+   "color": "#D1364A",
+   "repo": "Midias",
+   "site": "https://kgy9948.github.io/Midias/",
+   "plat": [
+    "Windows + Android",
+    "Windows + Android"
+   ],
+   "kdl": "Midias-*-Setup.exe Midias-*.apk",
+   "one": [
+    "듣던 자리에서, 다른 기기로",
+    "Same second, next device"
+   ],
+   "desc": [
+    "PC 에서 듣던 곡을 폰에서 같은 초부터 이어 듣고, 모든 기기의 음악을 한 화면에서 조작합니다. 최대 8대에서 같은 순간에 함께 틀 수도 있습니다.",
+    "Continue a song from the PC on your phone at the same second, and control the music on every device from one page. Up to eight devices can play together."
+   ],
+   "shots": [
+    {
+     "src": "img/now/midias.png",
+     "alt": [
+      "Midias 지금 재생",
+      "Midias now playing"
+     ],
+     "w": 1100,
+     "h": 777
+    }
+   ],
+   "links": [
+    "pc",
+    "phone"
+   ]
+  },
+  {
+   "name": "RackUp",
+   "color": "#2C7A2E",
+   "repo": "RackUp",
+   "site": "https://kgy9948.github.io/RackUp/",
+   "plat": [
+    "Windows + Android",
+    "Windows + Android"
+   ],
+   "kdl": "RackUp-*-Setup.exe RackUp-*.apk",
+   "one": [
+    "내 PC 도 서버처럼",
+    "Your PC, run like a server"
+   ],
+   "desc": [
+    "무엇이 돌고 있는지, 밤새 왜 꺼졌는지, 다른 PC 는 켜져 있는지를 앱, 웹 페이지, 명령줄에서 봅니다. 꺼진 PC 는 깨우고, 원격 접속은 켜기 전까지 닫혀 있습니다.",
+    "See what is running, why it shut down overnight and whether your other PCs are on, from an app, a web page or the command line. Wake a PC that is off. Remote access stays closed until you open it."
+   ],
+   "shots": [
+    {
+     "src": "img/now/rackup.png",
+     "alt": [
+      "RackUp 한눈에 (예시 화면)",
+      "RackUp overview (demo data)"
+     ],
+     "w": 1100,
+     "h": 695
+    }
+   ]
   }
  ]
 }
