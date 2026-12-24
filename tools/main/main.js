@@ -8,6 +8,8 @@
   d.getElementById('intro').addEventListener('click', end);
   addEventListener('keydown', e => { if (body.classList.contains('intro-on')) end(); });
   d.getElementById('replay').addEventListener('click', play);
+  // 옛 이름으로 된 주소 (#app-renow) 도 새 카드로
+  const old = /^#app-(\w+)$/.exec(location.hash), to = old && !d.getElementById(old[0].slice(1)) && $('.app[data-was]').find(e => e.dataset.was === old[1]); if (to) location.replace('#' + to.id);
   // 화면 밖 구역의 움직임은 멈춤
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '80px' });
   $('.z').forEach(z => io.observe(z));

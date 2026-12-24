@@ -8,11 +8,11 @@
     "Where every moment of yours is captured and edited"
    ],
    "apps": [
-    "ReNow",
-    "DeckNow",
-    "RealCam",
-    "EditNow",
-    "DNCNow"
+    "Rewynd",
+    "TapDeck",
+    "RawEye",
+    "CutSmith",
+    "DropIn"
    ]
   },
   {
@@ -23,16 +23,16 @@
     "An arcade to fill your idle hours"
    ],
    "apps": [
-    "PlayNow",
-    "PlayNowStream",
-    "ControlNow",
+    "CouchOn",
+    "CouchOn Stream",
+    "GripOn",
     "NoVRC",
-    "StackNow",
-    "PinbNow",
+    "JustStack",
+    "JustPin",
     "TINP",
-    "RhythmNow",
-    "ShootNow",
-    "HarborNow"
+    "RhyMiX",
+    "JustShoot",
+    "JustHarbor"
    ]
   },
   {
@@ -43,15 +43,15 @@
     "Fixing computers, and building them"
    ],
    "apps": [
-    "StoraNow",
-    "MemNow",
-    "NetNow",
-    "MapNow",
-    "QSetNow",
-    "TaskNow",
-    "GOptiNow",
-    "ZipNow",
-    "LauncherNow"
+    "SpaceUp",
+    "MemUp",
+    "FireGuard",
+    "SwiftHaul",
+    "QuickSup",
+    "TapCare",
+    "GameSup",
+    "PackRat",
+    "NowDock"
    ]
   },
   {
@@ -62,25 +62,25 @@
     "Apps mixed with endless connectivity"
    ],
    "apps": [
-    "SNCNow",
-    "ShareNow",
-    "RemoteNow",
-    "ClaNotiNow",
-    "AlarmNow"
+    "SyncPier",
+    "PassOver",
+    "FarHand",
+    "PingMen",
+    "WakeMesh"
    ]
   }
  ],
  "apps": [
   {
-   "name": "ReNow",
-   "color": "#ff3b3b",
-   "repo": "ReNow",
-   "site": "https://kgy9948.github.io/ReNow/",
+   "name": "Rewynd",
+   "color": "#CF2B4E",
+   "repo": "Rewynd",
+   "site": "https://kgy9948.github.io/Rewynd/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "ReNow-*-Setup.exe",
+   "kdl": "Rewynd-*-Setup.exe",
    "one": [
     "방금 그 장면, 단축키 한 번으로 저장",
     "Save the moment you just missed, with one hotkey"
@@ -91,56 +91,58 @@
    ],
    "shots": [
     {
-     "src": "img/renow.png",
+     "src": "img/rewynd.png",
      "alt": [
-      "ReNow 홈 화면",
-      "ReNow home screen"
+      "Rewynd 홈 화면",
+      "Rewynd home screen"
      ],
-     "w": 1280,
-     "h": 860
+     "w": 1080,
+     "h": 760
     }
-   ]
+   ],
+   "was": "ReNow"
   },
   {
-   "name": "DeckNow",
-   "color": "#8b7bff",
-   "repo": "DeckNow",
-   "site": "https://kgy9948.github.io/DeckNow/",
+   "name": "TapDeck",
+   "color": "#8A35BF",
+   "repo": "TapDeck",
+   "site": "https://kgy9948.github.io/TapDeck/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "DeckNow-*-Setup.exe DeckNow-*.apk",
+   "kdl": "TapDeck-*-Setup.exe TapDeck-*.apk",
    "one": [
     "태블릿을 PC의 컨트롤 데크로",
     "Your tablet as a control deck for your PC"
    ],
    "desc": [
-    "안드로이드 태블릿 · 폰을 스트림 덱 · PC 상태 · 볼륨 믹서 · 리모컨 · 미니 모니터로. 태블릿이 없으면 보조 모니터를 덱으로 쓰는 서브 모니터 모드. ReNow와 연동됩니다.",
-    "Turns an Android tablet or phone into a stream deck, PC stats, volume mixer, remote and mini monitor. No tablet? Sub-monitor mode uses a spare screen as the deck. Works with ReNow."
+    "안드로이드 태블릿 · 폰을 스트림 덱 · PC 상태 · 볼륨 믹서 · 리모컨 · 미니 모니터로. 태블릿이 없으면 보조 모니터를 덱으로 쓰는 서브 모니터 모드. Rewynd와 연동됩니다.",
+    "Turns an Android tablet or phone into a stream deck, PC stats, volume mixer, remote and mini monitor. No tablet? Sub-monitor mode uses a spare screen as the deck. Works with Rewynd."
    ],
    "shots": [
     {
-     "src": "img/decknow.png",
+     "src": "img/tapdeck.png",
      "alt": [
-      "DeckNow 태블릿 덱 화면",
-      "DeckNow tablet deck"
+      "TapDeck 태블릿 덱 화면",
+      "TapDeck tablet deck"
      ],
-     "w": 1600,
-     "h": 1000
+     "w": 1240,
+     "h": 853
     }
-   ]
+   ],
+   "was": "DeckNow"
   },
   {
-   "name": "RealCam",
-   "color": "#ff5f1f",
-   "repo": "RealCam",
-   "site": "https://kgy9948.github.io/RealCam/",
+   "name": "RawEye",
+   "color": "#CF2B4E",
+   "repo": "RawEye",
+   "site": "https://kgy9948.github.io/RawEye/",
    "plat": [
     "Android",
     "Android"
    ],
-   "kdl": "RealCam-*.apk",
+   "kdl": "RawEye-*.apk",
    "one": [
     "찍힌 그대로 남기는 안드로이드 카메라",
     "An Android camera that keeps it as shot"
@@ -151,44 +153,45 @@
    ],
    "shots": [
     {
-     "src": "img/realcam_2.png",
+     "src": "img/raweye_2.png",
      "alt": [
-      "RealCam 인스턴트 테마",
-      "RealCam Instant theme"
+      "RawEye 인스턴트 테마",
+      "RawEye Instant theme"
      ],
      "w": 600,
      "h": 1300
     },
     {
-     "src": "img/realcam_1.png",
+     "src": "img/raweye_1.png",
      "alt": [
-      "RealCam SLR 모드",
-      "RealCam SLR mode"
+      "RawEye SLR 모드",
+      "RawEye SLR mode"
      ],
      "w": 600,
      "h": 1300
     },
     {
-     "src": "img/realcam_3.png",
+     "src": "img/raweye_3.png",
      "alt": [
-      "RealCam 글래스 테마",
-      "RealCam Glass theme"
+      "RawEye 글래스 테마",
+      "RawEye Glass theme"
      ],
      "w": 600,
      "h": 1300
     }
-   ]
+   ],
+   "was": "RealCam"
   },
   {
-   "name": "PlayNow",
-   "color": "#E84A9A",
-   "repo": "PlayNow",
-   "site": "https://kgy9948.github.io/PlayNow/",
+   "name": "CouchOn",
+   "color": "#B62779",
+   "repo": "CouchOn",
+   "site": "https://kgy9948.github.io/CouchOn/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "PlayNow-*-Setup.exe",
+   "kdl": "CouchOn-*-Setup.exe",
    "one": [
     "손 안의 기기로, PC 를 콘솔처럼",
     "Your PC, like a console, from any handheld"
@@ -199,77 +202,77 @@
    ],
    "shots": [
     {
-     "src": "img/now/playnow.png",
+     "src": "img/now/couchon.png",
      "alt": [
-      "PlayNow 콘솔 홈 화면",
-      "PlayNow console home screen"
+      "CouchOn 콘솔 홈 화면",
+      "CouchOn console home screen"
      ],
-     "w": 1036,
-     "h": 759
+     "w": 1240,
+     "h": 698
     }
    ],
-   "fx": "t-play",
    "more": [
     {
      "label": [
       "Android · Duo",
       "Android · Duo"
      ],
-     "repo": "PlayNowAndroid",
-     "kdl": "PlayNow-Duo-*-arm64-v8a.apk PlayNow-Duo-*-armeabi-v7a.apk PlayNow-Duo-*-x86_64.apk PlayNow-Duo-*-x86.apk"
+     "repo": "CouchOnAndroid",
+     "kdl": "CouchOn-Duo-*-arm64-v8a.apk CouchOn-Duo-*-armeabi-v7a.apk CouchOn-Duo-*-x86_64.apk CouchOn-Duo-*-x86.apk"
     },
     {
      "label": [
       "Android · AllTimes",
       "Android · AllTimes"
      ],
-     "repo": "PlayNowAndroid",
-     "kdl": "PlayNow-AllTimes-*-arm64-v8a.apk PlayNow-AllTimes-*-armeabi-v7a.apk PlayNow-AllTimes-*-x86_64.apk PlayNow-AllTimes-*-x86.apk"
+     "repo": "CouchOnAndroid",
+     "kdl": "CouchOn-AllTimes-*-arm64-v8a.apk CouchOn-AllTimes-*-armeabi-v7a.apk CouchOn-AllTimes-*-x86_64.apk CouchOn-AllTimes-*-x86.apk"
     },
     {
      "label": [
       "Android · Compact",
       "Android · Compact"
      ],
-     "repo": "PlayNowAndroid",
-     "kdl": "PlayNow-Compact-*-arm64-v8a.apk PlayNow-Compact-*-armeabi-v7a.apk PlayNow-Compact-*-x86_64.apk PlayNow-Compact-*-x86.apk"
+     "repo": "CouchOnAndroid",
+     "kdl": "CouchOn-Compact-*-arm64-v8a.apk CouchOn-Compact-*-armeabi-v7a.apk CouchOn-Compact-*-x86_64.apk CouchOn-Compact-*-x86.apk"
     }
-   ]
+   ],
+   "was": "PlayNow"
   },
   {
-   "name": "ControlNow",
-   "color": "#9B4DFF",
-   "repo": "ControlNow",
-   "site": "https://kgy9948.github.io/ControlNow/",
+   "name": "GripOn",
+   "color": "#5146C4",
+   "repo": "GripOn",
+   "site": "https://kgy9948.github.io/GripOn/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "ControlNow-*-Setup.exe",
+   "kdl": "GripOn-*-Setup.exe",
    "one": [
     "컨트롤러 하나로 PC 전체를",
     "The whole PC from one controller"
    ],
    "desc": [
-    "Xbox 컨트롤러를 마우스 · 키보드로. 스틱으로 커서 · 스크롤, 버튼으로 클릭 · 단축키 · 매크로 · 볼륨 · 밝기. ReNow 리플레이 저장과 DeckNow 덱 버튼까지 누르고, 전체 화면 게임이 앞에 오면 스스로 멈춥니다.",
-    "An Xbox controller as mouse and keyboard: stick cursor and scrolling, buttons for clicks, shortcuts, macros, volume and brightness — plus ReNow replay saves and DeckNow deck buttons. It steps aside when a full-screen game is in front."
+    "Xbox 컨트롤러를 마우스 · 키보드로. 스틱으로 커서 · 스크롤, 버튼으로 클릭 · 단축키 · 매크로 · 볼륨 · 밝기. Rewynd 리플레이 저장과 TapDeck 덱 버튼까지 누르고, 전체 화면 게임이 앞에 오면 스스로 멈춥니다.",
+    "An Xbox controller as mouse and keyboard: stick cursor and scrolling, buttons for clicks, shortcuts, macros, volume and brightness — plus Rewynd replay saves and TapDeck deck buttons. It steps aside when a full-screen game is in front."
    ],
    "shots": [
     {
-     "src": "img/now/controlnow.png",
+     "src": "img/now/gripon.png",
      "alt": [
-      "ControlNow 버튼 배치",
-      "ControlNow button layout"
+      "GripOn 버튼 배치",
+      "GripOn button layout"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1102,
+     "h": 792
     }
    ],
-   "fx": "t-pad"
+   "was": "ControlNow"
   },
   {
    "name": "NoVRC",
-   "color": "#E03A4A",
+   "color": "#0B7470",
    "repo": "NoVRC",
    "site": "https://kgy9948.github.io/NoVRC/",
    "plat": [
@@ -295,19 +298,18 @@
      "w": 1100,
      "h": 770
     }
-   ],
-   "fx": "t-novrc"
+   ]
   },
   {
-   "name": "StoraNow",
-   "color": "#F59A12",
-   "repo": "StoraNow",
-   "site": "https://kgy9948.github.io/StoraNow/",
+   "name": "SpaceUp",
+   "color": "#2C7A2E",
+   "repo": "SpaceUp",
+   "site": "https://kgy9948.github.io/SpaceUp/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "StoraNow-*-Setup.exe",
+   "kdl": "SpaceUp-*-Setup.exe",
    "one": [
     "저장 공간을 되찾는 정리 앱",
     "Win back your disk space"
@@ -318,27 +320,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/storanow.png",
+     "src": "img/now/spaceup.png",
      "alt": [
-      "StoraNow 정크 정리",
-      "StoraNow junk cleanup"
+      "SpaceUp 정크 정리",
+      "SpaceUp junk cleanup"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1102,
+     "h": 772
     }
    ],
-   "fx": "t-stora"
+   "was": "StoraNow"
   },
   {
-   "name": "MemNow",
-   "color": "#C548D0",
-   "repo": "MemNow",
-   "site": "https://kgy9948.github.io/MemNow/",
+   "name": "MemUp",
+   "color": "#0B7470",
+   "repo": "MemUp",
+   "site": "https://kgy9948.github.io/MemUp/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "MemNow-*-Setup.exe",
+   "kdl": "MemUp-*-Setup.exe",
    "one": [
     "메모리 보기 · 누수 잡기",
     "See memory, catch leaks"
@@ -349,27 +351,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/memnow.png",
+     "src": "img/now/memup.png",
      "alt": [
-      "MemNow 프로세스 메모리",
-      "MemNow process memory"
+      "MemUp 프로세스 메모리",
+      "MemUp process memory"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1102,
+     "h": 772
     }
    ],
-   "fx": "t-mem"
+   "was": "MemNow"
   },
   {
-   "name": "NetNow",
-   "color": "#6CA81C",
-   "repo": "NetNow",
-   "site": "https://kgy9948.github.io/NetNow/",
+   "name": "FireGuard",
+   "color": "#3647C9",
+   "repo": "FireGuard",
+   "site": "https://kgy9948.github.io/FireGuard/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "NetNow-*-Setup.exe",
+   "kdl": "FireGuard-*-Setup.exe",
    "one": [
     "어떤 프로그램이 어느 문을 열었는지",
     "Which program opened which door"
@@ -380,27 +382,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/netnow.png",
+     "src": "img/now/fireguard.png",
      "alt": [
-      "NetNow 방화벽 상태",
-      "NetNow firewall status"
+      "FireGuard 방화벽 상태",
+      "FireGuard firewall status"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1182,
+     "h": 792
     }
    ],
-   "fx": "t-net"
+   "was": "NetNow"
   },
   {
-   "name": "MapNow",
-   "color": "#3E6FF2",
-   "repo": "MapNow",
-   "site": "https://kgy9948.github.io/MapNow/",
+   "name": "SwiftHaul",
+   "color": "#0A6FB8",
+   "repo": "SwiftHaul",
+   "site": "https://kgy9948.github.io/SwiftHaul/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "MapNow-*-Setup.exe",
+   "kdl": "SwiftHaul-*-Setup.exe",
    "one": [
     "빠른 복사 · 이동과 두 창 파일 관리자",
     "Fast copying and a two-pane file manager"
@@ -411,27 +413,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/mapnow.png",
+     "src": "img/now/swifthaul.png",
      "alt": [
-      "MapNow 두 창 파일 관리자",
-      "MapNow two-pane file manager"
+      "SwiftHaul 두 창 파일 관리자",
+      "SwiftHaul two-pane file manager"
      ],
      "w": 1240,
      "h": 811
     }
    ],
-   "fx": "t-map"
+   "was": "MapNow"
   },
   {
-   "name": "QSetNow",
-   "color": "#1DB3A0",
-   "repo": "QSetNow",
-   "site": "https://kgy9948.github.io/QSetNow/",
+   "name": "QuickSup",
+   "color": "#0B7470",
+   "repo": "QuickSup",
+   "site": "https://kgy9948.github.io/QuickSup/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "QSetNow-*-Setup.exe",
+   "kdl": "QuickSup-*-Setup.exe",
    "one": [
     "새 PC 를 한 번에 준비",
     "Set up a new PC in one go"
@@ -442,27 +444,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/qsetnow.png",
+     "src": "img/now/quicksup.png",
      "alt": [
-      "QSetNow 필수 프로그램",
-      "QSetNow essential programs"
+      "QuickSup 필수 프로그램",
+      "QuickSup essential programs"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1102,
+     "h": 772
     }
    ],
-   "fx": "t-qset"
+   "was": "QSetNow"
   },
   {
-   "name": "TaskNow",
-   "color": "#0FB5D0",
-   "repo": "TaskNow",
-   "site": "https://kgy9948.github.io/TaskNow/",
+   "name": "TapCare",
+   "color": "#6B3FD4",
+   "repo": "TapCare",
+   "site": "https://kgy9948.github.io/TapCare/",
    "plat": [
     "Android",
     "Android"
    ],
-   "kdl": "TaskNow-*.apk",
+   "kdl": "TapCare-*.apk",
    "one": [
     "배터리를 누가 먹는지, 무엇이 무거운지",
     "What drains your battery, what takes up space"
@@ -473,27 +475,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/tasknow.png",
+     "src": "img/now/tapcare.png",
      "alt": [
-      "TaskNow 배터리 · 저장 공간 · 메모리 화면",
-      "TaskNow battery, storage and memory screens"
+      "TapCare 배터리 · 저장 공간 · 메모리 화면",
+      "TapCare battery, storage and memory screens"
      ],
      "w": 1100,
      "h": 770
     }
    ],
-   "fx": "t-task"
+   "was": "TaskNow"
   },
   {
-   "name": "GOptiNow",
-   "color": "#3B4FF0",
-   "repo": "GOptiNow",
-   "site": "https://kgy9948.github.io/GOptiNow/",
+   "name": "GameSup",
+   "color": "#147A52",
+   "repo": "GameSup",
+   "site": "https://kgy9948.github.io/GameSup/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "GOptiNow-*-Setup.exe",
+   "kdl": "GameSup-*-Setup.exe",
    "one": [
     "게임 최적화, 되돌릴 수 있게",
     "Game optimization, fully undoable"
@@ -504,27 +506,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/goptinow.png",
+     "src": "img/now/gamesup.png",
      "alt": [
-      "GOptiNow 시스템 최적화 설정 화면",
-      "GOptiNow system optimization settings"
+      "GameSup 시스템 최적화 설정 화면",
+      "GameSup system optimization settings"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1122,
+     "h": 792
     }
    ],
-   "fx": "t-gopti"
+   "was": "GOptiNow"
   },
   {
-   "name": "ZipNow",
-   "color": "#E83E74",
-   "repo": "ZipNow",
-   "site": "https://kgy9948.github.io/ZipNow/",
+   "name": "PackRat",
+   "color": "#1F5BD8",
+   "repo": "PackRat",
+   "site": "https://kgy9948.github.io/PackRat/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "ZipNow-*-Setup.exe ZipNow-*.apk",
+   "kdl": "PackRat-*-Setup.exe PackRat-*.apk",
    "one": [
     "모든 코어로 압축 · 풀기",
     "Compress on every core"
@@ -535,27 +537,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/zipnow.png",
+     "src": "img/now/packrat.png",
      "alt": [
-      "ZipNow 압축 파일 열어 보기",
-      "ZipNow archive browser"
+      "PackRat 압축 파일 열어 보기",
+      "PackRat archive browser"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 1062,
+     "h": 752
     }
    ],
-   "fx": "t-zip"
+   "was": "ZipNow"
   },
   {
-   "name": "LauncherNow",
-   "color": "#4F6BFF",
-   "repo": "LauncherNow",
-   "site": "https://kgy9948.github.io/LauncherNow/",
+   "name": "NowDock",
+   "color": "#147A52",
+   "repo": "NowDock",
+   "site": "https://kgy9948.github.io/NowDock/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "LauncherNow-*-Setup.exe LauncherNow-*.apk",
+   "kdl": "NowDock-*-Setup.exe NowDock-*.apk",
    "one": [
     "Now 앱 설치 · 업데이트 · 연결을 한곳에서",
     "Install, update and connect every Now app"
@@ -566,27 +568,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/launchernow.png",
+     "src": "img/now/nowdock.png",
      "alt": [
-      "LauncherNow 내 앱",
-      "LauncherNow My apps"
+      "NowDock 내 앱",
+      "NowDock My apps"
      ],
      "w": 1080,
-     "h": 751
+     "h": 750
     }
    ],
-   "fx": "t-launch"
+   "was": "LauncherNow"
   },
   {
-   "name": "ShareNow",
-   "color": "#2F7FEA",
-   "repo": "ShareNow",
-   "site": "https://kgy9948.github.io/ShareNow/",
+   "name": "PassOver",
+   "color": "#3647C9",
+   "repo": "PassOver",
+   "site": "https://kgy9948.github.io/PassOver/",
    "plat": [
     "PC · Android · 웹 · Linux",
     "PC · Android · Web · Linux"
    ],
-   "kdl": "ShareNow-*-Setup.exe ShareNow-*.apk",
+   "kdl": "PassOver-*-Setup.exe PassOver-*.apk",
    "one": [
     "어떤 기기든, 앱이 없어도 바로",
     "Any device, no app needed"
@@ -597,16 +599,15 @@
    ],
    "shots": [
     {
-     "src": "img/now/sharenow.png",
+     "src": "img/now/passover.png",
      "alt": [
-      "ShareNow 받기 · 기기 화면",
-      "ShareNow receive and devices screen"
+      "PassOver 받기 · 기기 화면",
+      "PassOver receive and devices screen"
      ],
-     "w": 1036,
-     "h": 759
+     "w": 1020,
+     "h": 720
     }
    ],
-   "fx": "t-share",
    "links": [
     "pc",
     "phone",
@@ -619,20 +620,21 @@
       "웹으로 쓰기",
       "Use on the web"
      ],
-     "href": "https://kgy9948.github.io/ShareNow/app/"
+     "href": "https://kgy9948.github.io/PassOver/app/"
     }
-   ]
+   ],
+   "was": "ShareNow"
   },
   {
-   "name": "RemoteNow",
-   "color": "#2E8BFF",
-   "repo": "RemoteNow",
-   "site": "https://kgy9948.github.io/RemoteNow/",
+   "name": "FarHand",
+   "color": "#6B3FD4",
+   "repo": "FarHand",
+   "site": "https://kgy9948.github.io/FarHand/",
    "plat": [
     "Windows + Android + 웹",
     "Windows + Android + Web"
    ],
-   "kdl": "RemoteNow-*-Setup.exe RemoteNow-*.apk",
+   "kdl": "FarHand-*-Setup.exe FarHand-*.apk",
    "one": [
     "손가락으로 다루는 원격 데스크톱",
     "A remote desktop for your fingers"
@@ -643,66 +645,67 @@
    ],
    "shots": [
     {
-     "src": "img/now/remotenow.png",
+     "src": "img/now/farhand.png",
      "alt": [
-      "RemoteNow 실행 방식 설정",
-      "RemoteNow run mode settings"
+      "FarHand 실행 방식 설정",
+      "FarHand run mode settings"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 900,
+     "h": 640
     }
    ],
-   "fx": "t-remote",
    "links": [
     "pc",
     "phone",
     "web"
-   ]
+   ],
+   "was": "RemoteNow"
   },
   {
-   "name": "ClaNotiNow",
-   "color": "#3cb371",
-   "repo": "ClaNotiNow",
-   "site": "https://kgy9948.github.io/ClaNotiNow/",
+   "name": "PingMen",
+   "color": "#2C7A2E",
+   "repo": "PingMen",
+   "site": "https://kgy9948.github.io/PingMen/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "ClaNotiNow.exe ClaNotiNow-*.apk",
+   "kdl": "PingMen.exe PingMen-*.apk",
    "one": [
     "Claude Code 가 끝내면, 폰이 먼저 압니다",
     "When Claude Code is done, your phone knows first"
    ],
    "desc": [
-    "무엇을 어떻게 끝냈는지, 남은 질문 · 후속 작업, 사용량 80 · 90 · 99 · 100% 경고와 5시간 · 주간 초기화까지 폰으로. 종단간 암호화, DeckNow 실험실 플러그인으로도.",
-    "What Claude did and how, open questions and follow-ups, usage warnings at 80, 90, 99 and 100%, and 5-hour and weekly resets, on your phone. End-to-end encrypted, also as a DeckNow Labs plugin."
+    "무엇을 어떻게 끝냈는지, 남은 질문 · 후속 작업, 사용량 80 · 90 · 99 · 100% 경고와 5시간 · 주간 초기화까지 폰으로. 종단간 암호화, TapDeck 실험실 플러그인으로도.",
+    "What Claude did and how, open questions and follow-ups, usage warnings at 80, 90, 99 and 100%, and 5-hour and weekly resets, on your phone. End-to-end encrypted, also as a TapDeck Labs plugin."
    ],
    "shots": [
     {
-     "src": "img/clanotinow_notif.png",
+     "src": "img/pingmen_notif.png",
      "alt": [
-      "ClaNotiNow 알림: 작업 완료, 답 필요, 사용량",
-      "ClaNotiNow alerts: done, needs an answer, usage"
+      "PingMen 알림: 작업 완료, 답 필요, 사용량",
+      "PingMen alerts: done, needs an answer, usage"
      ],
-     "w": 720,
-     "h": 267
+     "w": 540,
+     "h": 490
     }
    ],
    "links": [
     "pc",
     "phone"
-   ]
+   ],
+   "was": "ClaNotiNow"
   },
   {
-   "name": "AlarmNow",
-   "color": "#F2A505",
-   "repo": "AlarmNow",
-   "site": "https://kgy9948.github.io/AlarmNow/",
+   "name": "WakeMesh",
+   "color": "#8A35BF",
+   "repo": "WakeMesh",
+   "site": "https://kgy9948.github.io/WakeMesh/",
    "plat": [
     "Windows + Android + 워치",
     "Windows + Android + watch"
    ],
-   "kdl": "AlarmNow-*-Setup.exe AlarmNow-*.apk",
+   "kdl": "WakeMesh-*-Setup.exe WakeMesh-*.apk",
    "one": [
     "어디서 울리든 모든 기기에서",
     "Every alarm, on every device"
@@ -713,32 +716,32 @@
    ],
    "shots": [
     {
-     "src": "img/now/alarmnow.png",
+     "src": "img/now/wakemesh.png",
      "alt": [
-      "AlarmNow 알람 목록",
-      "AlarmNow alarm list"
+      "WakeMesh 알람 목록",
+      "WakeMesh alarm list"
      ],
-     "w": 1100,
-     "h": 770
+     "w": 982,
+     "h": 752
     }
    ],
-   "fx": "t-alarm",
    "links": [
     "pc",
     "phone",
     "watch"
-   ]
+   ],
+   "was": "AlarmNow"
   },
   {
-   "name": "EditNow",
-   "color": "#e4577a",
-   "repo": "EditNow",
-   "site": "https://kgy9948.github.io/EditNow/",
+   "name": "CutSmith",
+   "color": "#B62779",
+   "repo": "CutSmith",
+   "site": "https://kgy9948.github.io/CutSmith/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "EditNow-*-Setup.exe",
+   "kdl": "CutSmith-*-Setup.exe",
    "one": [
     "자를 곳은 언제나 지금, 화면 한가운데",
     "The cut is always now, right in the middle"
@@ -749,26 +752,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/editnow.png",
+     "src": "img/now/cutsmith.png",
      "alt": [
-      "EditNow 편집 화면",
-      "EditNow editing screen"
+      "CutSmith 편집 화면",
+      "CutSmith editing screen"
      ],
-     "w": 1322,
-     "h": 872
+     "w": 1240,
+     "h": 818
     }
-   ]
+   ],
+   "was": "EditNow"
   },
   {
-   "name": "DNCNow",
-   "color": "#c43aa6",
-   "repo": "DNCNow",
-   "site": "https://kgy9948.github.io/DNCNow/",
+   "name": "DropIn",
+   "color": "#D1364A",
+   "repo": "DropIn",
+   "site": "https://kgy9948.github.io/DropIn/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "DNCNow-*-Setup.exe",
+   "kdl": "DropIn-*-Setup.exe",
    "one": [
     "붙여 넣으면 받고, 고르면 바꾸고",
     "Paste to download, pick to convert"
@@ -779,26 +783,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/dncnow.png",
+     "src": "img/now/dropin.png",
      "alt": [
-      "DNCNow 받기 화면",
-      "DNCNow download screen"
+      "DropIn 받기 화면",
+      "DropIn download screen"
      ],
      "w": 1100,
      "h": 771
     }
-   ]
+   ],
+   "was": "DNCNow"
   },
   {
-   "name": "StackNow",
-   "color": "#d9963e",
-   "repo": "StackNow",
-   "site": "https://kgy9948.github.io/StackNow/",
+   "name": "JustStack",
+   "color": "#C74B0A",
+   "repo": "JustStack",
+   "site": "https://kgy9948.github.io/JustStack/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "StackNow-*-Setup.exe StackNow-*.apk",
+   "kdl": "JustStack-*-Setup.exe JustStack-*.apk",
    "one": [
     "결을 이어 녹이는 낙하 블록 퍼즐",
     "A falling-block puzzle about joining grain"
@@ -809,27 +814,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/stacknow.png",
+     "src": "img/now/juststack.png",
      "alt": [
-      "StackNow 물결 · 돌결 덩이가 이어진 판",
-      "StackNow board with wave and stone bonds"
+      "JustStack 물결 · 돌결 덩이가 이어진 판",
+      "JustStack board with wave and stone bonds"
      ],
-     "w": 1322,
-     "h": 872
+     "w": 1240,
+     "h": 818
     }
    ],
-   "fx": "t-stack"
+   "was": "StackNow"
   },
   {
-   "name": "PinbNow",
-   "color": "#ff8a3c",
-   "repo": "PinbNow",
-   "site": "https://kgy9948.github.io/PinbNow/",
+   "name": "JustPin",
+   "color": "#BE3B1F",
+   "repo": "JustPin",
+   "site": "https://kgy9948.github.io/JustPin/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "PinbNow-*-Setup.exe",
+   "kdl": "JustPin-*-Setup.exe",
    "one": [
     "야시장에서 치는 핀볼",
     "Pinball at a night market"
@@ -840,27 +845,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/pinbnow.png",
+     "src": "img/now/justpin.png",
      "alt": [
-      "PinbNow 등불 장터 테이블과 점수판",
-      "PinbNow Lantern Market table and scoreboard"
+      "JustPin 등불 장터 테이블과 점수판",
+      "JustPin Lantern Market table and scoreboard"
      ],
-     "w": 1152,
-     "h": 900
+     "w": 1240,
+     "h": 775
     }
    ],
-   "fx": "t-pinb"
+   "was": "PinbNow"
   },
   {
-   "name": "RhythmNow",
-   "color": "#8dbb1e",
-   "repo": "RhythmNow",
-   "site": "https://kgy9948.github.io/RhythmNow/",
+   "name": "RhyMiX",
+   "color": "#BE3B1F",
+   "repo": "RhyMiX",
+   "site": "https://kgy9948.github.io/RhyMiX/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "RhythmNow-*-Setup.exe",
+   "kdl": "RhyMiX-*-Setup.exe",
    "one": [
     "한 곡 안에서 화면이 열두 가지로 바뀌는 4키 리듬게임",
     "A four-key rhythm game with twelve views in one song"
@@ -871,27 +876,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/rhythmnow.png",
+     "src": "img/now/rhymix.png",
      "alt": [
-      "RhythmNow 굽이치는 네 갈래 길을 따라 음이 다가오는 화면",
-      "RhythmNow notes approaching along four winding paths"
+      "RhyMiX 굽이치는 네 갈래 길을 따라 음이 다가오는 화면",
+      "RhyMiX notes approaching along four winding paths"
      ],
      "w": 1152,
-     "h": 900
+     "h": 720
     }
    ],
-   "fx": "t-rhy"
+   "was": "RhythmNow"
   },
   {
-   "name": "ShootNow",
-   "color": "#2fb8c6",
-   "repo": "ShootNow",
-   "site": "https://kgy9948.github.io/ShootNow/",
+   "name": "JustShoot",
+   "color": "#B25406",
+   "repo": "JustShoot",
+   "site": "https://kgy9948.github.io/JustShoot/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "ShootNow-*-Setup.exe",
+   "kdl": "JustShoot-*-Setup.exe",
    "one": [
     "하늘 도시 테세라를 되찾아라",
     "Take back the sky city of Tessera"
@@ -902,27 +907,27 @@
    ],
    "shots": [
     {
-     "src": "img/now/shootnow.png",
+     "src": "img/now/justshoot.png",
      "alt": [
-      "ShootNow 메인 화면",
-      "ShootNow main screen"
+      "JustShoot 메인 화면",
+      "JustShoot main screen"
      ],
-     "w": 1152,
-     "h": 900
+     "w": 1240,
+     "h": 859
     }
    ],
-   "fx": "t-tinp"
+   "was": "ShootNow"
   },
   {
-   "name": "HarborNow",
-   "color": "#ffb84a",
-   "repo": "HarborNow",
-   "site": "https://kgy9948.github.io/HarborNow/",
+   "name": "JustHarbor",
+   "color": "#C74B0A",
+   "repo": "JustHarbor",
+   "site": "https://kgy9948.github.io/JustHarbor/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "HarborNow-*-Setup.exe",
+   "kdl": "JustHarbor-*-Setup.exe",
    "one": [
     "등대 빛 하나로 배를 항구까지",
     "Bring ships home with one beam of light"
@@ -933,20 +938,20 @@
    ],
    "shots": [
     {
-     "src": "img/now/harbornow.png",
+     "src": "img/now/justharbor.png",
      "alt": [
-      "HarborNow 안개 낀 밤바다와 등대 빛",
-      "HarborNow lighthouse beam on a foggy night sea"
+      "JustHarbor 안개 낀 밤바다와 등대 빛",
+      "JustHarbor lighthouse beam on a foggy night sea"
      ],
-     "w": 1152,
-     "h": 900
+     "w": 1240,
+     "h": 859
     }
    ],
-   "fx": "t-harb"
+   "was": "HarborNow"
   },
   {
    "name": "TINP",
-   "color": "#1fa595",
+   "color": "#B25406",
    "repo": "TINP",
    "site": "https://kgy9948.github.io/TINP/",
    "plat": [
@@ -956,10 +961,10 @@
    "kdl": "TINP-*-world.zip",
    "go": [
     [
-     "LauncherNow로 설치",
-     "Install with LauncherNow"
+     "NowDock으로 설치",
+     "Install with NowDock"
     ],
-    "https://kgy9948.github.io/LauncherNow/"
+    "https://kgy9948.github.io/NowDock/"
    ],
    "one": [
     "모드 없이 바닐라 마인크래프트에서 하는 FPS",
@@ -979,19 +984,18 @@
      "w": 1280,
      "h": 642
     }
-   ],
-   "fx": "t-tpack"
+   ]
   },
   {
-   "name": "PlayNowStream",
-   "color": "#C64BC8",
-   "repo": "PlayNowStream",
-   "site": "https://kgy9948.github.io/PlayNowStream/",
+   "name": "CouchOn Stream",
+   "color": "#B62779",
+   "repo": "CouchOnStream",
+   "site": "https://kgy9948.github.io/CouchOnStream/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "PlayNowStream-*-Setup.exe",
+   "kdl": "CouchOnStream-*-Setup.exe",
    "one": [
     "런처 없이, 게임 스트리밍만",
     "Just the game streaming, no launcher"
@@ -1002,37 +1006,37 @@
    ],
    "shots": [
     {
-     "src": "img/now/playnowstream.png",
+     "src": "img/now/couchonstream.png",
      "alt": [
-      "PlayNow Stream 접속 화면",
-      "PlayNow Stream connect page"
+      "CouchOn Stream 접속 화면",
+      "CouchOn Stream connect page"
      ],
-     "w": 1082,
-     "h": 772
+     "w": 1080,
+     "h": 771
     }
    ],
-   "fx": "t-pstream",
    "more": [
     {
      "label": [
       "Android",
       "Android"
      ],
-     "repo": "PlayNowAndroid",
-     "kdl": "PlayNow-Stream-*-arm64-v8a.apk PlayNow-Stream-*-armeabi-v7a.apk PlayNow-Stream-*-x86_64.apk PlayNow-Stream-*-x86.apk"
+     "repo": "CouchOnAndroid",
+     "kdl": "CouchOn-Stream-*-arm64-v8a.apk CouchOn-Stream-*-armeabi-v7a.apk CouchOn-Stream-*-x86_64.apk CouchOn-Stream-*-x86.apk"
     }
-   ]
+   ],
+   "was": "PlayNow Stream"
   },
   {
-   "name": "SNCNow",
-   "color": "#4A97E6",
-   "repo": "SNCNow",
-   "site": "https://kgy9948.github.io/SNCNow/",
+   "name": "SyncPier",
+   "color": "#1F5BD8",
+   "repo": "SyncPier",
+   "site": "https://kgy9948.github.io/SyncPier/",
    "plat": [
     "Windows + Android",
     "Windows + Android"
    ],
-   "kdl": "SNCNow-*-Setup.exe SNCNow-*.apk",
+   "kdl": "SyncPier-*-Setup.exe SyncPier-*.apk",
    "one": [
     "파일 서버와 파일 전송을 한 앱으로",
     "File server and file transfer in one app"
@@ -1043,20 +1047,20 @@
    ],
    "shots": [
     {
-     "src": "img/now/sncnow.png",
+     "src": "img/now/syncpier.png",
      "alt": [
-      "SNCNow 두 창 파일 전송",
-      "SNCNow dual-pane transfer"
+      "SyncPier 두 창 파일 전송",
+      "SyncPier dual-pane transfer"
      ],
      "w": 1220,
      "h": 831
     }
    ],
-   "fx": "t-snc",
    "links": [
     "pc",
     "phone"
-   ]
+   ],
+   "was": "SNCNow"
   }
  ]
 }
