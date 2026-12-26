@@ -51,6 +51,7 @@
     "TapCare",
     "GameSup",
     "PackRat",
+    "JustInstallrn",
     "RackUp",
     "NowDock"
    ]
@@ -1131,6 +1132,39 @@
    ],
    "links": [
     "pc",
+    "phone"
+   ]
+  },
+  {
+   "name": "JustInstallrn",
+   "color": "#6B3FD4",
+   "repo": "JustInstallrn",
+   "site": "https://kgy9948.github.io/JustInstallrn/",
+   "plat": [
+    "Android",
+    "Android"
+   ],
+   "kdl": "JustInstallrn-*.apk",
+   "one": [
+    "안드로이드 앱, 내 뜻대로 설치",
+    "Install Android apps your way"
+   ],
+   "desc": [
+    "설치하기 전에 서명과 권한을 보여 주고, 필요하면 바꿔서 설치하고, 마음에 안 들면 옛 버전으로 돌아갑니다. Google 의 '개발자 확인' 이 무엇인지 알려 주고, 막혀도 Android 가 허락하는 방법으로 설치하게 돕습니다.",
+    "Shows the signer and permissions before you install, changes the app first if you like, and takes you back to an old version. Explains Google's developer verification and helps you install the ways Android still allows."
+   ],
+   "shots": [
+    {
+     "src": "img/now/justinstallrn.png",
+     "alt": [
+      "JustInstallrn 개발자 확인 화면과 설치 전 미리 보기",
+      "JustInstallrn: developer verification page and preview before installing"
+     ],
+     "w": 1100,
+     "h": 717
+    }
+   ],
+   "links": [
     "phone"
    ]
   },
