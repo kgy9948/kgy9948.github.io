@@ -53,6 +53,7 @@
     "PackRat",
     "JustInstallrn",
     "RackUp",
+    "TinyTree",
     "NowDock"
    ]
   },
@@ -1195,6 +1196,43 @@
      ],
      "w": 1220,
      "h": 771
+    }
+   ]
+  },
+  {
+   "name": "TinyTree",
+   "color": "#1F6B45",
+   "repo": "TinyTree",
+   "site": "https://kgy9948.github.io/TinyTree/",
+   "plat": [
+    "ESP32 보드",
+    "ESP32 board"
+   ],
+   "kdl": "tinytree-cs-l-c6-*-full.bin",
+   "go": [
+    [
+     "내 보드에 맞는 파일",
+     "Files for your board"
+    ],
+    "https://kgy9948.github.io/TinyTree/#get"
+   ],
+   "one": [
+    "손바닥만 한 보드가 PC 를 지키는 작은 서버로",
+    "A palm-sized board that looks after your PCs"
+   ],
+   "desc": [
+    "ESP32 보드 하나로 꺼진 PC 를 깨우고, 상태를 지켜보고, 밖에서도 들어갑니다. 노트 · 그림판 · 게임도 브라우저에서. SD 카드와 LCD 가 달린 보드용도 있습니다(이 둘은 아직 실물에서 확인하지 않았습니다).",
+    "One ESP32 board wakes your PCs, watches them and lets you in from outside, with notes, paint and games in the browser. There are builds for boards with an SD card and an LCD too (those two are not checked on real hardware yet)."
+   ],
+   "shots": [
+    {
+     "src": "img/now/tinytree.png",
+     "alt": [
+      "TinyTree 홈 화면 (예시 자료)",
+      "TinyTree home screen (demo data)"
+     ],
+     "w": 1220,
+     "h": 762
     }
    ]
   }
