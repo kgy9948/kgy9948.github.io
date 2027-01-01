@@ -46,9 +46,8 @@
     "ManageUp",
     "FireGuard",
     "SwiftHaul",
-    "QuickSup",
+    "OneClickSet",
     "TapCare",
-    "GameSup",
     "PackRat",
     "JustInstallrn",
     "RackUp",
@@ -397,35 +396,35 @@
    "was": "MapNow"
   },
   {
-   "name": "QuickSup",
-   "color": "#0B7470",
-   "repo": "QuickSup",
-   "site": "https://kgy9948.github.io/QuickSup/",
+   "name": "OneClickSet",
+   "color": "#147A52",
+   "repo": "OneClickSet",
+   "site": "https://kgy9948.github.io/OneClickSet/",
    "plat": [
     "Windows",
     "Windows"
    ],
-   "kdl": "QuickSup-*-Setup.exe",
+   "kdl": "OneClickSet-*-Setup.exe",
    "one": [
-    "새 PC 를 한 번에 준비",
-    "Set up a new PC in one go"
+    "새 PC 와 Windows 설정을 한 번에, 되돌릴 수 있게",
+    "New PC and Windows settings in one click, undoable"
    ],
    "desc": [
-    "프로그램 122종을 분류별로 골라 한 번에 설치 · 업데이트하고, 드라이버를 확인하고, 게임 · 작업 · 사무에 맞게 Windows 를 최적화합니다. 쓰지 않는 기본 앱도 골라 지우고 되돌릴 수 있습니다.",
-    "Pick from 122 programs by category and install or update them in one go, check drivers and tune Windows for gaming, work or office. Remove built-in apps you never use, and undo it later."
+    "새 PC 를 준비하던 QuickSup 과 게임 설정을 맞추던 GameSup 을 하나로 합쳤습니다. 목적을 고르면 바뀌는 값이 모두 나오고, 한 번 눌러 바꾸고, 한곳에서 원래대로 되돌립니다. 프로그램 122종 설치와 게임 프로필도 그대로 있고, 예전 두 앱에서 바꾼 것도 되돌릴 수 있습니다.",
+    "QuickSup for a new PC and GameSup for game settings in one app. Pick a goal, see every value that will change, change it with one click and undo it from one place. The 122 programs and game profiles are still here, and what you changed with the two old apps can be undone too."
    ],
    "shots": [
     {
-     "src": "img/now/quicksup.png",
+     "src": "img/now/oneclickset.png",
      "alt": [
-      "QuickSup 필수 프로그램",
-      "QuickSup essential programs"
+      "OneClickSet 원클릭",
+      "OneClickSet One click"
      ],
-     "w": 1102,
-     "h": 772
+     "w": 1182,
+     "h": 852
     }
    ],
-   "was": "QSetNow"
+   "was": "QuickSup · GameSup"
   },
   {
    "name": "TapCare",
@@ -457,37 +456,6 @@
     }
    ],
    "was": "TaskNow"
-  },
-  {
-   "name": "GameSup",
-   "color": "#147A52",
-   "repo": "GameSup",
-   "site": "https://kgy9948.github.io/GameSup/",
-   "plat": [
-    "Windows",
-    "Windows"
-   ],
-   "kdl": "GameSup-*-Setup.exe",
-   "one": [
-    "게임 최적화, 되돌릴 수 있게",
-    "Game optimization, fully undoable"
-   ],
-   "desc": [
-    "게임에 중요한 Windows 설정 34가지를 지금 값 · 권장 값 · 위험도와 함께 보고 바꿉니다. 원래 값을 백업해 전부 되돌릴 수 있고, 게임마다 우선순위 · 코어 · 전원 · 메모리를 따로 정합니다.",
-    "See and change 34 Windows settings that matter for games, with current value, recommended value and risk. Every original value is backed up, and each game gets its own priority, cores, power and memory."
-   ],
-   "shots": [
-    {
-     "src": "img/now/gamesup.png",
-     "alt": [
-      "GameSup 시스템 최적화 설정 화면",
-      "GameSup system optimization settings"
-     ],
-     "w": 1122,
-     "h": 792
-    }
-   ],
-   "was": "GOptiNow"
   },
   {
    "name": "PackRat",
