@@ -60,7 +60,9 @@ def main():
         for r in rels:
             if r.get('draft'): continue
             # 최근 6개 + (이름이 바뀐 저장소면) 옛 이름의 파일이 든 가장 새 릴리스: 그 뒤로 많이 나와도 옛 버전이 업데이트할 수 있게
-            if len(keep) >= PER_REPO and not any(has_old(r, f) and not any(has_old(k, f) for k in keep) for f in olds): continue
+            # Keep the newest stable release even after a series of previews.
+            need_stable = not r.get('prerelease') and not any(not k['prerelease'] for k in keep)
+            if len(keep) >= PER_REPO and not need_stable and not any(has_old(r, f) and not any(has_old(k, f) for k in keep) for f in olds): continue
             keep.append({
                 'tag_name': r['tag_name'], 'name': r.get('name') or '', 'html_url': r['html_url'],
                 'published_at': r.get('published_at'), 'prerelease': bool(r.get('prerelease')),
