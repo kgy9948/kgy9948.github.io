@@ -1,5 +1,5 @@
 {
-  "version": 44,
+  "version": 45,
   "flagNames": ["관리자 권한", "자동 실행", "런처에서 실행", "런처에서 관리", "런처에서 업데이트", "자체 자동 업데이트", "추가 테마", "클로드 에디션 테마", "CLI"],
   "apps": [
     {
@@ -194,6 +194,44 @@
       "mobile": {
         "package": "com.namulabs.phoneonpc",
         "apk": "^PhoneOnPc-[\\d.]+\\.apk$"
+      }
+    },
+    {
+      "id": "CTRLon",
+      "name": "CTRLon",
+      "repo": "kgy9948/CTRLon",
+      "color": "#5C6E00",
+      "group": "pc",
+      "zone": "mix",
+      "desc": "폰을 PC · 노트북 · 태블릿의 게임패드 · 키보드 · 마우스로 (블루투스 · USB 케이블, 폰 네 대까지)",
+      "descEn": "Your phone as a gamepad, keyboard and mouse for PCs, laptops and tablets (Bluetooth or USB cable, up to four phones)",
+      "flags": [
+        "X",
+        "O:선택",
+        "O",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "O"
+      ],
+      "install": {
+        "type": "setup",
+        "asset": "^CTRLon-[\\d.]+-Setup\\.exe$",
+        "args": "/S"
+      },
+      "key": "CTRLon",
+      "exe": "CTRLon.exe",
+      "linux": {
+        "asset": "^CTRLon-[\\d.]+-linux-{arch}\\.AppImage$",
+        "cmd": "ctrlon",
+        "cli": true
+      },
+      "site": "https://kgy9948.github.io/CTRLon/",
+      "mobile": {
+        "package": "com.namulabs.ctrlon",
+        "apk": "^CTRLon-[\\d.]+\\.apk$"
       }
     },
     {

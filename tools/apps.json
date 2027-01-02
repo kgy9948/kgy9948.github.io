@@ -66,6 +66,7 @@
     "PassOver",
     "FarHand",
     "PhoneOnPc",
+    "CTRLon",
     "PingMen",
     "WakeMesh",
     "ConNet",
@@ -634,6 +635,40 @@
    "links": [
     "pc",
     "phone"
+   ]
+  },
+  {
+   "name": "CTRLon",
+   "color": "#5C6E00",
+   "repo": "CTRLon",
+   "site": "https://kgy9948.github.io/CTRLon/",
+   "plat": [
+    "Android + Windows + Linux",
+    "Android + Windows + Linux"
+   ],
+   "kdl": "CTRLon-*.apk CTRLon-*-Setup.exe",
+   "one": [
+    "주머니 속 폰이 컨트롤러로",
+    "The phone in your pocket, now a controller"
+   ],
+   "desc": [
+    "폰을 PC, 노트북, 태블릿의 게임패드와 키보드, 마우스로 씁니다. 블루투스면 상대에 설치할 것이 없고, 케이블을 꽂으면 게임의 진동까지 돌아옵니다. 폰 네 대가 저마다 다른 플레이어가 될 수도 있습니다.",
+    "Turns your phone into a gamepad, keyboard and mouse for PCs, laptops and tablets. Over Bluetooth there is nothing to install on the other side; with a cable the game's rumble comes back too. Up to four phones can play together."
+   ],
+   "shots": [
+    {
+     "src": "img/now/ctrlon.png",
+     "alt": [
+      "CTRLon 컨트롤러 화면",
+      "A controller layout in CTRLon"
+     ],
+     "w": 1100,
+     "h": 495
+    }
+   ],
+   "links": [
+    "phone",
+    "pc"
    ]
   },
   {
