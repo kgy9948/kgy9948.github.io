@@ -1,5 +1,5 @@
 {
-  "version": 46,
+  "version": 47,
   "flagNames": ["관리자 권한", "자동 실행", "런처에서 실행", "런처에서 관리", "런처에서 업데이트", "자체 자동 업데이트", "추가 테마", "클로드 에디션 테마", "CLI"],
   "apps": [
     {
@@ -266,6 +266,45 @@
       "mobile": {
         "package": "com.namulabs.ctrlon",
         "apk": "^CTRLon-[\\d.]+\\.apk$"
+      }
+    },
+    {
+      "id": "NetVye",
+      "name": "NetVye",
+      "repo": "kgy9948/NetVye",
+      "linux": {
+        "asset": "^NetVye-[\\d.]+-linux-{arch}\\.AppImage$",
+        "cmd": "netvye",
+        "cli": true
+      },
+      "color": "#0B7A93",
+      "group": "pc",
+      "zone": "mix",
+      "desc": "암호화 DNS · 광고와 서비스 차단 · HTTPS 우회 · VPN Gate · WireGuard · OpenVPN · Tailscale 을 스위치 하나로",
+      "descEn": "Encrypted DNS, blocking of ads and whole services, HTTPS bypass, VPN Gate, WireGuard, OpenVPN and Tailscale under one switch",
+      "flags": [
+        "X",
+        "O:선택",
+        "O",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "O"
+      ],
+      "install": {
+        "type": "setup",
+        "asset": "^NetVye-[\\d.]+-Setup\\.exe$",
+        "args": "/S"
+      },
+      "key": "NetVye",
+      "exe": "NetVye.exe",
+      "cli": "NetVye",
+      "site": "https://kgy9948.github.io/NetVye/",
+      "mobile": {
+        "package": "com.namulabs.netvye",
+        "apk": "^NetVye-[\\d.]+-android\\.apk$"
       }
     },
     {

@@ -71,6 +71,7 @@
     "PingMen",
     "WakeMesh",
     "ConNet",
+    "NetVye",
     "Midias"
    ]
   }
@@ -1140,6 +1141,36 @@
     "pc",
     "phone",
     "web"
+   ]
+  },
+  {
+   "name": "NetVye",
+   "color": "#0B7A93",
+   "repo": "NetVye",
+   "site": "https://kgy9948.github.io/NetVye/",
+   "plat": [
+    "Windows + Android · Linux",
+    "Windows + Android · Linux"
+   ],
+   "kdl": "NetVye-*-Setup.exe NetVye-*-android.apk",
+   "one": [
+    "연결을 돌보는 일을 스위치 하나로",
+    "One switch to look after your connection"
+   ],
+   "desc": [
+    "사이트 이름 찾기(DNS)를 암호화하고, 광고와 추적을 막고, WireGuard · OpenVPN · Tailscale · VPN Gate 에 연결합니다. 끄면 전부 원래대로 돌아옵니다. Windows 에서는 브라우저와 프록시 설정을 따르는 프로그램에서 작동합니다.",
+    "Encrypts name lookups (DNS), blocks ads and trackers, and connects WireGuard, OpenVPN, Tailscale and VPN Gate. Switch it off and everything is as it was. On Windows it covers browsers and programs that follow the proxy setting."
+   ],
+   "shots": [
+    {
+     "src": "img/now/netvye.png",
+     "alt": [
+      "NetVye 홈 (예시 화면)",
+      "NetVye home (sample data)"
+     ],
+     "w": 1100,
+     "h": 783
+    }
    ]
   },
   {
