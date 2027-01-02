@@ -1,5 +1,5 @@
 {
-  "version": 45,
+  "version": 46,
   "flagNames": ["관리자 권한", "자동 실행", "런처에서 실행", "런처에서 관리", "런처에서 업데이트", "자체 자동 업데이트", "추가 테마", "클로드 에디션 테마", "CLI"],
   "apps": [
     {
@@ -40,6 +40,40 @@
       "key": "QuickSup", "exe": "QuickSup.exe", "cli": "QuickSup",
       "site": "https://kgy9948.github.io/QuickSup/",
       "was": [{"name": "QSetNow", "key": "QSetNow", "exe": "QSetNow.exe", "cli": "QSetNow"}]
+    },
+    {
+      "id": "QubUp",
+      "name": "QubUp",
+      "repo": "kgy9948/QubUp",
+      "color": "#0A6FB8",
+      "group": "pc",
+      "zone": "fix",
+      "desc": "USB · 외장 디스크 · 메모리 카드를 꽂으면 정해 둔 파일을 정해 둔 곳으로 복사 · 이동 · 업로드 (되읽어 확인)",
+      "descEn": "Plug in a USB drive, disk or memory card and chosen files are copied, moved or uploaded to where you set (verified by reading back)",
+      "flags": [
+        "X",
+        "O:선택",
+        "O",
+        "O",
+        "O",
+        "X",
+        "X",
+        "X",
+        "O"
+      ],
+      "install": {
+        "type": "setup",
+        "asset": "^QubUp-[\\d.]+-Setup\\.exe$",
+        "args": "/S"
+      },
+      "key": "QubUp",
+      "exe": "QubUp.exe",
+      "cli": "qubup",
+      "site": "https://kgy9948.github.io/QubUp/",
+      "mobile": {
+        "package": "com.namulabs.qubup",
+        "apk": "^QubUp-[\\d.]+-android\\.apk$"
+      }
     },
     {
       "id": "ZipNow", "name": "PackRat", "repo": "kgy9948/PackRat", "color": "#1F5BD8", "group": "pc", "zone": "fix",

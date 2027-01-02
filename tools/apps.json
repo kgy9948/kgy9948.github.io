@@ -49,6 +49,7 @@
     "OneClickSet",
     "TapCare",
     "PackRat",
+    "QubUp",
     "JustInstallrn",
     "RackUp",
     "NowDock"
@@ -489,6 +490,40 @@
     }
    ],
    "was": "ZipNow"
+  },
+  {
+   "name": "QubUp",
+   "color": "#0A6FB8",
+   "repo": "QubUp",
+   "site": "https://kgy9948.github.io/QubUp/",
+   "plat": [
+    "Windows + Android",
+    "Windows + Android"
+   ],
+   "kdl": "QubUp-*-Setup.exe QubUp-*-android.apk",
+   "one": [
+    "꽂으면 알아서 옮깁니다",
+    "Plug it in, it does the rest"
+   ],
+   "desc": [
+    "USB 메모리 · 외장 디스크 · 메모리 카드를 꽂으면 정해 둔 파일을 정해 둔 곳으로 복사하거나 옮기거나 올립니다. 처음에는 늘 목록을 보여 드리고, 사본은 되읽어 원본과 맞춰 봅니다. 휴대폰에 꽂은 카드와 USB 도 됩니다.",
+    "Plug in a USB drive, disk or memory card and chosen files are copied, moved or uploaded to where you decided. The first time you always see the list, and every copy is read back and compared. It works for cards and drives plugged into a phone too."
+   ],
+   "shots": [
+    {
+     "src": "img/now/qubup.png",
+     "alt": [
+      "QubUp 의 '지금' 화면",
+      "QubUp's Now page"
+     ],
+     "w": 1100,
+     "h": 733
+    }
+   ],
+   "links": [
+    "pc",
+    "phone"
+   ]
   },
   {
    "name": "NowDock",
