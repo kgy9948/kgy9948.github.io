@@ -65,6 +65,7 @@
     "SyncPier",
     "PassOver",
     "FarHand",
+    "PhoneOnPc",
     "PingMen",
     "WakeMesh",
     "ConNet",
@@ -602,6 +603,40 @@
    "was": "RemoteNow"
   },
   {
+   "name": "PhoneOnPc",
+   "color": "#8A35BF",
+   "repo": "PhoneOnPc",
+   "site": "https://kgy9948.github.io/PhoneOnPc/",
+   "plat": [
+    "Windows + Android",
+    "Windows + Android"
+   ],
+   "kdl": "PhoneOnPc-*-Setup.exe PhoneOnPc-*.apk",
+   "one": [
+    "폰은 책상에 두고 PC 에서",
+    "Leave the phone, use your PC"
+   ],
+   "desc": [
+    "안드로이드 폰의 화면을 PC 창으로 띄워 마우스와 키보드로 쓰고, 파일을 끌어다 놓고, 앱을 한꺼번에 정리합니다. 케이블이나 Wi-Fi 로 연결하며, 폰에서 다른 폰이나 TV 를 다룰 수도 있습니다.",
+    "Opens your Android phone's screen in a window for mouse and keyboard, moves files by drag and drop, and tidies up apps in one go. Connects by cable or Wi-Fi, and a phone can control other phones and TVs too."
+   ],
+   "shots": [
+    {
+     "src": "img/now/phoneonpc.png",
+     "alt": [
+      "PhoneOnPc 로 본 폰 화면",
+      "A phone's screen in PhoneOnPc"
+     ],
+     "w": 1100,
+     "h": 717
+    }
+   ],
+   "links": [
+    "pc",
+    "phone"
+   ]
+  },
+  {
    "name": "PingMen",
    "color": "#2C7A2E",
    "repo": "PingMen",
@@ -678,17 +713,17 @@
    "repo": "CutSmith",
    "site": "https://kgy9948.github.io/CutSmith/",
    "plat": [
-    "Windows",
-    "Windows"
+    "Windows + Android",
+    "Windows + Android"
    ],
-   "kdl": "CutSmith-*-Setup.exe",
+   "kdl": "CutSmith-*-Setup.exe CutSmith-*.apk",
    "one": [
     "자를 곳은 언제나 지금, 화면 한가운데",
     "The cut is always now, right in the middle"
    ],
    "desc": [
-    "지금 선을 가운데에 두고 필름을 밀어 자르고 잇는 영상 편집기. 화질 손실 없이 내보내고, GPU 가속과 적은 메모리로 큰 영상도 다룹니다. 가볍게 자르는 <b>Cuts</b>, 트랙 · 멀티캠 · 말소리 자동 자막 · 화면 녹화의 <b>Edits</b>, 크로마키 · 효과 84가지 · 펜 마스크의 <b>Acts</b> 를 오가며 씁니다.",
-    "A video editor that keeps the Now line in the middle while you slide the film to cut and join. Exports without losing quality, uses the GPU and stays light on memory. Switch between <b>Cuts</b> for quick trims, <b>Edits</b> for tracks, multicam, captions from speech and screen recording, and <b>Acts</b> for chroma key, pen masks and 84 effects."
+    "지금 선을 가운데에 두고 필름을 밀어 자르고 잇는 영상 편집기. 화질 손실 없이 내보내고, GPU 가속과 적은 메모리로 큰 영상도 다룹니다. 가볍게 자르는 <b>Cuts</b>, 트랙 · 멀티캠 · 말소리 자동 자막 · 화면 녹화의 <b>Edits</b>, 크로마키 · 효과 84가지 · 펜 마스크의 <b>Acts</b> 를 오가며 씁니다. 폰에서 고르고 자른 뒤 PC 로 넘기는 Android 앱도 있습니다.",
+    "A video editor that keeps the Now line in the middle while you slide the film to cut and join. Exports without losing quality, uses the GPU and stays light on memory. Switch between <b>Cuts</b> for quick trims, <b>Edits</b> for tracks, multicam, captions from speech and screen recording, and <b>Acts</b> for chroma key, pen masks and 84 effects. There is also an Android app for picking and cutting on the phone before handing over to the PC."
    ],
    "shots": [
     {
