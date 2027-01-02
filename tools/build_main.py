@@ -57,6 +57,7 @@ def first(repo, pat):
 
 slug = lambda n: n.lower().replace(' ', '')
 icon = lambda n: f'img/icons/{slug(n)}.svg'
+illust = lambda n: f'img/illustrations/{slug(n)}.svg'
 
 
 def plat_keys(a):
@@ -107,13 +108,13 @@ for idx, name in enumerate(FEATURED):
     r = rel(a['repo'])
     ver = r['tag_name'] if r else ''
     wide = ' wide' if idx < 2 else ''
-    shot = a['shots'][0]
+    ill_src = illust(name)
     p_tags = ''.join(f'<span class="plat-tag">{p}</span>' for p in plat_badges(a)[:3])
     dl = first(a['repo'], a['kdl'])
     ver_html = f'<span class="ver" data-repo="{a["repo"]}">{ver}</span>' if ver else ''
     feat_html.append(
         f'<article class="feat-card{wide}" data-open-app="{s}">'
-        f'<div class="feat-media"><img src="{shot["src"]}" alt="{html.escape(shot["alt"][0])}" data-en-alt="{html.escape(shot["alt"][1])}" width="{shot["w"]}" height="{shot["h"]}" loading="lazy"></div>'
+        f'<div class="feat-media"><img src="{ill_src}" alt="{html.escape(name)} 일러스트" data-en-alt="{html.escape(name)} illustration" width="640" height="400" loading="lazy"></div>'
         f'<div class="feat-body">'
         f'<div class="feat-top"><img src="{icon(name)}" alt="" width="42" height="42">'
         f'<div class="feat-title"><h3>{html.escape(name)}{ver_html}</h3>'
@@ -142,8 +143,8 @@ for z in D['zones']:
         s = slug(n)
         r = rel(a['repo'])
         ver = r['tag_name'] if r else ''
-        shot = a['shots'][0] if a.get('shots') else None
-        is_portrait = bool(shot and shot['h'] > shot['w'])
+        ill_src = illust(n)
+        ill_shot = {'src': ill_src, 'alt': [f'{n} 일러스트', f'{n} illustration'], 'w': 640, 'h': 400}
         p_keys = plat_keys(a)
         p_badges = plat_badges(a)
         dl_url = '' if a.get('go') else first(a['repo'], a['kdl'])
@@ -171,13 +172,12 @@ for z in D['zones']:
                 ({**m, 'dlUrl': first(m['repo'], m['kdl'])} if 'repo' in m else m)
                 for m in a.get('more', [])
             ],
-            'shots': a.get('shots', []),
+            'shots': [ill_shot],
         }
 
         shot_html = (
-            f'<div class="card-shot{" portrait" if is_portrait else ""}" data-open-app="{s}">'
-            f'<img src="{shot["src"]}" alt="{html.escape(shot["alt"][0])}" data-en-alt="{html.escape(shot["alt"][1])}" width="{shot["w"]}" height="{shot["h"]}" loading="lazy"></div>'
-            if shot else ''
+            f'<div class="card-shot" data-open-app="{s}">'
+            f'<img src="{ill_src}" alt="{html.escape(n)} 일러스트" data-en-alt="{html.escape(n)} illustration" width="640" height="400" loading="lazy"></div>'
         )
         was_val = a.get('was', '')
         was_html = f'<span class="was">{bi([f"구 {was_val}", f"was {was_val}"])}</span>' if was_val else ''

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="tapcare_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C1252"/>
+      <stop offset="100%" stop-color="#140826"/>
+    </linearGradient>
+    <radialGradient id="tapcare_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tapcare_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#tapcare_bg)"/>
+  <rect width="640" height="400" fill="url(#tapcare_gl)"/>
+  <rect width="640" height="400" fill="url(#tapcare_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <circle cx="320" cy="200" r="142" fill="rgba(233,213,255,0.10)"/>
+      <rect x="234" y="42" width="172" height="316" rx="36" fill="#FFFFFF"/>
+      <rect x="250" y="62" width="140" height="276" rx="24" fill="#6B21A8"/>
+      <circle cx="320" cy="166" r="56" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="14"/>
+      <path d="M320 110 A56 56 0 1 1 268 186" fill="none" stroke="#E9D5FF" stroke-width="14" stroke-linecap="round"/>
+      <path d="M320 188 C294 170 290 148 304 140 C312 136 318 142 320 148 C322 142 328 136 336 140 C350 148 346 170 320 188 Z" fill="#FFFFFF"/>
+      <rect x="272" y="252" width="96" height="14" rx="7" fill="#FFFFFF"/>
+      <rect x="272" y="278" width="68" height="14" rx="7" fill="#E9D5FF"/>
+      <rect x="272" y="304" width="84" height="10" rx="5" fill="rgba(255,255,255,0.35)"/>
+      <rect x="116" y="138" width="84" height="44" rx="22" fill="#E9D5FF"/>
+      <circle cx="142" cy="160" r="10" fill="#6B21A8"/>
+      <rect x="440" y="218" width="84" height="44" rx="22" fill="#A855F7"/>
+      <circle cx="498" cy="240" r="10" fill="#FFFFFF"/>
+    
+</svg>

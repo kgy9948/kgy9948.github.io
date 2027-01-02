@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="dropin_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3D0E1E"/>
+      <stop offset="100%" stop-color="#19060D"/>
+    </linearGradient>
+    <radialGradient id="dropin_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#FDA4AF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dropin_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#dropin_bg)"/>
+  <rect width="640" height="400" fill="url(#dropin_gl)"/>
+  <rect width="640" height="400" fill="url(#dropin_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <rect x="210" y="48" width="220" height="72" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+      <circle cx="246" cy="84" r="14" fill="#FB7185"/>
+      <rect x="274" y="72" width="128" height="10" rx="5" fill="#FFFFFF"/>
+      <rect x="274" y="90" width="84" height="8" rx="4" fill="#FECDD3" opacity="0.8"/>
+      <path d="M320 132 V210" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+      <path d="M276 178 L320 222 L364 178" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M168 232 V268 A32 32 0 0 0 200 300 H440 A32 32 0 0 0 472 268 V232" fill="none" stroke="#FECDD3" stroke-width="16" stroke-linecap="round"/>
+      <rect x="190" y="328" width="76" height="34" rx="17" fill="#FFFFFF"/>
+      <rect x="282" y="328" width="76" height="34" rx="17" fill="#FB7185"/>
+      <rect x="374" y="328" width="76" height="34" rx="17" fill="rgba(255,255,255,0.20)"/>
+    
+</svg>

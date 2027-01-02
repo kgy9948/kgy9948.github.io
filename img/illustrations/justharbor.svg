@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="justharbor_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1F3B"/>
+      <stop offset="100%" stop-color="#06101F"/>
+    </linearGradient>
+    <radialGradient id="justharbor_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#FED7AA" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FED7AA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="justharbor_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#justharbor_bg)"/>
+  <rect width="640" height="400" fill="url(#justharbor_gl)"/>
+  <rect width="640" height="400" fill="url(#justharbor_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <polygon points="222,124 620,38 620,240 222,154" fill="rgba(254,215,170,0.34)"/>
+      <circle cx="516" cy="96" r="24" fill="#FDE68A" opacity="0.8"/>
+      <path d="M0 286 Q80 264 160 286 T320 286 T480 286 T640 286 V400 H0 Z" fill="rgba(56,189,248,0.22)"/>
+      <path d="M0 324 Q80 306 160 324 T320 324 T480 324 T640 324 V400 H0 Z" fill="rgba(14,165,233,0.32)"/>
+      <path d="M132 308 L156 146 H208 L232 308 Z" fill="#FFFFFF"/>
+      <rect x="148" y="206" width="68" height="30" fill="#F97316"/>
+      <rect x="150" y="108" width="64" height="40" rx="14" fill="#FED7AA"/>
+      <circle cx="182" cy="128" r="12" fill="#FFFFFF"/>
+      <path d="M104 316 Q182 288 260 316 Z" fill="#1E293B"/>
+      <path d="M398 286 L432 286 L422 304 H408 Z" fill="#FFFFFF"/>
+      <path d="M415 248 V284 H444 Z" fill="#FED7AA"/>
+      <path d="M510 256 L540 256 L532 272 H518 Z" fill="#FFFFFF"/>
+      <path d="M525 224 V254 H550 Z" fill="#FFFFFF"/>
+    
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="wakemesh_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C1258"/>
+      <stop offset="100%" stop-color="#130829"/>
+    </linearGradient>
+    <radialGradient id="wakemesh_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wakemesh_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#wakemesh_bg)"/>
+  <rect width="640" height="400" fill="url(#wakemesh_gl)"/>
+  <rect width="640" height="400" fill="url(#wakemesh_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <circle cx="320" cy="200" r="134" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" stroke-dasharray="8 10"/>
+      <circle cx="320" cy="200" r="78" fill="none" stroke="#E9D5FF" stroke-width="20"/>
+      <path d="M320 122 A78 78 0 0 1 398 200" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+      <circle cx="320" cy="200" r="22" fill="#FFFFFF"/>
+      <circle cx="320" cy="66" r="26" fill="#FFFFFF"/>
+      <circle cx="198" cy="276" r="26" fill="#E9D5FF"/>
+      <circle cx="442" cy="276" r="26" fill="#C084FC"/>
+      <circle cx="442" cy="276" r="10" fill="#FFFFFF"/>
+    
+</svg>

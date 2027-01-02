@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="pingmen_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A361C"/>
+      <stop offset="100%" stop-color="#041A0E"/>
+    </linearGradient>
+    <radialGradient id="pingmen_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#BBF7D0" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#BBF7D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pingmen_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#pingmen_bg)"/>
+  <rect width="640" height="400" fill="url(#pingmen_gl)"/>
+  <rect width="640" height="400" fill="url(#pingmen_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <path d="M168 274 C188 256 196 230 196 184 A68 68 0 0 1 332 184 C332 230 340 256 360 274 Z" fill="#FFFFFF"/>
+      <rect x="136" y="266" width="256" height="34" rx="17" fill="#FFFFFF"/>
+      <circle cx="264" cy="322" r="24" fill="#BBF7D0"/>
+      <circle cx="348" cy="108" r="36" fill="#4ADE80"/>
+      <rect x="372" y="156" width="184" height="64" rx="18" fill="#BBF7D0"/>
+      <circle cx="404" cy="188" r="12" fill="#15803D"/>
+      <rect x="428" y="176" width="102" height="10" rx="5" fill="#166534"/>
+      <rect x="428" y="194" width="68" height="8" rx="4" fill="#166534" opacity="0.55"/>
+      <rect x="392" y="236" width="156" height="52" rx="16" fill="rgba(255,255,255,0.22)"/>
+      <rect x="414" y="254" width="84" height="10" rx="5" fill="#FFFFFF"/>
+    
+</svg>

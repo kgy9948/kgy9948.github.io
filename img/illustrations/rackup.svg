@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="rackup_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A361A"/>
+      <stop offset="100%" stop-color="#041A0C"/>
+    </linearGradient>
+    <radialGradient id="rackup_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#BBF7D0" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#BBF7D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rackup_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#16A34A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#16A34A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#rackup_bg)"/>
+  <rect width="640" height="400" fill="url(#rackup_gl)"/>
+  <rect width="640" height="400" fill="url(#rackup_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <rect x="150" y="64" width="340" height="62" rx="20" fill="#FFFFFF"/>
+      <circle cx="446" cy="95" r="12" fill="#16A34A"/>
+      <rect x="184" y="86" width="120" height="18" rx="9" fill="#86EFAC"/>
+      <rect x="150" y="140" width="340" height="62" rx="20" fill="#BBF7D0"/>
+      <circle cx="446" cy="171" r="12" fill="#15803D"/>
+      <rect x="184" y="162" width="150" height="18" rx="9" fill="#166534" opacity="0.5"/>
+      <rect x="150" y="216" width="340" height="62" rx="20" fill="#FFFFFF"/>
+      <circle cx="446" cy="247" r="12" fill="#22C55E"/>
+      <rect x="184" y="238" width="96" height="18" rx="9" fill="#86EFAC"/>
+      <path d="M158 328 H236 L262 302 L292 346 L322 314 L348 328 H482" fill="none" stroke="#4ADE80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    
+</svg>

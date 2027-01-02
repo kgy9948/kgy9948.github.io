@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="gripon_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C1056"/>
+      <stop offset="100%" stop-color="#13072A"/>
+    </linearGradient>
+    <radialGradient id="gripon_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#E9D5FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E9D5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gripon_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#9333EA" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#gripon_bg)"/>
+  <rect width="640" height="400" fill="url(#gripon_gl)"/>
+  <rect width="640" height="400" fill="url(#gripon_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <circle cx="482" cy="112" r="56" fill="rgba(233,213,255,0.16)"/>
+      <path d="M466 86 L508 110 L488 118 L480 140 Z" fill="#FFFFFF"/>
+      <circle cx="418" cy="158" r="7" fill="#E9D5FF"/>
+      <circle cx="390" cy="184" r="5" fill="#C4B5FD"/>
+      <rect x="128" y="152" width="320" height="162" rx="81" fill="#E9D5FF"/>
+      <rect x="150" y="174" width="276" height="118" rx="59" fill="#6D28D9"/>
+      <rect x="204" y="200" width="24" height="66" rx="12" fill="#FFFFFF"/>
+      <rect x="183" y="221" width="66" height="24" rx="12" fill="#FFFFFF"/>
+      <circle cx="362" cy="212" r="14" fill="#FFFFFF"/>
+      <circle cx="392" cy="233" r="14" fill="#E9D5FF"/>
+      <circle cx="332" cy="233" r="14" fill="#E9D5FF"/>
+      <circle cx="362" cy="254" r="14" fill="#FFFFFF"/>
+    
+</svg>

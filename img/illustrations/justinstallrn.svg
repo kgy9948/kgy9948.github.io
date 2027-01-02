@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="justinstallrn_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B1B59"/>
+      <stop offset="100%" stop-color="#0B0B2A"/>
+    </linearGradient>
+    <radialGradient id="justinstallrn_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#C7D2FE" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="justinstallrn_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#justinstallrn_bg)"/>
+  <rect width="640" height="400" fill="url(#justinstallrn_gl)"/>
+  <rect width="640" height="400" fill="url(#justinstallrn_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <rect x="166" y="54" width="308" height="292" rx="34" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+      <rect x="206" y="274" width="228" height="32" rx="16" fill="#C7D2FE"/>
+      <rect x="292" y="96" width="56" height="108" rx="24" fill="#FFFFFF"/>
+      <path d="M232 178 L320 264 L408 178 Z" fill="#FFFFFF"/>
+      <circle cx="456" cy="96" r="32" fill="#34D399"/>
+      <path d="M442 96 L452 106 L472 86" fill="none" stroke="#064E3B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="136" cy="212" r="14" fill="#818CF8"/>
+      <circle cx="136" cy="252" r="10" fill="#C7D2FE"/>
+    
+</svg>

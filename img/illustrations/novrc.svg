@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="novrc_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E0D15"/>
+      <stop offset="100%" stop-color="#1A050A"/>
+    </linearGradient>
+    <radialGradient id="novrc_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#FECACA" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FECACA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="novrc_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#novrc_bg)"/>
+  <rect width="640" height="400" fill="url(#novrc_gl)"/>
+  <rect width="640" height="400" fill="url(#novrc_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <circle cx="320" cy="200" r="136" fill="none" stroke="rgba(254,202,202,0.22)" stroke-width="18"/>
+      <path d="M206 142 H434 A36 36 0 0 1 470 178 V224 A36 36 0 0 1 434 260 H364 L334 222 H306 L276 260 H206 A36 36 0 0 1 170 224 V178 A36 36 0 0 1 206 142 Z" fill="#FECACA"/>
+      <rect x="206" y="176" width="84" height="48" rx="24" fill="#7F1D1D"/>
+      <rect x="350" y="176" width="84" height="48" rx="24" fill="#7F1D1D"/>
+      <path d="M188 76 L452 324" stroke="#2D0910" stroke-width="34" stroke-linecap="round"/>
+      <path d="M188 76 L452 324" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+    
+</svg>

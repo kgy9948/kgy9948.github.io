@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="cutsmith_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3D0E2B"/>
+      <stop offset="100%" stop-color="#1A0716"/>
+    </linearGradient>
+    <radialGradient id="cutsmith_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#F9A8D4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#F9A8D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cutsmith_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#EC4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#cutsmith_bg)"/>
+  <rect width="640" height="400" fill="url(#cutsmith_gl)"/>
+  <rect width="640" height="400" fill="url(#cutsmith_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <rect x="96" y="64" width="448" height="272" rx="26" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+      <rect x="128" y="110" width="180" height="62" rx="14" fill="#FFFFFF"/>
+      <rect x="332" y="110" width="180" height="62" rx="14" fill="#F9A8D4"/>
+      <rect x="158" y="188" width="150" height="44" rx="12" fill="#F472B6" opacity="0.85"/>
+      <rect x="332" y="188" width="150" height="44" rx="12" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="128" y="248" width="384" height="40" rx="12" fill="rgba(255,255,255,0.16)"/>
+      <g fill="#FBCFE8">
+        <rect x="148" y="262" width="6" height="12" rx="3"/><rect x="162" y="256" width="6" height="24" rx="3"/>
+        <rect x="176" y="260" width="6" height="16" rx="3"/><rect x="190" y="254" width="6" height="28" rx="3"/>
+        <rect x="204" y="262" width="6" height="12" rx="3"/><rect x="218" y="257" width="6" height="22" rx="3"/>
+        <rect x="232" y="260" width="6" height="16" rx="3"/><rect x="246" y="256" width="6" height="24" rx="3"/>
+        <rect x="348" y="258" width="6" height="20" rx="3"/><rect x="362" y="254" width="6" height="28" rx="3"/>
+        <rect x="376" y="262" width="6" height="12" rx="3"/><rect x="390" y="256" width="6" height="24" rx="3"/>
+        <rect x="404" y="260" width="6" height="16" rx="3"/><rect x="418" y="255" width="6" height="26" rx="3"/>
+        <rect x="432" y="262" width="6" height="12" rx="3"/><rect x="446" y="257" width="6" height="22" rx="3"/>
+      </g>
+      <rect x="315" y="42" width="10" height="316" rx="5" fill="#FFFFFF"/>
+      <path d="M302 42 H338 L320 68 Z" fill="#FFFFFF"/>
+    
+</svg>

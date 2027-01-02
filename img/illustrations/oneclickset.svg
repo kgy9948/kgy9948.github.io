@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="oneclickset_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#063B38"/>
+      <stop offset="100%" stop-color="#031C1A"/>
+    </linearGradient>
+    <radialGradient id="oneclickset_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#99F6E4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#99F6E4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="oneclickset_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#oneclickset_bg)"/>
+  <rect width="640" height="400" fill="url(#oneclickset_gl)"/>
+  <rect width="640" height="400" fill="url(#oneclickset_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <rect x="116" y="68" width="192" height="84" rx="42" fill="#99F6E4"/>
+      <circle cx="264" cy="110" r="30" fill="#FFFFFF"/>
+      <rect x="332" y="68" width="192" height="84" rx="42" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.26)" stroke-width="2"/>
+      <circle cx="376" cy="110" r="30" fill="rgba(255,255,255,0.65)"/>
+      <rect x="116" y="178" width="408" height="150" rx="75" fill="#14B8A6"/>
+      <circle cx="446" cy="253" r="56" fill="#FFFFFF"/>
+      <circle cx="204" cy="253" r="24" fill="#0F766E"/>
+      <path d="M430 253 L442 265 L466 241" fill="none" stroke="#0F766E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="rewynd_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B0B1B"/>
+      <stop offset="100%" stop-color="#1A0710"/>
+    </linearGradient>
+    <radialGradient id="rewynd_gl" cx="72%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rewynd_gl2" cx="22%" cy="84%" r="55%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#rewynd_bg)"/>
+  <rect width="640" height="400" fill="url(#rewynd_gl)"/>
+  <rect width="640" height="400" fill="url(#rewynd_gl2)"/>
+  <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640"/>
+    <path d="M128 0V400M256 0V400M384 0V400M512 0V400"/>
+  </g>
+  
+      <circle cx="320" cy="196" r="118" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="18"/>
+      <path d="M320 78 A118 118 0 1 1 208 232" fill="none" stroke="#FB7185" stroke-width="18" stroke-linecap="round"/>
+      <path d="M320 78 A118 118 0 0 1 434 166" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+      <path d="M294 56 L262 78 L294 100 Z" fill="#FFFFFF"/>
+      <circle cx="320" cy="196" r="56" fill="rgba(255,255,255,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+      <path d="M316 172 L286 196 L316 220 Z" fill="#FFFFFF"/>
+      <path d="M348 172 L318 196 L348 220 Z" fill="#FECDD3"/>
+      <rect x="228" y="330" width="184" height="36" rx="18" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+      <circle cx="252" cy="348" r="6" fill="#F43F5E"/>
+      <rect x="270" y="343" width="42" height="10" rx="5" fill="#FFFFFF" opacity="0.9"/>
+      <rect x="320" y="343" width="32" height="10" rx="5" fill="#FECDD3" opacity="0.8"/>
+      <rect x="360" y="343" width="34" height="10" rx="5" fill="#FFFFFF" opacity="0.7"/>
+    
+</svg>
